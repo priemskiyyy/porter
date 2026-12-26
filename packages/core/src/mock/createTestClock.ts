@@ -76,7 +76,8 @@ export const createTestClock = ({
         timer.callback();
       }
 
-      elapsed = until;
+      // A callback may have advanced the clock itself, and it never goes back.
+      elapsed = Math.max(elapsed, until);
     },
     pending: () => timers.size,
   });
