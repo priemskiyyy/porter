@@ -1,0 +1,17 @@
+{
+  "name": "example-server",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./createUploadServer": "./src/createUploadServer.ts"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build && node dist/main.js",
+    "lint:typescript": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "example-shared": "workspace:*",
+    "zod": "4.6.5"
+  }
+}
