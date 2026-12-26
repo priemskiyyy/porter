@@ -1,0 +1,55 @@
+{
+  "name": "@priemskiyyy/porter-react",
+  "version": "0.1.0",
+  "description": "React and React Native hooks for Porter: a provider, the Porter instance, a transfer's state and the transfer list, over the observables Porter already publishes.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "react",
+    "react-native",
+    "hooks",
+    "upload",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../.. --project react"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
+    "react": ">=19.2.0 <20"
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*"
+  }
+}
