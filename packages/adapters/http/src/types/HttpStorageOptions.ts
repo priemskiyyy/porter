@@ -1,0 +1,49 @@
+import type {
+  FileMetadata,
+  HttpTransport,
+  SourceKind,
+  WriteMode,
+} from "@priemskiyyy/porter";
+
+import type { HttpUploadIntent } from "src/types/HttpUploadIntent";
+import type { HttpUploadPlan } from "src/types/HttpUploadPlan";
+import type { HttpUploadReceipt } from "src/types/HttpUploadReceipt";
+
+/**
+ * A storage behind your own backend. Credentials never reach the client: the
+ * backend signs one request per attempt and, optionally, confirms it.
+ *
+ * @example
+ * ```ts
+ * const options: HttpStorageOptions<"bytes" | "blob", "create"> = {
+ *   transport: xhrTransport(),
+ *   modes: ["create"],
+ *   prepare: (intent, { signal }) => api.uploads.sign(intent, { signal }),
+ * };
+ * ```
+ */
+export type HttpStorageOptions<
+  TSource extends SourceKind,
+  TMode extends WriteMode,
+> = {
+  transport: HttpTransport<TSource>;
+  /** The modes your backend enforces. List `create` only if it refuses to overwrite. */
+  modes: [TMode, ...TMode[]];
+  /**
+   * Asks your backend for a signed request, for every attempt. Throw a
+   * `PorterError` to say why it refused; anything else fails as `PROVIDER`.
+   */
+  prepare: (
+    intent: HttpUploadIntent<TMode>,
+    context: { signal: AbortSignal },
+  ) => Promise<HttpUploadPlan>;
+  /** Tells your backend the provider kept the file, and answers its metadata. */
+  complete?:
+    | ((
+        receipt: HttpUploadReceipt<TMode>,
+        context: { signal: AbortSignal },
+      ) => Promise<FileMetadata>)
+    | undefined;
+  /** The most response bytes to keep, 64 KiB by default. */
+  response?: { maximum?: number | undefined } | undefined;
+};
