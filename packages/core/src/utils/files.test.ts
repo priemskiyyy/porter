@@ -1,3 +1,5 @@
+import type { AdapterAccess } from "src/types/AdapterAccess";
+import { createDeferred } from "src/utils/common/createDeferred";
 import { createMockStorage } from "src/mock/createMockStorage";
 import { createTestClock } from "src/mock/createTestClock";
 import { Porter } from "src/utils/Porter";
@@ -339,4 +341,75 @@ test("the storages are read once at construction, so a later change to the objec
   expect(await porter.storage("first").file("note.txt").stat()).toMatchObject({
     status: "missing",
   });
+});
+
+// A storage whose grant is answered by hand, and counts its releases.
+const createHeldAccess = () => {
+  const answer = createDeferred<AdapterAccess>();
+  const controller = new AbortController();
+  let released = 0;
+
+  const porter = new Porter({
+    storages: {
+      grants: {
+        name: "grants",
+        native: null,
+        operations: { access: () => answer.promise },
+      },
+    },
+  });
+
+  return {
+    controller,
+    pending: porter
+      .storage("grants")
+      .file("a.txt")
+      .access({ signal: controller.signal }),
+    grant: (release: () => void = () => {}) => {
+      answer.resolve({
+        uri: "blob:1",
+        expires: null,
+        release: () => {
+          released += 1;
+          release();
+        },
+      });
+    },
+    released: () => released,
+  };
+};
+
+test("a grant that arrives after its operation ended is released, since nobody else can", async () => {
+  const { controller, pending, grant, released } = createHeldAccess();
+
+  controller.abort();
+  grant();
+
+  expect(await pending).toMatchObject({ error: { code: "CANCELLED" } });
+  await flush();
+  expect(released()).toBe(1);
+});
+
+test("a grant that arrives late and cannot be released troubles nobody", async () => {
+  const { controller, pending, grant, released } = createHeldAccess();
+
+  controller.abort();
+  grant(() => {
+    throw new Error("The URL was revoked already.");
+  });
+
+  expect(await pending).toMatchObject({ error: { code: "CANCELLED" } });
+  await flush();
+  expect(released()).toBe(1);
+});
+
+test("a grant that arrived in time stays, also when its signal aborts afterwards", async () => {
+  const { controller, pending, grant, released } = createHeldAccess();
+
+  grant();
+
+  expect(await pending).toMatchObject({ status: "granted" });
+  controller.abort();
+  await flush();
+  expect(released()).toBe(0);
 });

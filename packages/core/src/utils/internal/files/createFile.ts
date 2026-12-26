@@ -1,3 +1,4 @@
+import { discardAccess } from "src/utils/internal/files/discardAccess";
 import type { FileOperations } from "src/types/internal/FileOperations";
 import type { FullFile } from "src/types/internal/FullFile";
 import type { StorageBinding } from "src/types/internal/StorageBinding";
@@ -60,8 +61,12 @@ export const createFile = (
         .then(getOperationResult),
     access: (options = {}) =>
       runtime
-        .operate(storage, "access", options, async (context) =>
-          getAccessResult(await access(key, context)),
+        .operate(
+          storage,
+          "access",
+          options,
+          async (context) => getAccessResult(await access(key, context)),
+          discardAccess,
         )
         .then(getOperationResult),
   });

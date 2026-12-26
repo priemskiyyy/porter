@@ -11,12 +11,15 @@ type PendingOperationOptions<TValue> = {
   clock: PorterClock;
   signal: AbortSignal | null;
   timeout: number | null;
+  /** Takes a value that arrived after the operation had ended, which nobody else will hold. */
+  discard: (value: TValue) => void;
 };
 
 // One adapter call that answers exactly once: with the adapter's value or
 // failure, or at once when its signal, deadline or Porter ends it. A late
 // answer from an adapter that ignored the abort changes nothing.
 export class PendingOperation<TValue> {
+  #state: "PENDING" | "ANSWERED" = "PENDING";
   #controller = new AbortController();
   #deferred = createDeferred<OperationAnswer<TValue>>();
   #cleanups: (() => void)[] = [];
@@ -55,6 +58,12 @@ export class PendingOperation<TValue> {
     try {
       const value = await run({ signal: this.#controller.signal, clock });
 
+      if (this.#state === "ANSWERED") {
+        this.#options.discard(value);
+
+        return;
+      }
+
       this.#settle(Object.freeze({ status: "done", value }));
     } catch (thrown) {
       this.#settle(
@@ -73,6 +82,8 @@ export class PendingOperation<TValue> {
   // The first answer stands: the promise resolves once, and the cleanups are
   // gone after the first call.
   #settle = (answer: OperationAnswer<TValue>) => {
+    this.#state = "ANSWERED";
+
     for (const cleanup of this.#cleanups.splice(0)) {
       cleanup();
     }
