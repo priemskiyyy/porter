@@ -1,0 +1,59 @@
+{
+  "name": "@priemskiyyy/porter-firebase",
+  "version": "0.1.0",
+  "description": "Firebase Storage for Porter: resumable upload tasks with progress, reads, download URLs and removal over the firebase/storage functions you pass in.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/adapters/firebase"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "firebase",
+    "firebase-storage",
+    "upload",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project firebase"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
+    "firebase": ">=12.0.0 <13"
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "firebase": {
+      "optional": true
+    }
+  }
+}
