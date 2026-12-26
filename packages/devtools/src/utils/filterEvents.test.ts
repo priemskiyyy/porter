@@ -89,3 +89,14 @@ test("the search matches type, storage, transfer, summary and details, ignoring 
     ),
   ).toEqual([7]);
 });
+
+test("the search matches the time a row shows", () => {
+  const time = new Date(2_026, 0, 2, 13, 4, 5, 678).getTime();
+
+  const filtered = filterEvents(
+    [...events, recorded({ id: 7, type: "transfer-queued", timestamp: time })],
+    { storage: null, query: "13:04:05.678", kind: null },
+  );
+
+  expect(ids(filtered)).toEqual([7]);
+});
