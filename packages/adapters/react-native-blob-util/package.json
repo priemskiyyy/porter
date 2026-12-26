@@ -1,0 +1,60 @@
+{
+  "name": "@priemskiyyy/porter-react-native-blob-util",
+  "version": "0.1.0",
+  "description": "Bare React Native files and streaming uploads for Porter over the react-native-blob-util you pass in: a file storage, and a transport that sends a file URI without loading it into JavaScript.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/adapters/react-native-blob-util"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "react-native",
+    "react-native-blob-util",
+    "upload",
+    "filesystem",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project react-native-blob-util"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
+    "react-native-blob-util": ">=0.25.0 <0.26"
+  },
+  "peerDependenciesMeta": {
+    "react-native-blob-util": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*"
+  }
+}
