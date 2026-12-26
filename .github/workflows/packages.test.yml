@@ -67,6 +67,9 @@ jobs:
       - name: Lint rule probes
         run: pnpm test:lint
 
+      - name: No inferred any
+        run: pnpm test:any
+
       # Every provider SDK and backend is faked in process, so the whole suite runs here
       # with no device, no storage account and no credentials.
       - name: Unit tests

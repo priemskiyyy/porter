@@ -62,7 +62,11 @@ export const createFakeStorageManager = ({
   lock = null,
   stale = "NotReadableError",
 }: FakeOptions = {}) => {
-  const root: DirectoryEntry = { kind: "directory", children: new Map() };
+  const root: DirectoryEntry = {
+    kind: "directory",
+    children: new Map<string, Entry>(),
+  };
+
   const calls: string[] = [];
   let refused = refuse;
   let time = 1_000;
@@ -205,7 +209,7 @@ export const createFakeStorageManager = ({
       if (child === undefined) {
         directory.children.set(name, {
           kind: "directory",
-          children: new Map(),
+          children: new Map<string, Entry>(),
         });
       }
 
@@ -284,7 +288,7 @@ export const createFakeStorageManager = ({
 
       const created: DirectoryEntry = {
         kind: "directory",
-        children: new Map(),
+        children: new Map<string, Entry>(),
       };
 
       parent.children.set(name, created);

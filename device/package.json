@@ -4,7 +4,7 @@
   "main": "index.tsx",
   "description": "Porter's conformance suites on a real iOS runtime: the Expo storage and transport run in Expo Go on a simulator, against the integration backend, and report their results to it.",
   "scripts": {
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "@expo/metro-runtime": "57.0.16",

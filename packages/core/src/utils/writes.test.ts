@@ -167,20 +167,22 @@ test("a source copies its bytes, so changing the view afterwards changes nothing
 });
 
 // An attempt that runs until Porter aborts it, reporting what it was told to.
-const runUntilAborted =
+// Commits when the report did not end the write, so a guard that is gone turns a test red and never leaves it waiting.
+const runUnlessAborted =
   (report: (context: AttemptContext) => void) => (context: AttemptContext) =>
-    new Promise<AdapterCommit>((_resolve, reject) => {
+    new Promise<AdapterCommit>((resolve, reject) => {
       context.signal.addEventListener("abort", () =>
         reject(new PorterError({ code: "CANCELLED" })),
       );
       report(context);
+      resolve({ metadata: METADATA });
     });
 
 test("a source of unknown size is held to the limit by the bytes the adapter reports sending", async () => {
   const signals: AbortSignal[] = [];
 
   const { custom } = createSessionPorter(
-    runUntilAborted((context) => {
+    runUnlessAborted((context) => {
       signals.push(context.signal);
       context.effect("unknown");
       context.progress(8, null);
@@ -205,7 +207,7 @@ test("a source of unknown size is held to the limit by the bytes the adapter rep
 
 test("a total over the limit fails the write before a byte left", async () => {
   const { custom } = createSessionPorter(
-    runUntilAborted((context) => {
+    runUnlessAborted((context) => {
       context.progress(0, 20);
     }),
   );

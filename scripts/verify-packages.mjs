@@ -42,6 +42,15 @@ const COMPILERS = {
   "typescript-6-0": "npm:typescript@6.0.3",
 };
 
+// TypeScript 7 has no compiler to import, so its own command line runs it.
+const NATIVE_COMPILER = {
+  name: "typescript-7-1",
+  specifier: "npm:typescript@7.1.2",
+};
+
+// Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+const EXACTNESS = [true, false];
+
 const PACKED = ["README.md", "LICENSE", "package.json"];
 
 const packages = ["packages", "packages/adapters"]
@@ -368,13 +377,13 @@ const getTypecheckProblems = (
   consumer,
   rootNames,
   installed,
-  mode,
+  { mode, isExact },
 ) => {
   const program = compiler.createProgram({
     rootNames,
     options: {
       strict: true,
-      exactOptionalPropertyTypes: true,
+      exactOptionalPropertyTypes: isExact,
       noUncheckedIndexedAccess: true,
       noEmit: true,
       skipLibCheck: false,
@@ -405,8 +414,41 @@ const getTypecheckProblems = (
     )
     .map(
       (diagnostic) =>
-        `A consumer under ${mode} with TypeScript ${label} fails to typecheck: ${formatDiagnostic(compiler, diagnostic, consumer)}`,
+        `A consumer under ${mode} with TypeScript ${label} and exactOptionalPropertyTypes ${isExact} fails to typecheck: ${formatDiagnostic(compiler, diagnostic, consumer)}`,
     );
+};
+
+const getNativeTypecheckProblems = (consumer, files, { mode, isExact }) => {
+  const result = run(
+    process.execPath,
+    [
+      `node_modules/${NATIVE_COMPILER.name}/bin/tsc`,
+      "--strict",
+      "--exactOptionalPropertyTypes",
+      isExact.toString(),
+      "--noUncheckedIndexedAccess",
+      "--noEmit",
+      "--skipLibCheck",
+      "false",
+      "--target",
+      "ES2022",
+      "--lib",
+      "ES2022,DOM",
+      "--module",
+      mode === "Bundler" ? "ESNext" : "NodeNext",
+      "--moduleResolution",
+      mode,
+      ...files,
+    ],
+    consumer,
+  );
+
+  return toProblems("The packed packages", [
+    [
+      result.status !== 0,
+      `fail to typecheck under ${mode} with ${NATIVE_COMPILER.specifier} and exactOptionalPropertyTypes ${isExact}:\n${result.stdout}${result.stderr}`,
+    ],
+  ]);
 };
 
 const stageRelease = ({ manifest, tarball }) => {
@@ -622,6 +664,7 @@ try {
             ]),
           ),
           ...COMPILERS,
+          [NATIVE_COMPILER.name]: NATIVE_COMPILER.specifier,
           react: pinned("react"),
           "@types/react": pinned("@types/react"),
           "solid-js": pinned("solid-js"),
@@ -712,21 +755,33 @@ try {
   ];
 
   process.stdout.write(
-    `Typechecking with TypeScript ${compilers.map(({ label }) => label).join(", ")}...\n`,
+    `Typechecking with TypeScript ${compilers.map(({ label }) => label).join(", ")}, ${NATIVE_COMPILER.specifier.slice("npm:typescript@".length)}...\n`,
   );
 
-  for (const compiler of compilers) {
-    for (const mode of ["Bundler", "NodeNext"]) {
+  const settings = ["Bundler", "NodeNext"].flatMap((mode) =>
+    EXACTNESS.map((isExact) => ({ mode, isExact })),
+  );
+
+  for (const setting of settings) {
+    for (const compiler of compilers) {
       problems.push(
         ...getTypecheckProblems(
           compiler,
           consumer,
           rootNames,
           [...installed.values()],
-          mode,
+          setting,
         ),
       );
     }
+
+    problems.push(
+      ...getNativeTypecheckProblems(
+        consumer,
+        ["contracts.ts", "entries.ts"],
+        setting,
+      ),
+    );
   }
 
   // Plain Node cannot import a .svelte component, so the Svelte entries are

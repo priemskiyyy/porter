@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package, then runs TypeScript, ESLint, the lint-rule probes and the inferred-`any` scan, Prettier and the unit tests. `pnpm check:release` adds the documentation build and its checks, the compiled documentation snippets, the packed-consumer check, the release metadata, the example builds and the mutation tests.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package and runs the unit tests, and then, side by side, TypeScript 6 and 7, ESLint, the lint-rule probes, the scan for an inferred `any`, Prettier, the compiled documentation snippets, the types of the documentation and the release metadata. Its last line says whether all of it passed. `pnpm check:release` adds the documentation build and its checks, the packed-consumer check, the example builds and the mutation tests.
 
 ## Layout
 
@@ -10,7 +10,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `packages/adapters/*`: one package per provider or transport, published as `@priemskiyyy/porter-<name>`. Packages share nothing privately.
 - `examples/*`: Parcel, one small file-sharing inbox shown in every framework the bindings cover, plus Expo and a server.
 - `docs/`: the VitePress site.
-- `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions; `verify-no-any.mjs` fails on a binding that infers `any`; `mutate.mjs` breaks the guards that matter, one at a time, and fails if a test stays green.
+- `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions; `verify-no-any.mjs` fails on a name, a type or an answer that is or holds an `any`; `mutate.mjs` plants the mistakes of `mutants.mjs`, one at a time and only in what Vitest loads, and fails if the tests stay green.
+- `tools/typescript-7`: the second compiler. Every package compiles on both.
 
 Runtime owners and helpers live in `src/utils/`, shared helpers in `src/utils/common/`, constants in `src/utils/constants/<topic>.ts` as UPPER_SNAKE values, and public types in `src/types/`, one type per file. Internal contracts belong in each folder's `internal/` directory, so `src/types/internal/` holds the types no consumer sees and `src/utils/internal/<topic>/` the machinery no consumer may import. The core's mock storage and test clock live in `src/mock/` and the conformance suite in `src/testing/`. Typecheck-only expectations sit beside their sources as `*.contracts.ts`.
 
@@ -68,7 +69,7 @@ Its `package.json` has no `dependencies`: the core is a peer at `>=0.1.0-0 <0.2.
 
 `pnpm test:unit` runs one Vitest project per package, each with a `src` alias onto its own source. Every folder under `packages/adapters` with a `package.json` is a project without being listed. Adapter and binding tests import the core by its package name, so run `pnpm build` first.
 
-A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red, or add a mutant to `scripts/mutate.mjs`. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so it sits on the line where the error is reported, and a negative case counts only when the whole file compiles. Never assert through a call that returns `any` (`Reflect.apply`, `JSON.parse`); call directly with `@ts-expect-error <reason>`. A fake that does not implement the behavior under test makes that test vacuous. Device tests are separate evidence and are never replaced by a fake.
+A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red, or add a mistake to `scripts/mutants.mjs`. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so it sits on the line where the error is reported, and a negative case counts only when the whole file compiles. Never assert through a call that returns `any` (`Reflect.apply`, `JSON.parse`); call directly with `@ts-expect-error <reason>`. A fake that does not implement the behavior under test makes that test vacuous. Device tests are separate evidence and are never replaced by a fake.
 
 ## Documentation
 
