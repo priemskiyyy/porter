@@ -279,10 +279,7 @@ export class TransferExecution {
       ...this.#getEventBase(),
     }));
 
-    // A listener may have ended the transfer; its terminal state stands.
-    if (this.#phase.kind === "RUNNING") {
-      this.#publish({ status: "running", stage });
-    }
+    this.#publish({ status: "running", stage });
 
     try {
       const completed = await this.#complete(session, this.#attempt);
@@ -360,9 +357,7 @@ export class TransferExecution {
       }));
     }
 
-    if (this.#phase.kind === "RUNNING") {
-      this.#publish({ status: "running", stage });
-    }
+    this.#publish({ status: "running", stage });
   };
 
   // Nothing runs any more. A confirmation is a closure of the adapter's over
@@ -502,11 +497,6 @@ export class TransferExecution {
       ...this.#getEventBase(),
     }));
 
-    // A listener may have ended the transfer; its terminal state stands.
-    if (this.#phase.kind !== "RUNNING") {
-      return;
-    }
-
     if (!this.#canRetry(error)) {
       this.#end({ status: "failed", error });
 
@@ -524,6 +514,13 @@ export class TransferExecution {
     const cancel = clock.setTimer(() => this.#requeue(session), delay);
     const next = Object.freeze({ at: clock.now() + delay });
 
+    // A listener that heard of the failure, or the clock, may have ended the transfer.
+    if (this.#phase.kind !== "RUNNING") {
+      cancel();
+
+      return;
+    }
+
     this.#phase = { kind: "RETRYING", session, cancel };
     this.#options.emit(() => ({
       type: "retry-scheduled",
@@ -531,9 +528,7 @@ export class TransferExecution {
       ...this.#getEventBase(),
     }));
 
-    if (this.#phase.kind === "RETRYING") {
-      this.#publish({ status: "retrying", error, next });
-    }
+    this.#publish({ status: "retrying", error, next });
   };
 
   // An unknown effect is replayed only by an upsert: sending the same bytes
@@ -669,17 +664,26 @@ export class TransferExecution {
   };
 
   #publish = (variant: ActiveVariant) => {
-    this.#store.set(Object.freeze({ ...this.#getBase(), ...variant }));
+    this.#set(Object.freeze({ ...this.#getBase(), ...variant }));
   };
 
   #publishProgress = (progress: TransferProgress) => {
-    this.#store.set(
+    this.#set(
       Object.freeze({
         ...this.#store.get(),
         progress,
         timestamps: this.#getTimestamps(),
       }),
     );
+  };
+
+  // A listener that heard of the event before, or the clock that was asked for the time, may have ended the transfer, and its terminal state stands.
+  #set = (state: TransferState) => {
+    if (this.#phase.kind === "DRAINING" || this.#phase.kind === "SETTLED") {
+      return;
+    }
+
+    this.#store.set(state);
   };
 
   #getBase = (): TransferBase =>
