@@ -1,3 +1,4 @@
+import type { Transfer } from "src/types/Transfer";
 import { Porter } from "src/utils/Porter";
 import { createPorter, flush, note } from "src/utils/porter.fixture";
 import { expect, test } from "vitest";
@@ -133,4 +134,38 @@ test("an invalid limit throws INVALID_CONFIGURATION", () => {
   expect(() => createPorter({ retry: { attempts: 1.5 } })).toThrow(
     expect.objectContaining({ code: "INVALID_CONFIGURATION" }),
   );
+});
+
+test("a write asked for as the last one ends takes its slot, also when nothing may wait", async () => {
+  const { files } = createPorter({ limits: { concurrency: 1, queue: 0 } });
+
+  const first = await files.file("a.txt").write(note(), { mode: "create" })
+    .result;
+
+  const second = await files.file("b.txt").write(note(), { mode: "create" })
+    .result;
+
+  expect([first.status, second.status]).toEqual(["succeeded", "succeeded"]);
+});
+
+test("a write asked for as another one begins to wait for its retry takes its slot, also when nothing may wait", async () => {
+  const { files, control } = createPorter({
+    limits: { concurrency: 1, queue: 0 },
+  });
+
+  control.script({ outcome: "fail", code: "NETWORK" });
+
+  const failing = files.file("a.txt").write(note(), { mode: "upsert" });
+  const others: Transfer[] = [];
+
+  failing.state.subscribe(() => {
+    if (failing.state.get().status === "retrying") {
+      others.push(files.file("b.txt").write(note(), { mode: "create" }));
+    }
+  });
+
+  await flush();
+
+  expect(others.map(({ state }) => state.get().status)).toEqual(["succeeded"]);
+  failing.cancel();
 });

@@ -62,6 +62,11 @@ type Phase =
   | { kind: "DRAINING"; session: WriteSession }
   | { kind: "SETTLED" };
 
+type Completed = {
+  metadata: FileMetadata;
+  completion: WriteResult["completion"];
+};
+
 type TransferExecutionOptions = {
   id: string;
   storage: { name: string };
@@ -198,7 +203,9 @@ export class TransferExecution {
       return;
     }
 
-    const leave = this.#options.queue.enqueue(() => this.#runAttempt(session));
+    const leave = this.#options.queue.enqueue((release) =>
+      this.#runAttempt(session, release),
+    );
 
     if (leave === null) {
       this.#disposeSession(session);
@@ -248,7 +255,7 @@ export class TransferExecution {
     }
   };
 
-  #runAttempt = async (session: WriteSession) => {
+  #runAttempt = async (session: WriteSession, release: () => void) => {
     // The queue tells its subscribers before it starts a job, and one of them may have ended this transfer.
     if (this.#phase.kind !== "QUEUED") {
       return;
@@ -271,20 +278,29 @@ export class TransferExecution {
     }
 
     try {
-      await this.#complete(session, this.#attempt);
+      const completed = await this.#complete(session, this.#attempt);
+
+      if (completed !== null) {
+        this.#handleSuccess(completed);
+      }
     } catch (thrown) {
       this.#handleFailure(session, getPorterError(thrown));
     }
 
+    // In the turn that published how it ended, so whoever writes at that news finds the slot free.
     this.#releaseAttempt(session);
+    release();
   };
 
   // The file is sent until the provider commits it, once; the adapter's
   // confirmation follows, and a retry after the commit repeats only that.
-  #complete = async (session: WriteSession, attempt: number) => {
+  #complete = async (
+    session: WriteSession,
+    attempt: number,
+  ): Promise<Completed | null> => {
     // A subscriber that ended the transfer as the attempt started leaves nothing to run.
     if (this.#phase.kind !== "RUNNING") {
-      return;
+      return null;
     }
 
     const commit =
@@ -296,15 +312,13 @@ export class TransferExecution {
     const { confirm } = commit;
 
     if (confirm === undefined) {
-      this.#handleSuccess(commit.metadata, "provider");
-
-      return;
+      return { metadata: commit.metadata, completion: "provider" };
     }
 
     this.#enterStage("finalizing");
 
     if (this.#phase.kind !== "RUNNING") {
-      return;
+      return null;
     }
 
     const metadata = await confirm({
@@ -312,7 +326,7 @@ export class TransferExecution {
       clock: this.#options.clock,
     });
 
-    this.#handleSuccess(metadata, "application");
+    return { metadata, completion: "application" };
   };
 
   // Announced before it is published, and published only while the
@@ -423,10 +437,7 @@ export class TransferExecution {
     });
   };
 
-  #handleSuccess = (
-    metadata: FileMetadata,
-    completion: WriteResult["completion"],
-  ) => {
+  #handleSuccess = ({ metadata, completion }: Completed) => {
     if (this.#phase.kind !== "RUNNING") {
       return;
     }
@@ -498,7 +509,9 @@ export class TransferExecution {
     (error.retryAfter ?? 0) <= this.#options.retry.delay.maximum;
 
   #requeue = (session: WriteSession) => {
-    const leave = this.#options.queue.requeue(() => this.#runAttempt(session));
+    const leave = this.#options.queue.requeue((release) =>
+      this.#runAttempt(session, release),
+    );
 
     // The queue tells its subscribers first, and one of them may have ended this transfer, which disposed its session.
     if (this.#phase.kind !== "RETRYING") {
