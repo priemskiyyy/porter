@@ -1,7 +1,4 @@
 import type { Transfer, TransferState } from "@priemskiyyy/porter";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { COMPLETION_WORDS } from "example-shared/formatting/constants/completionWords";
 import { EFFECT_WORDS } from "example-shared/formatting/constants/effectWords";
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
@@ -19,6 +16,8 @@ import {
   EFFECT_TONES,
   STATUS_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { COLORS } from "src/utils/constants/colors";
 import { TRANSFER_FACTS } from "src/utils/constants/facts";

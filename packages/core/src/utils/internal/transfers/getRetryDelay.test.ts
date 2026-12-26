@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getRetryDelay } from "src/utils/internal/transfers/getRetryDelay";
+import { expect, test } from "vitest";
 
 test("a backoff of zero stays zero however many attempts came before", () => {
   const policy = { attempts: 5_000, delay: { base: 0, maximum: 0 } };

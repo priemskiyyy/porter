@@ -1,9 +1,8 @@
 import { source } from "@priemskiyyy/porter";
 import type { Source } from "@priemskiyyy/porter";
-import { expoFileSystem } from "@priemskiyyy/porter-expo";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
+import { expoFileSystem } from "@priemskiyyy/porter-expo";
 import * as FileSystem from "expo-file-system";
-
 import { createCountingSdk } from "src/utils/createCountingSdk";
 import { getCheckReport } from "src/utils/getCheckReport";
 import { getFileSource } from "src/utils/getFileSource";
@@ -25,9 +24,10 @@ export const checkStorage = () =>
           (bytes: Uint8Array, hints: Hints) => source.bytes(bytes, hints),
         ],
         ["file URIs", getFileSource],
-      ] satisfies Array<
-        [string, (bytes: Uint8Array, hints: Hints) => Source<"bytes" | "uri">]
-      >
+      ] satisfies [
+        string,
+        (bytes: Uint8Array, hints: Hints) => Source<"bytes" | "uri">,
+      ][]
     ).map(([kind, getSource]) =>
       getCheckReport(`expoFileSystem with ${kind}`, () => {
         let counting = createCountingSdk();

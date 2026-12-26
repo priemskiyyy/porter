@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatStorageLine } from "src/formatting/formatStorageLine";
+import { expect, test } from "vitest";
 
 test("a storage's line names its adapter and its operations in order, or says it has none", () => {
   expect(

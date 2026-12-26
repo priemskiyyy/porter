@@ -2,7 +2,6 @@ import { PorterError } from "@priemskiyyy/porter";
 import { createComponent, createSignal } from "solid-js";
 import type { Accessor, Setter } from "solid-js";
 import { render } from "solid-js/web";
-
 import { Devtools } from "src/components/Devtools";
 import type { ObservedPorter } from "src/types/ObservedPorter";
 import type { PorterDevtoolsOptions } from "src/types/PorterDevtoolsOptions";

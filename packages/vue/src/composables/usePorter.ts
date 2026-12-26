@@ -1,9 +1,8 @@
 import { PorterError } from "@priemskiyyy/porter";
-import { inject } from "vue";
-import type { ComputedRef } from "vue";
-
 import { PORTER_CONTEXT } from "src/context/PorterContext";
 import type { RegisteredPorter } from "src/types/Register";
+import { inject } from "vue";
+import type { ComputedRef } from "vue";
 
 /**
  * Returns the nearest provider's Porter as a ref, starting nothing, and

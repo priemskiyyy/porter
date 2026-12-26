@@ -1,11 +1,10 @@
 import { PorterError, source } from "@priemskiyyy/porter";
 import type { HttpRequest, HttpResponse } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeTransport } from "src/fakeTransport.fixture";
 import { s3 } from "src/s3";
 import type { S3MultipartOptions } from "src/types/S3MultipartOptions";
+import { expect, test } from "vitest";
 
 type Script = Partial<Record<number, HttpResponse | "NETWORK">>;
 

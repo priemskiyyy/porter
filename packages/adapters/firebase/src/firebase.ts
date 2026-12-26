@@ -5,7 +5,6 @@ import type {
   ReadContext,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type { FirebaseAdapterOptions } from "src/types/FirebaseAdapterOptions";
 import type { FirebaseAdapterStorage } from "src/types/FirebaseAdapterStorage";
 import type { FirebaseStorageFunctionsLike } from "src/types/FirebaseStorageFunctionsLike";

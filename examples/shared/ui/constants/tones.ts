@@ -4,7 +4,6 @@ import type {
   PorterSnapshot,
   TransferState,
 } from "@priemskiyyy/porter";
-
 import type { FactAnswer } from "example-shared/types/FactAnswer";
 import type { Tone } from "example-shared/types/Tone";
 

@@ -3,10 +3,9 @@ import type {
   StorageSummary,
   TransferSummary,
 } from "@priemskiyyy/porter";
-import type { ComputedRef } from "vue";
-
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { usePorter } from "src/composables/usePorter";
+import type { ComputedRef } from "vue";
 
 const NO_STORAGES: StorageSummary[] = [];
 const NO_TRANSFERS: TransferSummary[] = [];

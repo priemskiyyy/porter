@@ -4,7 +4,6 @@ import type {
   AttemptContext,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type { FirebaseReactNativeOptions } from "src/types/FirebaseReactNativeOptions";
 import type { FirebaseReactNativeStorage } from "src/types/FirebaseReactNativeStorage";
 import { callOrMissing } from "src/utils/callOrMissing";

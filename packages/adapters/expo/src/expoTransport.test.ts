@@ -1,10 +1,9 @@
 import { source } from "@priemskiyyy/porter";
-import { createTestClock } from "@priemskiyyy/porter/mock";
 import type { HttpContext, HttpRequest } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
+import { createTestClock } from "@priemskiyyy/porter/mock";
 import { expoTransport } from "src/expoTransport";
 import { createFakeExpoFileSystem } from "src/fakeExpoFileSystem.fixture";
+import { expect, test } from "vitest";
 
 const RAW: HttpRequest = {
   kind: "raw",
@@ -193,7 +192,7 @@ test("a raw body whose staging fails uploads nothing and answers PROVIDER", asyn
 
 test("the upload task's progress is forwarded as it reports it", async () => {
   const fake = createFakeExpoFileSystem();
-  const reported: Array<[number, number | null]> = [];
+  const reported: [number, number | null][] = [];
 
   fake.seed("file:///picker/cat.jpg", new TextEncoder().encode("jpeg"));
   await expoTransport({ sdk: fake.sdk }).send(
@@ -245,7 +244,7 @@ test("the response body is kept up to its maximum", async () => {
 
 test("a form's progress is the native count clamped to the file, which the framing would push past", async () => {
   const fake = createFakeExpoFileSystem();
-  const reported: Array<[number, number | null]> = [];
+  const reported: [number, number | null][] = [];
 
   fake.seed("file:///picker/cat.jpg", new Uint8Array(1_000));
   await expoTransport({ sdk: fake.sdk }).send(
@@ -301,7 +300,7 @@ test("a URI the SDK cannot make a file of fails with SOURCE_UNREADABLE before an
   const transport = expoTransport({ sdk: fake.sdk });
   const uri = source.uri("ph://asset/1");
 
-  const cases: Array<[HttpRequest, HttpContext<"uri" | "bytes">["range"]]> = [
+  const cases: [HttpRequest, HttpContext<"uri" | "bytes">["range"]][] = [
     [RAW, null],
     [RAW, { offset: 0, length: 2 }],
     [FORM, null],

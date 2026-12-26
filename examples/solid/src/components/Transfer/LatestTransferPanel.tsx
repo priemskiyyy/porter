@@ -1,8 +1,5 @@
 import type { Transfer } from "@priemskiyyy/porter";
 import { useTransfer, useTransfers } from "@priemskiyyy/porter-solid";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { EFFECT_WORDS } from "example-shared/formatting/constants/effectWords";
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { formatFileName } from "example-shared/formatting/formatFileName";
@@ -16,6 +13,8 @@ import { EFFECT_TONES, STATUS_TONES } from "example-shared/ui/constants/tones";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { noticeStyles } from "example-shared/ui/styles/noticeStyles";
 import { tagStyles } from "example-shared/ui/styles/tagStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { IconTile } from "src/components/IconTile/IconTile";

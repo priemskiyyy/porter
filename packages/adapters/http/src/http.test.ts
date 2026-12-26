@@ -1,12 +1,11 @@
 import { Porter, PorterError, source } from "@priemskiyyy/porter";
 import type { HttpResponse, PorterErrorCode } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-import { expect, test } from "vitest";
-
 import { createFakeTransport } from "src/fakeTransport.fixture";
 import { http } from "src/http";
 import type { HttpUploadIntent } from "src/types/HttpUploadIntent";
 import type { HttpUploadPlan } from "src/types/HttpUploadPlan";
+import { expect, test } from "vitest";
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -137,7 +136,7 @@ test("with a completion step, the backend's confirmation completes the write wit
   expect(stages).toEqual(["preparing", "transferring", "finalizing"]);
 });
 
-const REFUSALS: Array<[number, PorterErrorCode]> = [
+const REFUSALS: [number, PorterErrorCode][] = [
   [409, "ALREADY_EXISTS"],
   [412, "ALREADY_EXISTS"],
   [403, "UNAUTHORIZED"],
@@ -252,7 +251,7 @@ test("Retry-After in seconds or as a date sets when the retry runs", async () =>
   for (const [header, delay] of [
     ["2", 2_000],
     [new Date(5_000).toUTCString(), 5_000],
-  ] satisfies Array<[string, number]>) {
+  ] satisfies [string, number][]) {
     let calls = 0;
 
     const { photos, clock } = createPorter({

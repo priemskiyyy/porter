@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import {
   METADATA,
   createPorter,
@@ -8,6 +6,7 @@ import {
   note,
 } from "src/utils/porter.fixture";
 import { PorterError } from "src/utils/PorterError";
+import { expect, test } from "vitest";
 
 test("a retryable failure with no effect is retried after its backoff", async () => {
   const { files, control, clock } = createPorter();

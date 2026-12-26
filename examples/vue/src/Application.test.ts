@@ -1,10 +1,9 @@
 import { fireEvent, within } from "@testing-library/dom";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createApp, nextTick } from "vue";
-
 import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 import type { ParcelRuntime } from "example-shared/runtime/types/ParcelRuntime";
 import Application from "src/Application.vue";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { createApp, nextTick } from "vue";
 
 const disposals: (() => void)[] = [];
 

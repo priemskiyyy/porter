@@ -1,9 +1,8 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeStorageManager } from "src/fakeStorageManager.fixture";
 import { opfs } from "src/opfs";
+import { expect, test } from "vitest";
 
 test("opfs passes the adapter conformance suite", async () => {
   let latest = createFakeStorageManager();

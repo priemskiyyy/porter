@@ -1,5 +1,4 @@
 import type { AttemptContext } from "@priemskiyyy/porter";
-
 import type { FirebaseTaskLike } from "src/types/FirebaseTaskLike";
 import type { FirebaseTaskSnapshotLike } from "src/types/FirebaseTaskSnapshotLike";
 import { CANCEL_RETRIES, CANCEL_RETRY_DELAY } from "src/utils/constants/cancel";

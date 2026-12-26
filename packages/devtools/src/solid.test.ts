@@ -2,10 +2,9 @@ import { PorterProvider } from "@priemskiyyy/porter-solid";
 import { cleanup, render } from "@solidjs/testing-library";
 import { createComponent, createSignal } from "solid-js";
 import { hydrate } from "solid-js/web";
-import { afterEach, expect, test } from "vitest";
-
 import { createPorter } from "src/porter.fixture";
 import { PorterDevtools } from "src/solid";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

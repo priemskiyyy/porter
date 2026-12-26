@@ -1,5 +1,4 @@
 import type { PorterDiagnosticEvent } from "@priemskiyyy/porter";
-
 import { COMPLETION_WORDS } from "example-shared/formatting/constants/completionWords";
 import { EFFECT_WORDS } from "example-shared/formatting/constants/effectWords";
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";

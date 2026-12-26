@@ -1,5 +1,4 @@
 import type { z } from "zod";
-
 import { json } from "porter-integration/backend/createApiServer";
 import type { Route } from "porter-integration/backend/createApiServer";
 import { deviceReport, readJson } from "porter-integration/backend/requests";

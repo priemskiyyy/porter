@@ -1,8 +1,6 @@
 import { XIcon } from "@phosphor-icons/react";
 import type { Transfer } from "@priemskiyyy/porter";
 import { useTransfer } from "@priemskiyyy/porter-react";
-import type React from "react";
-
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { formatFileName } from "example-shared/formatting/formatFileName";
 import { formatProgress } from "example-shared/formatting/formatProgress";
@@ -10,6 +8,7 @@ import { formatTransferStatus } from "example-shared/formatting/formatTransferSt
 import { STATUS_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { isTransferEnded } from "example-shared/utils/isTransferEnded";
+import type React from "react";
 import { EffectBadge } from "src/components/Badge/EffectBadge";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 import { ProgressBar } from "src/components/ProgressBar/ProgressBar";

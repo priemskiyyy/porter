@@ -1,6 +1,5 @@
 import { createSignal, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import type { StoredValue } from "src/types/internal/StoredValue";
 
 // Blocked or corrupt storage reads as `fallback` and a refused write still updates the signal, so the panel always renders.

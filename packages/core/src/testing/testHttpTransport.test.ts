@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { testHttpTransport } from "src/testing/testHttpTransport";
 import type { FakeHttpAnswer } from "src/testing/types/FakeHttpAnswer";
 import type { HttpTransportFixture } from "src/testing/types/HttpTransportFixture";
@@ -7,6 +5,7 @@ import type { ReceivedHttpRequest } from "src/testing/types/ReceivedHttpRequest"
 import type { HttpTransport } from "src/types/HttpTransport";
 import { PorterError } from "src/utils/PorterError";
 import { source } from "src/utils/source";
+import { expect, test } from "vitest";
 
 const lowercase = (headers: Record<string, string>) =>
   Object.fromEntries(

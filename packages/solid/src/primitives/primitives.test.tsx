@@ -1,8 +1,6 @@
 import type { Transfer } from "@priemskiyyy/porter";
 import { cleanup, render } from "@solidjs/testing-library";
 import { createEffect, createRenderEffect, createSignal, on } from "solid-js";
-import { afterEach, expect, test } from "vitest";
-
 import { PorterProvider } from "src/context/PorterProvider";
 import {
   countSubscriptions,
@@ -14,6 +12,7 @@ import { useDiagnostics } from "src/primitives/useDiagnostics";
 import { usePorter } from "src/primitives/usePorter";
 import { useTransfer } from "src/primitives/useTransfer";
 import { useTransfers } from "src/primitives/useTransfers";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(cleanup);
 

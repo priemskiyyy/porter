@@ -1,6 +1,5 @@
 import type { StorageSummary } from "@priemskiyyy/porter";
 import { Index, Show } from "solid-js";
-
 import { formatStorageLine } from "src/formatting/formatStorageLine";
 import { formatStorageWrites } from "src/formatting/formatStorageWrites";
 

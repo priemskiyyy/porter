@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { Porter } from "src/utils/Porter";
 import { createPorter, flush, note } from "src/utils/porter.fixture";
+import { expect, test } from "vitest";
 
 test("no more writes run at once than the concurrency allows, in the order asked", async () => {
   const { files, control } = createPorter({ limits: { concurrency: 2 } });

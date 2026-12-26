@@ -1,5 +1,4 @@
 import type { PorterDiagnosticEvent } from "@priemskiyyy/porter";
-
 import type { RecordedEventKind } from "src/types/internal/RecordedEventKind";
 
 /** The kind each diagnostic event is filed under: every failure is an error. */

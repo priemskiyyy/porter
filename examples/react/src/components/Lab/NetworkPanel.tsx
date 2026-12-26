@@ -1,12 +1,11 @@
 import { EraserIcon, TerminalIcon } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { NetworkLog } from "example-shared/backend/types/NetworkLog";
 import { formatBytes } from "example-shared/formatting/formatBytes";
 import { formatDuration } from "example-shared/formatting/formatDuration";
 import { formatNetworkOutcome } from "example-shared/formatting/formatNetworkOutcome";
 import { getNetworkTone } from "example-shared/formatting/getNetworkTone";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

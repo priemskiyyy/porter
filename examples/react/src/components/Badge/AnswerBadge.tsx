@@ -1,8 +1,7 @@
-import type React from "react";
-
 import { ANSWER_WORDS } from "example-shared/formatting/constants/factWords";
 import type { FactAnswer } from "example-shared/types/FactAnswer";
 import { ANSWER_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { ANSWER_ICONS } from "src/utils/constants/icons";
 

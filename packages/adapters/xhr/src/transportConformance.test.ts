@@ -6,14 +6,13 @@ import type {
   HttpTransportFixture,
   ReceivedHttpRequest,
 } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeXhr } from "src/fakeXmlHttpRequest.fixture";
 import type {
   FakeXhrAnswer,
   FakeXhrRequest,
 } from "src/fakeXmlHttpRequest.fixture";
 import { xhrTransport } from "src/xhrTransport";
+import { expect, test } from "vitest";
 
 type Hints = { name: string; contentType: string };
 

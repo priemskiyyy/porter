@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
+import { expect, test } from "vitest";
 
 test("advance runs due timers in order, including timers they set, and stops at the target", () => {
   const clock = createTestClock({ now: 1_000 });

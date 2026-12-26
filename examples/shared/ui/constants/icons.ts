@@ -15,9 +15,7 @@ import flask from "@phosphor-icons/core/duotone/flask-duotone.svg?url";
 import hardDrives from "@phosphor-icons/core/duotone/hard-drives-duotone.svg?url";
 import pulse from "@phosphor-icons/core/duotone/pulse-duotone.svg?url";
 import tray from "@phosphor-icons/core/duotone/tray-duotone.svg?url";
-
 import type { DestinationEffect, TransferState } from "@priemskiyyy/porter";
-
 import type { FactAnswer } from "example-shared/types/FactAnswer";
 
 /** The Phosphor icons the Vue, Solid and Svelte examples draw as CSS masks. */

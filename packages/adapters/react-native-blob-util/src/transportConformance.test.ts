@@ -5,11 +5,10 @@ import type {
   HttpTransportFixture,
   ReceivedHttpRequest,
 } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { blobUtilTransport } from "src/blobUtilTransport";
 import { createFakeBlobUtil } from "src/fakeBlobUtil.fixture";
 import type { FakeRequest } from "src/fakeBlobUtil.fixture";
+import { expect, test } from "vitest";
 
 // Named unlike the request's file, as a picked file is.
 const PICKED = "/picker/7F3A91C2.bin";

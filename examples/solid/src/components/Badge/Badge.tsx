@@ -1,7 +1,6 @@
-import type { ParentComponent } from "solid-js";
-
 import type { Tone } from "example-shared/types/Tone";
 import { badgeStyles } from "example-shared/ui/styles/badgeStyles";
+import type { ParentComponent } from "solid-js";
 
 type BadgeProps = { tone: Tone };
 

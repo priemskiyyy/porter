@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { ValueStore } from "src/utils/common/ValueStore";
+import { expect, test } from "vitest";
 
 test("a listener hears every change after it subscribed, and none at once", () => {
   const store = new ValueStore(1);

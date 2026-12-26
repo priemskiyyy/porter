@@ -1,7 +1,6 @@
 import type { PorterDiagnosticEvent } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
 import { describeEvent } from "src/utils/describeEvent";
+import { expect, test } from "vitest";
 
 const storage = { name: "photos" };
 const transfer = { id: "7", attempt: 2 };

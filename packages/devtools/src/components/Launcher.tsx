@@ -1,5 +1,4 @@
 import type { PorterSnapshot } from "@priemskiyyy/porter";
-
 import { PorterIcon } from "src/components/PorterIcon";
 import { formatLauncherLabel } from "src/formatting/formatLauncherLabel";
 import { useAutoFocus } from "src/hooks/useAutoFocus";

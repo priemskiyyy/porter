@@ -1,16 +1,4 @@
 import type { Transfer } from "@priemskiyyy/porter";
-import { afterEach, expect, test, vi } from "vitest";
-import {
-  createApp,
-  createSSRApp,
-  defineComponent,
-  h,
-  nextTick,
-  shallowRef,
-} from "vue";
-import type { ShallowRef } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import {
   countSubscriptions,
   createPorter,
@@ -22,6 +10,17 @@ import { usePorter } from "src/composables/usePorter";
 import { useTransfer } from "src/composables/useTransfer";
 import { useTransfers } from "src/composables/useTransfers";
 import { PorterProvider } from "src/context/PorterProvider";
+import { afterEach, expect, test, vi } from "vitest";
+import type { ShallowRef } from "vue";
+import {
+  createApp,
+  createSSRApp,
+  defineComponent,
+  h,
+  nextTick,
+  shallowRef,
+} from "vue";
+import { renderToString } from "vue/server-renderer";
 
 afterEach(() => {
   document.body.replaceChildren();

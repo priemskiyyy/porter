@@ -1,6 +1,5 @@
 import { http } from "@priemskiyyy/porter-http";
 import { xhrTransport } from "@priemskiyyy/porter-xhr";
-
 import { requestBackend } from "porter-integration/page/requestBackend";
 import {
   FILE_METADATA_SCHEMA,

@@ -1,10 +1,9 @@
 import { FolderOpenIcon } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-import type { ChangeEvent } from "react";
-
 import { SAMPLE_FILES } from "example-shared/parcel/constants/samples";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
+import type { ChangeEvent } from "react";
 import { SampleFileButton } from "src/components/Inbox/SampleFileButton";
 
 type FilePickerProps = { onFilePick: (file: File) => void };

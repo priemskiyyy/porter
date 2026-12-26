@@ -1,10 +1,9 @@
 import type { WriteMode } from "@priemskiyyy/porter";
-import { createSignal } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { ParcelServer } from "example-shared/backend/types/ParcelServer";
 import { ICONS } from "example-shared/ui/constants/icons";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type { Component } from "solid-js";
+import { createSignal } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { ModeSwitch } from "src/components/Parcel/ModeSwitch";
 import { SampleList } from "src/components/Parcel/SampleList";

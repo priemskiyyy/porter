@@ -1,9 +1,8 @@
 import { source } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { memory } from "src/memory";
+import { expect, test } from "vitest";
 
 // Two files, as no check writes more than two keys.
 const QUOTA = { files: 2 };

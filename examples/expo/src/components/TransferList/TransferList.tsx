@@ -1,7 +1,6 @@
 import { useTransfers } from "@priemskiyyy/porter-react";
 import type React from "react";
 import { StyleSheet, View } from "react-native";
-
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { TransferRow } from "src/components/TransferRow/TransferRow";

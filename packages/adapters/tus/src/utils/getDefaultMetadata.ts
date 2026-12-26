@@ -1,5 +1,4 @@
 import type { WriteMode, WriteRequest } from "@priemskiyyy/porter";
-
 import { getFileName } from "src/utils/getFileName";
 
 // tusd and most servers read `filename` and `filetype`; `key` says where the

@@ -1,9 +1,8 @@
-import { PorterDevtools as Devtools } from "@priemskiyyy/porter-devtools";
 import { usePorter } from "@priemskiyyy/porter-svelte";
-import type { Attachment } from "svelte/attachments";
-
 import type { PorterDevtoolsProps } from "src/types/internal/PorterDevtoolsProps";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/limits";
+import type { Attachment } from "svelte/attachments";
+import { PorterDevtools as Devtools } from "@priemskiyyy/porter-devtools";
 
 /**
  * Creates an attachment that mounts the panel for the nearest

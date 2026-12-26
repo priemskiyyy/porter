@@ -1,10 +1,9 @@
 import { source } from "@priemskiyyy/porter";
 import type { HttpResponse } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeTransport } from "src/fakeTransport.fixture";
 import { http } from "src/http";
+import { expect, test } from "vitest";
 
 const OK: HttpResponse = { status: 200, headers: {}, body: "" };
 

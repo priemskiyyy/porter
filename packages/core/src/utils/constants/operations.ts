@@ -30,7 +30,7 @@ export const UNSUPPORTED_OPERATIONS: FileOperations = Object.freeze({
 });
 
 /** Every operation an adapter may provide, in the order diagnostics list them. */
-export const OPERATION_NAMES: Array<keyof StorageOperations> = freezeList([
+export const OPERATION_NAMES: (keyof StorageOperations)[] = freezeList([
   "write",
   "stat",
   "read",

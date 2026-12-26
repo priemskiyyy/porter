@@ -86,7 +86,7 @@ export const createFakeTus = () => {
   const calls: string[] = [];
   const failures: FakeFailure[] = [];
   const holds: Hold[] = [];
-  const runs: Array<Promise<void>> = [];
+  const runs: Promise<void>[] = [];
   let created = 0;
 
   const takeHold = (at: HoldPoint, offset: number | null) => {

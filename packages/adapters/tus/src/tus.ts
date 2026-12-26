@@ -5,7 +5,6 @@ import type {
   WriteMode,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type { TusLike } from "src/types/TusLike";
 import type { TusOptions } from "src/types/TusOptions";
 import type { TusStorage } from "src/types/TusStorage";

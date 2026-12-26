@@ -8,8 +8,6 @@ import type {
 import { createMockStorage, createTestClock } from "@priemskiyyy/porter/mock";
 import type { MockAttempt } from "@priemskiyyy/porter/mock";
 import { fireEvent, within } from "@testing-library/dom";
-import { afterEach, expect, test, vi } from "vitest";
-
 import {
   countSubscriptions,
   createPorter,
@@ -18,6 +16,7 @@ import {
 } from "src/porter.fixture";
 import { PorterDevtools } from "src/PorterDevtools";
 import type { PorterDevtoolsOptions } from "src/types/PorterDevtoolsOptions";
+import { afterEach, expect, test, vi } from "vitest";
 
 const SECRET = "secret-customer-name";
 const PREFERENCES_KEY = "@priemskiyyy/porter-devtools";

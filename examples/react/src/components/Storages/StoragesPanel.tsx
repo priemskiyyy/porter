@@ -1,7 +1,6 @@
 import { HardDrivesIcon } from "@phosphor-icons/react";
 import { useDiagnostics } from "@priemskiyyy/porter-react";
 import type React from "react";
-
 import { Badge } from "src/components/Badge/Badge";
 import { Panel } from "src/components/Panel/Panel";
 import { StorageCard } from "src/components/Storages/StorageCard";

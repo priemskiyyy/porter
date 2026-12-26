@@ -1,5 +1,4 @@
 import type { PorterSnapshot } from "@priemskiyyy/porter";
-
 import { PorterIcon } from "src/components/PorterIcon";
 import { formatCounters } from "src/formatting/formatCounters";
 import type { PanelPosition } from "src/types/internal/PanelPosition";

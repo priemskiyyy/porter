@@ -4,7 +4,6 @@ import type {
   TransferState,
 } from "@priemskiyyy/porter";
 import type { Accessor } from "solid-js";
-
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 
 const NO_TRANSFER: ObservableValue<null> = Object.freeze({

@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
 import { bytes, createPorter, flush, note } from "src/utils/porter.fixture";
 import { source } from "src/utils/source";
+import { expect, test, vi } from "vitest";
 
 test("the snapshot names storages and transfers, and never a key", async () => {
   const { porter, files, control } = createPorter();
@@ -219,7 +218,7 @@ test("the snapshot drops a transfer the history trims, even when nothing else ch
 
 test("what an event and a retrying state publish is frozen all the way down", async () => {
   const { porter, files, control } = createPorter();
-  const errors: Array<{ code: string }> = [];
+  const errors: { code: string }[] = [];
 
   porter.diagnostics.events.subscribe((event) => {
     if ("error" in event) {

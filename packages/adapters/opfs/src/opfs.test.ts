@@ -1,11 +1,10 @@
 import { Porter, source } from "@priemskiyyy/porter";
 import type { PorterDiagnostics } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
 import { createFakeStorageManager } from "src/fakeStorageManager.fixture";
 import { opfs } from "src/opfs";
 import type { FileSystemDirectoryHandleLike } from "src/types/FileSystemDirectoryHandleLike";
 import type { StorageManagerLike } from "src/types/StorageManagerLike";
+import { expect, test } from "vitest";
 
 const encoder = new TextEncoder();
 

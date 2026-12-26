@@ -1,7 +1,6 @@
-import { computed, defineComponent, provide } from "vue";
-
 import { PORTER_CONTEXT } from "src/context/PorterContext";
 import type { RegisteredPorter } from "src/types/Register";
+import { computed, defineComponent, provide } from "vue";
 
 /**
  * The props of `PorterProvider`: the Porter it publishes.

@@ -1,8 +1,6 @@
 import { Porter, source } from "@priemskiyyy/porter";
 import type { DestinationEffect, PorterErrorCode } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-import { afterEach, expect, test, vi } from "vitest";
-
 import {
   createApiError,
   createFakeSupabaseStorage,
@@ -10,6 +8,7 @@ import {
 } from "src/fakeSupabaseStorage.fixture";
 import { supabase } from "src/supabase";
 import type { SupabaseErrorLike } from "src/types/SupabaseErrorLike";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -415,7 +414,7 @@ test("a read after an upsert returns the new bytes, not a response the HTTP cach
 });
 
 test("remove fails with the follow-up info's error unless it says the object is missing", async () => {
-  const cases: Array<[SupabaseErrorLike, PorterErrorCode]> = [
+  const cases: [SupabaseErrorLike, PorterErrorCode][] = [
     [createApiError(500, "500"), "UNAVAILABLE"],
     [createApiError(403, "403"), "UNAUTHORIZED"],
     [createUnknownError(new TypeError("Failed to fetch")), "NETWORK"],
@@ -473,9 +472,12 @@ test("a write cancelled as it begins to transfer calls Supabase nothing", async 
   expect(fake.calls).toEqual([]);
 });
 
-const WRITE_FAILURES: Array<
-  [string, SupabaseErrorLike, PorterErrorCode, DestinationEffect]
-> = [
+const WRITE_FAILURES: [
+  string,
+  SupabaseErrorLike,
+  PorterErrorCode,
+  DestinationEffect,
+][] = [
   [
     "HTTP 400 with 409 in the body",
     createApiError(400, "409"),

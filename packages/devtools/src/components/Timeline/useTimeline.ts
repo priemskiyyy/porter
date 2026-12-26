@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import { useContext } from "solid-js";
-
 import { TimelineContext } from "src/components/Timeline/TimelineContext";
 
 export const useTimeline = () => {

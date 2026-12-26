@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import { DECODE_URI_KEPT } from "src/utils/constants/supabase";
 
 // The server signs decodeURI(path) and storage-js wraps the answer in encodeURI, so a character decodeURI keeps escaped (& + = , ; : @ $) is sent raw, and ? and # survive neither way.

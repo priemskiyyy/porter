@@ -1,9 +1,8 @@
-import type React from "react";
-
 import { formatBytes } from "example-shared/formatting/formatBytes";
 import { createSampleFile } from "example-shared/parcel/createSampleFile";
 import type { SampleFile } from "example-shared/parcel/types/SampleFile";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { FileKindIcon } from "src/components/FileKindIcon/FileKindIcon";
 
 type SampleFileButtonProps = {

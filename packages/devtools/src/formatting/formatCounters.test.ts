@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatCounters } from "src/formatting/formatCounters";
+import { expect, test } from "vitest";
 
 test("the header counts the transfers running and the transfers waiting", () => {
   expect(formatCounters({ running: 1, waiting: 0 })).toBe(

@@ -1,10 +1,9 @@
 import type { WriteMode } from "@priemskiyyy/porter";
-import { For } from "solid-js";
-import type { Component } from "solid-js";
-
 import { MODE_WORDS } from "example-shared/formatting/constants/modeWords";
 import { WRITE_MODES } from "example-shared/parcel/constants/modes";
 import { segmentStyles } from "example-shared/ui/styles/segmentStyles";
+import type { Component } from "solid-js";
+import { For } from "solid-js";
 
 type ModeSwitchProps = {
   mode: WriteMode;

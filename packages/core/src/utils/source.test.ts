@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { source } from "src/utils/source";
+import { expect, test } from "vitest";
 
 test("bytes are copied when the source is built, so changing the view afterwards changes nothing", () => {
   const view = new Uint8Array([1, 2, 3]);

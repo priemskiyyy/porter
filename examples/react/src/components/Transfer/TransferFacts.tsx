@@ -1,10 +1,9 @@
 import type { TransferState } from "@priemskiyyy/porter";
-import type React from "react";
-
 import { EFFECT_WORDS } from "example-shared/formatting/constants/effectWords";
 import { FACT_WORDS } from "example-shared/formatting/constants/factWords";
 import { formatProgress } from "example-shared/formatting/formatProgress";
 import { getTransferFacts } from "example-shared/formatting/getTransferFacts";
+import type React from "react";
 import { AnswerBadge } from "src/components/Badge/AnswerBadge";
 import { TransferFact } from "src/components/Transfer/TransferFact";
 

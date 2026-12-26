@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import { useContext } from "react";
-
 import { PorterContext } from "src/context/PorterContext";
 import type { RegisteredPorter } from "src/types/Register";
 

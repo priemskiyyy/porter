@@ -1,10 +1,9 @@
 import { PorterDevtools } from "@priemskiyyy/porter-devtools/solid";
 import { PorterProvider } from "@priemskiyyy/porter-solid";
-import type { Component } from "solid-js";
-
 import type { ParcelRuntime } from "example-shared/runtime/types/ParcelRuntime";
 import { SHOW_DEVTOOLS } from "example-shared/ui/constants/devtools";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type { Component } from "solid-js";
 import { Header } from "src/components/Header/Header";
 import { ParcelApp } from "src/components/Parcel/ParcelApp";
 import { LatestTransferPanel } from "src/components/Transfer/LatestTransferPanel";

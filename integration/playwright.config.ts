@@ -1,5 +1,4 @@
 import { defineConfig, devices } from "@playwright/test";
-
 import { PORTS } from "porter-integration/shared/endpoints";
 
 const reuseExistingServer = process.env.CI === undefined;

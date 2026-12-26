@@ -1,5 +1,4 @@
 import type { FileMetadata } from "@priemskiyyy/porter";
-
 import type { AmplifyStorageLike } from "src/types/AmplifyStorageLike";
 
 type Properties = Awaited<ReturnType<AmplifyStorageLike["getProperties"]>>;

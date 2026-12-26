@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import { useCallback, useEffect, useRef, useState } from "react";
-
 import type { SharedFiles } from "src/types/SharedFiles";
 import { SHARED_FILES_SCHEMA } from "src/utils/constants/schemas";
 import { requestParcel } from "src/utils/requestParcel";

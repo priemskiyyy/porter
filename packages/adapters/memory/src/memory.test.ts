@@ -1,7 +1,6 @@
 import { Porter, source } from "@priemskiyyy/porter";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { memory } from "src/memory";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

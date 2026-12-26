@@ -1,10 +1,9 @@
 import { Porter, source } from "@priemskiyyy/porter";
 import type { AttemptContext, DestinationEffect } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createFakeFirebaseStorageModule } from "src/fakeFirebaseStorageModule.fixture";
 import { firebaseReactNative } from "src/firebaseReactNative";
+import { afterEach, expect, test, vi } from "vitest";
 
 const encoder = new TextEncoder();
 
@@ -392,7 +391,7 @@ test("a missing local file fails with SOURCE_UNREADABLE and effect none, keeping
 });
 
 test("a refused write fails with its code and effect none", async () => {
-  const refusals: Array<[string, string]> = [
+  const refusals: [string, string][] = [
     ["unauthorized", "UNAUTHORIZED"],
     ["unauthenticated", "UNAUTHORIZED"],
     ["quota-exceeded", "QUOTA_EXCEEDED"],
@@ -414,7 +413,7 @@ test("a refused write fails with its code and effect none", async () => {
 });
 
 test("a failure the provider may have acted on keeps effect unknown", async () => {
-  const failures: Array<[string, string]> = [
+  const failures: [string, string][] = [
     ["retry-limit-exceeded", "NETWORK"],
     ["cancelled", "CANCELLED"],
     ["non-matching-checksum", "PROVIDER"],

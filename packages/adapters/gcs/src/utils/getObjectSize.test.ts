@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getObjectSize } from "src/utils/getObjectSize";
+import { expect, test } from "vitest";
 
 const answer = (body: string) => ({ status: 200, headers: {}, body });
 

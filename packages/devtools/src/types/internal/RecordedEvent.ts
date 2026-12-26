@@ -1,5 +1,4 @@
 import type { PorterDiagnosticEvent } from "@priemskiyyy/porter";
-
 import type { RecordedEventKind } from "src/types/internal/RecordedEventKind";
 
 export type RecordedEvent = {

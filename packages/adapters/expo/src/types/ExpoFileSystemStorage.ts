@@ -3,7 +3,6 @@ import type {
   StorageOperations,
   WriteOperation,
 } from "@priemskiyyy/porter";
-
 import type { ExpoFileSystemLike } from "src/types/ExpoFileSystemLike";
 
 /**

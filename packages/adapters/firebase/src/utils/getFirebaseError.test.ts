@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFirebaseError } from "src/utils/getFirebaseError";
+import { expect, test } from "vitest";
 
 test("a code the SDK cannot have sent, such as an inherited property name, maps to PROVIDER and never to a function", () => {
   for (const code of [

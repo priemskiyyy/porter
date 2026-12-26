@@ -1,10 +1,10 @@
-import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
-import type { RetryPolicy } from "src/types/internal/RetryPolicy";
-import type { WriteValidation } from "src/types/internal/WriteValidation";
 import type { AdapterCommit } from "src/types/AdapterCommit";
 import type { AttemptContext } from "src/types/AttemptContext";
 import type { DestinationEffect } from "src/types/DestinationEffect";
 import type { FileMetadata } from "src/types/FileMetadata";
+import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
+import type { RetryPolicy } from "src/types/internal/RetryPolicy";
+import type { WriteValidation } from "src/types/internal/WriteValidation";
 import type { PorterClock } from "src/types/PorterClock";
 import type { SourceKind } from "src/types/SourceKind";
 import type { TerminalTransferState } from "src/types/TerminalTransferState";
@@ -98,7 +98,7 @@ export class TransferExecution {
   #effect: DestinationEffect = "none";
   // What the provider committed; once set, an attempt only confirms.
   #commit: AdapterCommit | null = null;
-  #cleanups: Array<() => void> = [];
+  #cleanups: (() => void)[] = [];
   #announced = false;
 
   constructor({ request, ...options }: TransferExecutionOptions) {

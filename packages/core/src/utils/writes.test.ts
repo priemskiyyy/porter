@@ -1,9 +1,7 @@
-import { expect, test } from "vitest";
-
+import { createTestClock } from "src/mock/createTestClock";
 import type { AdapterCommit } from "src/types/AdapterCommit";
 import type { AttemptContext } from "src/types/AttemptContext";
 import type { TransferState } from "src/types/TransferState";
-import { createTestClock } from "src/mock/createTestClock";
 import { Porter } from "src/utils/Porter";
 import {
   METADATA,
@@ -15,6 +13,7 @@ import {
 } from "src/utils/porter.fixture";
 import { PorterError } from "src/utils/PorterError";
 import { source } from "src/utils/source";
+import { expect, test } from "vitest";
 
 test("a write returns queued at once and starts on a later turn", async () => {
   const { files, control } = createPorter();
@@ -337,7 +336,7 @@ test("an exact entry in the allow list accepts that type, ignoring case, spaces 
   const { files } = createPorter();
   const validation = { contentTypes: [" Image/PNG "] };
 
-  const cases: Array<[string, "succeeded" | "failed"]> = [
+  const cases: [string, "succeeded" | "failed"][] = [
     ["image/png", "succeeded"],
     ["IMAGE/PNG; charset=binary", "succeeded"],
     ["image/pngx", "failed"],
@@ -458,7 +457,7 @@ test("progress that is no count of bytes is ignored, and a success ends with its
   });
 
   const transfer = custom.file("note.txt").write(note(), { mode: "upsert" });
-  const seen: Array<{ transferred: number; total: number | null }> = [];
+  const seen: { transferred: number; total: number | null }[] = [];
 
   transfer.state.subscribe(() => {
     seen.push(transfer.state.get().progress);

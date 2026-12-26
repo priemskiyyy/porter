@@ -1,6 +1,5 @@
 import { createComponent, createMemo } from "solid-js";
 import type { ParentProps } from "solid-js";
-
 import { PorterContext } from "src/context/PorterContext";
 import type { RegisteredPorter } from "src/types/Register";
 

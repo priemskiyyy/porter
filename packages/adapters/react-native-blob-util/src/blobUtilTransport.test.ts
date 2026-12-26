@@ -1,10 +1,9 @@
 import { source } from "@priemskiyyy/porter";
-import { createTestClock } from "@priemskiyyy/porter/mock";
 import type { HttpContext, HttpRequest } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
+import { createTestClock } from "@priemskiyyy/porter/mock";
 import { blobUtilTransport } from "src/blobUtilTransport";
 import { createFakeBlobUtil } from "src/fakeBlobUtil.fixture";
+import { expect, test } from "vitest";
 
 const RAW: HttpRequest = {
   kind: "raw",
@@ -151,7 +150,7 @@ test("a slice that cannot be removed never replaces the response of a request th
 });
 
 test("upload progress is forwarded as the SDK reports it", async () => {
-  const reported: Array<[number, number | null]> = [];
+  const reported: [number, number | null][] = [];
 
   const fake = createSeededFake({
     answer: (request) => {

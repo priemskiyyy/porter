@@ -1,9 +1,8 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { blobUtilFileSystem } from "src/blobUtilFileSystem";
 import { createFakeBlobUtil } from "src/fakeBlobUtil.fixture";
+import { expect, test } from "vitest";
 
 test("react-native-blob-util passes the adapter conformance suite", async () => {
   let latest = createFakeBlobUtil();

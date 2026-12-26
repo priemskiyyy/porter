@@ -1,8 +1,7 @@
 import { Porter, source } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
 import { expoFileSystem } from "src/expoFileSystem";
 import { createFakeExpoFileSystem } from "src/fakeExpoFileSystem.fixture";
+import { expect, test } from "vitest";
 
 const encoder = new TextEncoder();
 

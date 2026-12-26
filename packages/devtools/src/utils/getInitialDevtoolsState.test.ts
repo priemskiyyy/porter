@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getInitialDevtoolsState } from "src/utils/getInitialDevtoolsState";
+import { expect, test } from "vitest";
 
 test("the initial state opens only when asked, never moves focus on mount, and has seen nothing", () => {
   expect(getInitialDevtoolsState(false)).toEqual({

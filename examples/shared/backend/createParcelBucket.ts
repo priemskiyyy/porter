@@ -5,7 +5,6 @@ import type {
   HttpResponse,
   HttpTransport,
 } from "@priemskiyyy/porter";
-
 import { getHeader } from "example-shared/backend/getHeader";
 import type { BucketObject } from "example-shared/backend/types/BucketObject";
 import type { Grants } from "example-shared/backend/types/Grants";

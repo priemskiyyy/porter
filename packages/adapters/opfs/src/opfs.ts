@@ -5,7 +5,6 @@ import type {
   ReadContext,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type { FileSystemWritableFileStreamLike } from "src/types/FileSystemWritableFileStreamLike";
 import type { OpfsOptions } from "src/types/OpfsOptions";
 import type { OpfsStorage } from "src/types/OpfsStorage";

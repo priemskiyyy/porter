@@ -1,9 +1,8 @@
 import { Porter, source } from "@priemskiyyy/porter";
 import type { PorterDiagnostics } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
 import { blobUtilFileSystem } from "src/blobUtilFileSystem";
 import { createFakeBlobUtil } from "src/fakeBlobUtil.fixture";
+import { expect, test } from "vitest";
 
 const encoder = new TextEncoder();
 

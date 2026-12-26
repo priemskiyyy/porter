@@ -4,7 +4,6 @@ import type {
   AttemptContext,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type { AmplifyBucket } from "src/types/AmplifyBucket";
 import type { AmplifyOptions } from "src/types/AmplifyOptions";
 import type { AmplifyStorage } from "src/types/AmplifyStorage";

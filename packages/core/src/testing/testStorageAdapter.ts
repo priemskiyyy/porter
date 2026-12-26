@@ -1,8 +1,8 @@
+import type { ConformanceReport } from "src/testing/types/ConformanceReport";
+import type { StorageAdapterHarness } from "src/testing/types/StorageAdapterHarness";
 import type { FullFile } from "src/types/internal/FullFile";
 import type { StorageOperations } from "src/types/StorageOperations";
 import type { WriteMode } from "src/types/WriteMode";
-import type { ConformanceReport } from "src/testing/types/ConformanceReport";
-import type { StorageAdapterHarness } from "src/testing/types/StorageAdapterHarness";
 import { freezeList } from "src/utils/common/freezeList";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
 import { createFile } from "src/utils/internal/files/createFile";
@@ -126,7 +126,7 @@ const CHECKS: Check[] = [
     applies: hasWrite,
     run: async ({ file, write, operations }) => {
       const transfer = write(file("written.txt"), FIRST, getMode(operations));
-      const progress: Array<{ transferred: number; total: number | null }> = [];
+      const progress: { transferred: number; total: number | null }[] = [];
 
       const stop = transfer.state.subscribe(() => {
         progress.push(transfer.state.get().progress);

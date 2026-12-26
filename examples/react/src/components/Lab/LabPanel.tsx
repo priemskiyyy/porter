@@ -1,11 +1,10 @@
 import { ArrowCounterClockwiseIcon, FlaskIcon } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { FAULT_WORDS } from "example-shared/formatting/constants/faultWords";
 import type { ParcelLab } from "example-shared/lab/types/ParcelLab";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { LabControl } from "src/components/Lab/LabControl";
 import { LabField } from "src/components/Lab/LabField";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

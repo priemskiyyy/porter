@@ -1,11 +1,10 @@
 import { source } from "@priemskiyyy/porter";
 import type { Transfer } from "@priemskiyyy/porter";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { getTransferFacts } from "example-shared/formatting/getTransferFacts";
 import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 
-const runtimes: Array<ReturnType<typeof createParcelRuntime>> = [];
+const runtimes: ReturnType<typeof createParcelRuntime>[] = [];
 
 // The lab's latency, the bucket's speed and the retry delays all run on
 // the host's timers, so the tests move time instead of waiting for it.

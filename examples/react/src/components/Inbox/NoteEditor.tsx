@@ -6,11 +6,10 @@ import {
   useTransfer,
   useTransfers,
 } from "@priemskiyyy/porter-react";
-import type React from "react";
-import { useId, useState } from "react";
-
 import { formatTransferStatus } from "example-shared/formatting/formatTransferStatus";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
+import { useId, useState } from "react";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 import { NoteAnswer } from "src/components/Inbox/NoteAnswer";
 import { NOTE_MAXIMUM, NOTE_NAME } from "src/utils/constants/notes";

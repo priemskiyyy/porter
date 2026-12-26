@@ -2,7 +2,6 @@ import { Porter } from "@priemskiyyy/porter";
 import { expoFileSystem, expoTransport } from "@priemskiyyy/porter-expo";
 import { http } from "@priemskiyyy/porter-http";
 import * as FileSystem from "expo-file-system";
-
 import { DRAFTS_DIRECTORY } from "src/utils/constants/drafts";
 import {
   FILE_METADATA_SCHEMA,

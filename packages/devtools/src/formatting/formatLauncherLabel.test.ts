@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatLauncherLabel } from "src/formatting/formatLauncherLabel";
+import { expect, test } from "vitest";
 
 test("the launcher is named for what it opens, and counts the errors not yet seen", () => {
   expect(formatLauncherLabel(0)).toBe("Open Porter devtools");

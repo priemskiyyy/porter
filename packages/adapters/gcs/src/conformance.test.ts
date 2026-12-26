@@ -1,10 +1,9 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeGcs } from "src/fakeGcs.fixture";
 import type { FakeFault } from "src/fakeGcs.fixture";
 import { gcs } from "src/gcs";
+import { expect, test } from "vitest";
 
 test("gcs passes the adapter conformance suite", async () => {
   let latest = createFakeGcs();

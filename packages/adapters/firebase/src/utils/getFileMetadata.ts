@@ -1,5 +1,4 @@
 import type { FileMetadata } from "@priemskiyyy/porter";
-
 import type { FirebaseMetadataLike } from "src/types/FirebaseMetadataLike";
 
 export const getFileMetadata = ({

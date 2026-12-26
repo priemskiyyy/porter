@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import { FIREBASE_ERROR_CODES } from "src/utils/constants/errors";
 
 // A NativeFirebaseError carries "storage/<native code>"; its message is the SDK's own text.

@@ -1,14 +1,13 @@
 import type { WriteMode } from "@priemskiyyy/porter";
 import { usePorter } from "@priemskiyyy/porter-react";
-import type React from "react";
-import { useState } from "react";
-import { ScrollView, StyleSheet } from "react-native";
-
 import { getTransferFacts } from "example-shared/formatting/getTransferFacts";
 import {
   ACCEPTED_CONTENT_TYPES,
   MAXIMUM_FILE_SIZE,
 } from "example-shared/parcel/constants/limits";
+import type React from "react";
+import { useState } from "react";
+import { ScrollView, StyleSheet } from "react-native";
 import { DocumentPick } from "src/components/DocumentPick/DocumentPick";
 import { DraftList } from "src/components/DraftList/DraftList";
 import { Header } from "src/components/Header/Header";

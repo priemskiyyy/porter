@@ -1,12 +1,11 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import {
   createApiError,
   createFakeSupabaseStorage,
 } from "src/fakeSupabaseStorage.fixture";
 import { supabase } from "src/supabase";
+import { expect, test } from "vitest";
 
 test("supabase passes the adapter conformance suite", async () => {
   let latest = createFakeSupabaseStorage();

@@ -4,7 +4,6 @@ import type {
   AttemptContext,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type { SupabaseFileApiLike } from "src/types/SupabaseFileApiLike";
 import type { SupabaseOptions } from "src/types/SupabaseOptions";
 import type { SupabaseStorage } from "src/types/SupabaseStorage";
@@ -13,14 +12,14 @@ import { DEFAULT_CONTENT_TYPE } from "src/utils/constants/supabase";
 import { getExpiresIn } from "src/utils/getExpiresIn";
 import { getInfoMetadata } from "src/utils/getInfoMetadata";
 import { getObjectPath } from "src/utils/getObjectPath";
-import { getSupabaseError } from "src/utils/getSupabaseError";
 import { getSigningPath } from "src/utils/getSigningPath";
+import { getSupabaseError } from "src/utils/getSupabaseError";
 import { getSupabaseStatus } from "src/utils/getSupabaseStatus";
 import { getUploadBody } from "src/utils/getUploadBody";
 import { getUploadOptions } from "src/utils/getUploadOptions";
 import { isReactNativeFormData } from "src/utils/isReactNativeFormData";
-import { throwUnlessMissing } from "src/utils/throwUnlessMissing";
 import { readBlob } from "src/utils/readBlob";
+import { throwUnlessMissing } from "src/utils/throwUnlessMissing";
 
 /**
  * A storage over one Supabase Storage bucket, through the supabase-js client

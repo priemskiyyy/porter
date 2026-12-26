@@ -1,8 +1,7 @@
-import type React from "react";
-
 import { EFFECT_WORDS } from "example-shared/formatting/constants/effectWords";
 import { STATUS_MEANINGS } from "example-shared/formatting/constants/statusMeanings";
 import { STATUS_WORDS } from "example-shared/formatting/constants/statusWords";
+import type React from "react";
 import { EffectBadge } from "src/components/Badge/EffectBadge";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 import { EFFECT_ORDER, STATUS_ORDER } from "src/utils/constants/legend";

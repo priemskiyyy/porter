@@ -1,13 +1,12 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { amplify } from "src/amplify";
 import {
   createFakeAmplifyStorage,
   createStorageError,
 } from "src/fakeAmplifyStorage.fixture";
 import type { FakeUploadAnswer } from "src/fakeAmplifyStorage.fixture";
+import { expect, test } from "vitest";
 
 test("amplify passes the adapter conformance suite", async () => {
   let latest = createFakeAmplifyStorage();

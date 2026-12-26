@@ -1,6 +1,5 @@
 import type { Transfer } from "@priemskiyyy/porter";
 import type { Accessor } from "solid-js";
-
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { usePorter } from "src/primitives/usePorter";
 

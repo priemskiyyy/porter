@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockStorage } from "src/mock/createMockStorage";
 import { createTestClock } from "src/mock/createTestClock";
 import { testStorageAdapter } from "src/testing/testStorageAdapter";
@@ -7,6 +5,7 @@ import type { WriteRequest } from "src/types/WriteRequest";
 import { Porter } from "src/utils/Porter";
 import { flush, note } from "src/utils/porter.fixture";
 import { source } from "src/utils/source";
+import { expect, test } from "vitest";
 
 test("the mock storage passes the adapter conformance suite", async () => {
   let latest = createMockStorage();

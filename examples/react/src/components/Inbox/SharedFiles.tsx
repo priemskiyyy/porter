@@ -1,9 +1,8 @@
 import { UsersThreeIcon } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { ParcelServer } from "example-shared/backend/types/ParcelServer";
 import { formatBytes } from "example-shared/formatting/formatBytes";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { FileKindIcon } from "src/components/FileKindIcon/FileKindIcon";
 import { useObservable } from "src/hooks/useObservable";

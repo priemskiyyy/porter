@@ -7,8 +7,6 @@ import type {
   WriteMode,
 } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { amplify } from "src/amplify";
 import {
   createFakeAmplifyStorage,
@@ -17,6 +15,7 @@ import {
 import type { FakeUploadAnswer } from "src/fakeAmplifyStorage.fixture";
 import type { AmplifyOptions } from "src/types/AmplifyOptions";
 import type { AmplifyStorageLike } from "src/types/AmplifyStorageLike";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -509,30 +508,29 @@ test("a multipart write cancelled before the SDK can stop it may still be stored
   expect(fake.read("clip.mp4")).not.toBeNull();
 });
 
-const FAILURES: Array<
-  [string, number | null, PorterErrorCode, DestinationEffect]
-> = [
-  ["AccessDenied", 403, "UNAUTHORIZED", "none"],
-  ["NoSuchBucket", 404, "NOT_FOUND", "none"],
-  ["ConditionalRequestConflict", 409, "UNAVAILABLE", "none"],
-  ["RequestTimeout", 400, "NETWORK", "none"],
-  ["ExpiredToken", 400, "UNAUTHORIZED", "none"],
-  ["InvalidToken", 400, "UNAUTHORIZED", "none"],
-  ["PreconditionFailed", 412, "ALREADY_EXISTS", "unknown"],
-  ["InvalidArgument", 400, "PROVIDER", "none"],
-  ["SlowDown", 503, "RATE_LIMITED", "unknown"],
-  ["InternalError", 500, "UNAVAILABLE", "unknown"],
-  ["ERR_NETWORK", null, "NETWORK", "unknown"],
-  ["ERR_ABORTED", null, "NETWORK", "unknown"],
-  ["NoCredentials", null, "UNAUTHORIZED", "none"],
-  ["NetworkError", null, "NETWORK", "unknown"],
-  ["InvalidStoragePathInput", null, "PROVIDER", "none"],
-  ["NoAmplifyContextError", null, "PROVIDER", "none"],
-  ["NotImplemented", 501, "UNSUPPORTED", "unknown"],
-  ["EntityTooLarge", 400, "SIZE_LIMIT", "none"],
-  ["MetadataTooLarge", 400, "SIZE_LIMIT", "none"],
-  ["Error", null, "PROVIDER", "unknown"],
-];
+const FAILURES: [string, number | null, PorterErrorCode, DestinationEffect][] =
+  [
+    ["AccessDenied", 403, "UNAUTHORIZED", "none"],
+    ["NoSuchBucket", 404, "NOT_FOUND", "none"],
+    ["ConditionalRequestConflict", 409, "UNAVAILABLE", "none"],
+    ["RequestTimeout", 400, "NETWORK", "none"],
+    ["ExpiredToken", 400, "UNAUTHORIZED", "none"],
+    ["InvalidToken", 400, "UNAUTHORIZED", "none"],
+    ["PreconditionFailed", 412, "ALREADY_EXISTS", "unknown"],
+    ["InvalidArgument", 400, "PROVIDER", "none"],
+    ["SlowDown", 503, "RATE_LIMITED", "unknown"],
+    ["InternalError", 500, "UNAVAILABLE", "unknown"],
+    ["ERR_NETWORK", null, "NETWORK", "unknown"],
+    ["ERR_ABORTED", null, "NETWORK", "unknown"],
+    ["NoCredentials", null, "UNAUTHORIZED", "none"],
+    ["NetworkError", null, "NETWORK", "unknown"],
+    ["InvalidStoragePathInput", null, "PROVIDER", "none"],
+    ["NoAmplifyContextError", null, "PROVIDER", "none"],
+    ["NotImplemented", 501, "UNSUPPORTED", "unknown"],
+    ["EntityTooLarge", 400, "SIZE_LIMIT", "none"],
+    ["MetadataTooLarge", 400, "SIZE_LIMIT", "none"],
+    ["Error", null, "PROVIDER", "unknown"],
+  ];
 
 test.each(FAILURES)(
   "a PutObject failing with %s (%s) fails the write with %s and effect %s",

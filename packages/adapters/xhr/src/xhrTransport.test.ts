@@ -1,10 +1,9 @@
 import { source } from "@priemskiyyy/porter";
 import type { HttpContext, HttpRequest } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-import { expect, test, vi } from "vitest";
-
 import { createFakeXhr } from "src/fakeXmlHttpRequest.fixture";
 import { xhrTransport } from "src/xhrTransport";
+import { expect, test, vi } from "vitest";
 
 const RAW: HttpRequest = {
   kind: "raw",
@@ -125,7 +124,7 @@ test("a range sends only that slice of bytes or of a Blob", async () => {
 
 test("upload progress is forwarded, with no total when the length is not computable", async () => {
   const fake = createFakeXhr();
-  const reported: Array<[number, number | null]> = [];
+  const reported: [number, number | null][] = [];
 
   const sending = xhrTransport(fake).send(
     RAW,
@@ -246,7 +245,7 @@ test("a response whose headers React Native reports as null resolves with none",
 });
 
 test("an empty body reports no upload progress, as browsers fire none", async () => {
-  const reported: Array<[number, number | null]> = [];
+  const reported: [number, number | null][] = [];
 
   const fake = createFakeXhr({
     answer: async () => ({ status: 200, headers: "", body: "" }),
@@ -375,7 +374,7 @@ test("a browser adds no content type of its own to a raw body that has none", as
 // React Native 0.86's FormData, as Libraries/Network/FormData.js has it: a
 // part is sent from its `uri` or its string, so a Blob part goes out empty.
 class ReactNativeFormData {
-  parts: Array<[string, string | Blob]> = [];
+  parts: [string, string | Blob][] = [];
 
   append(key: string, value: string | Blob) {
     this.parts.push([key, value]);

@@ -1,10 +1,10 @@
-import type { HttpContext } from "src/types/HttpContext";
-import type { HttpRequest } from "src/types/HttpRequest";
-import type { SourceKind } from "src/types/SourceKind";
 import type { ConformanceReport } from "src/testing/types/ConformanceReport";
 import type { HttpTransportFixture } from "src/testing/types/HttpTransportFixture";
 import type { HttpTransportHarness } from "src/testing/types/HttpTransportHarness";
 import type { ReceivedHttpRequest } from "src/testing/types/ReceivedHttpRequest";
+import type { HttpContext } from "src/types/HttpContext";
+import type { HttpRequest } from "src/types/HttpRequest";
+import type { SourceKind } from "src/types/SourceKind";
 import { freezeList } from "src/utils/common/freezeList";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
 import { PorterError } from "src/utils/PorterError";

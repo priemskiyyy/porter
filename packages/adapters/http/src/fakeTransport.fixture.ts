@@ -16,7 +16,7 @@ type Handler = (
 export const createFakeTransport = (
   handler: Handler = () => ({ status: 200, headers: {}, body: "" }),
 ) => {
-  const sent: Array<{ request: HttpRequest; contentType: string | null }> = [];
+  const sent: { request: HttpRequest; contentType: string | null }[] = [];
 
   const transport: HttpTransport<"bytes" | "blob"> = {
     sources: ["bytes", "blob"],

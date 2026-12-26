@@ -1,7 +1,7 @@
+import type { StorageFaults } from "src/testing/types/StorageFaults";
 import type { Source } from "src/types/Source";
 import type { StorageAdapter } from "src/types/StorageAdapter";
 import type { StorageOperations } from "src/types/StorageOperations";
-import type { StorageFaults } from "src/testing/types/StorageFaults";
 
 /**
  * How the conformance suite reaches one adapter: a fresh instance over an

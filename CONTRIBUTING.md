@@ -11,6 +11,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `examples/*`: Parcel, one small file-sharing inbox shown in every framework the bindings cover, plus Expo and a server.
 - `docs/`: the VitePress site.
 - `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions; `verify-no-any.mjs` fails on a name, a type or an answer that is or holds an `any`; `mutate.mjs` plants the mistakes of `mutants.mjs`, one at a time and only in what Vitest loads, and fails if the tests stay green.
+- `pnpm lint:canon` runs the rules of Canon, which is a private package of the maintainer: it needs `ASSAY_CANON`, the path of a built checkout, and runs by hand.
 - `tools/typescript-7`: the second compiler. Every package compiles on both.
 
 Runtime owners and helpers live in `src/utils/`, shared helpers in `src/utils/common/`, constants in `src/utils/constants/<topic>.ts` as UPPER_SNAKE values, and public types in `src/types/`, one type per file. Internal contracts belong in each folder's `internal/` directory, so `src/types/internal/` holds the types no consumer sees and `src/utils/internal/<topic>/` the machinery no consumer may import. The core's mock storage and test clock live in `src/mock/` and the conformance suite in `src/testing/`. Typecheck-only expectations sit beside their sources as `*.contracts.ts`.

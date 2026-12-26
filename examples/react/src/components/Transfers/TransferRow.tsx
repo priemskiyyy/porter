@@ -1,13 +1,12 @@
 import type { Transfer } from "@priemskiyyy/porter";
 import { useTransfer } from "@priemskiyyy/porter-react";
-import type React from "react";
-
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatFileName } from "example-shared/formatting/formatFileName";
 import { formatProgress } from "example-shared/formatting/formatProgress";
 import { formatTransferStatus } from "example-shared/formatting/formatTransferStatus";
 import { tagStyles } from "example-shared/ui/styles/tagStyles";
+import type React from "react";
 import { EffectBadge } from "src/components/Badge/EffectBadge";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 

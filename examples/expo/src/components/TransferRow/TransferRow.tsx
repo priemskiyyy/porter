@@ -1,14 +1,13 @@
 import type { Transfer } from "@priemskiyyy/porter";
 import { useTransfer } from "@priemskiyyy/porter-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatFileName } from "example-shared/formatting/formatFileName";
 import { formatProgress } from "example-shared/formatting/formatProgress";
 import { formatTransferStatus } from "example-shared/formatting/formatTransferStatus";
 import { getProgressShare } from "example-shared/formatting/getProgressShare";
 import { STATUS_TONES } from "example-shared/ui/constants/tones";
 import { isTransferEnded } from "example-shared/utils/isTransferEnded";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Button } from "src/components/Button/Button";
 import { COLORS, TONE_COLORS } from "src/utils/constants/colors";

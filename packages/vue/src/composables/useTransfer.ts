@@ -3,10 +3,9 @@ import type {
   Transfer,
   TransferState,
 } from "@priemskiyyy/porter";
+import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { toValue } from "vue";
 import type { ComputedRef, MaybeRefOrGetter } from "vue";
-
-import { useObservableValue } from "src/composables/internal/useObservableValue";
 
 const NO_TRANSFER: ObservableValue<null> = Object.freeze({
   get: () => null,

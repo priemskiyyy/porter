@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { styles } from "src/styles";
+import { expect, test } from "vitest";
 
 type Rgb = [number, number, number];
 

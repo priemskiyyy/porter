@@ -1,12 +1,11 @@
 import type { TransferState } from "@priemskiyyy/porter";
-import type { Component } from "solid-js";
-
 import { getProgressShare } from "example-shared/formatting/getProgressShare";
 import { STATUS_TONES } from "example-shared/ui/constants/tones";
 import {
   PROGRESS_TRACK_CLASS_NAME,
   progressStyles,
 } from "example-shared/ui/styles/progressStyles";
+import type { Component } from "solid-js";
 
 type TransferProgressBarProps = { label: string; state: TransferState };
 

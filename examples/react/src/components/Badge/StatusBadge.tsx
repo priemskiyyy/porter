@@ -1,7 +1,6 @@
 import type { TransferState } from "@priemskiyyy/porter";
-import type React from "react";
-
 import { STATUS_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { StatusIcon } from "src/components/Badge/StatusIcon";
 

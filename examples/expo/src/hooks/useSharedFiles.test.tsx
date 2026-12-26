@@ -1,7 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { useSharedFiles } from "src/hooks/useSharedFiles";
+import { afterEach, expect, test, vi } from "vitest";
 
 const file = (key: string) => ({
   key,

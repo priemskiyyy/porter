@@ -19,7 +19,6 @@ import {
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import type { DestinationEffect, TransferState } from "@priemskiyyy/porter";
-
 import type { LabFault } from "example-shared/lab/types/LabFault";
 import type { FactAnswer } from "example-shared/types/FactAnswer";
 
