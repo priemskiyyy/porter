@@ -400,3 +400,18 @@ test("bytes a nearly full Android disk cuts short are never uploaded, raw or in 
   expect(fake.uploads).toEqual([]);
   expect(fake.uris()).toEqual([]);
 });
+
+test("a form never sends the empty copy of a content URI that its provider serves as a pipe", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  fake.seedPipe("content://drive/42", new TextEncoder().encode("a page"));
+
+  await expect(
+    expoTransport({ sdk: fake.sdk }).send(FORM, {
+      ...createContext(),
+      source: source.uri("content://drive/42"),
+    }),
+  ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
+  expect(fake.uploads).toEqual([]);
+  expect(fake.uris()).toEqual(["content://drive/42"]);
+});

@@ -1,3 +1,4 @@
+import { copySource } from "src/utils/copySource";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
@@ -66,13 +67,7 @@ export const expoFileSystem = <TSdk extends ExpoFileSystemLike>({
       return;
     }
 
-    const file = new sdk.File(source.uri);
-
-    try {
-      await file.copy(staged);
-    } catch (error) {
-      throw getExpoError(error, file.exists ? "PROVIDER" : "SOURCE_UNREADABLE");
-    }
+    await copySource(sdk, source, staged);
   };
 
   const run = async (

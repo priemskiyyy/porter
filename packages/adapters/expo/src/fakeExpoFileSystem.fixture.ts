@@ -69,6 +69,7 @@ export const createFakeExpoFileSystem = ({
   let full = false;
   let room = Number.POSITIVE_INFINITY;
   let folderless = false;
+  const pipes = new Set<string>();
 
   const isDirectory = (uri: string) =>
     directories.has(uri) ||
@@ -181,8 +182,14 @@ export const createFakeExpoFileSystem = ({
         throw new Error(`No file at ${this.uri}`);
       }
 
+      if (full) {
+        throw new Error("There is not enough space on the disk.");
+      }
+
       files.set(target, {
-        bytes: new Uint8Array(file.bytes),
+        bytes: pipes.has(this.uri)
+          ? new Uint8Array()
+          : new Uint8Array(file.bytes),
         modified: file.modified,
       });
     }
@@ -312,7 +319,12 @@ export const createFakeExpoFileSystem = ({
     read: (uri: string) => files.get(uri)?.bytes ?? null,
     uris: () => [...files.keys()],
     folders: () => [...directories],
-    /** Makes every later `write` throw before it creates anything, as a full disk does. */
+    /** Seeds a file whose copy comes out empty, as Android's does for a content URI that its provider serves as a pipe: Utilities.kt copies the size of the channel, which is 0. */
+    seedPipe: (uri: string, bytes: Uint8Array) => {
+      pipes.add(uri);
+      files.set(uri, { bytes: new Uint8Array(bytes), modified: 0 });
+    },
+    /** Makes every later `write` and `copy` throw before it creates anything, as a full disk does. */
     fill: () => {
       full = true;
     },

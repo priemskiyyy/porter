@@ -1,3 +1,5 @@
+import { copySource } from "src/utils/copySource";
+import { getSourceFile } from "src/utils/getSourceFile";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   HttpContext,
@@ -70,15 +72,6 @@ const getLowercaseHeaders = (headers: Record<string, string>) =>
 type Body = {
   file: ExpoFileLike;
   staged: ExpoFileLike | ExpoDirectoryLike | null;
-};
-
-// The SDK throws a plain Error for a URI it cannot make a file of, such as an iOS photo library one.
-const getSourceFile = (sdk: ExpoFileSystemLike, uri: string) => {
-  try {
-    return new sdk.File(uri);
-  } catch (error) {
-    throw getExpoError(error, "SOURCE_UNREADABLE");
-  }
 };
 
 const getStagedBytes = (
@@ -163,11 +156,11 @@ const getFormBody = async (
   }
 
   try {
-    await new sdk.File(source.uri).copy(file);
+    await copySource(sdk, source, file);
   } catch (error) {
     discard(staged);
 
-    throw getExpoError(error, "SOURCE_UNREADABLE");
+    throw error;
   }
 
   return { file, staged };
