@@ -415,3 +415,16 @@ test("a form never sends the empty copy of a content URI that its provider serve
   expect(fake.uploads).toEqual([]);
   expect(fake.uris()).toEqual(["content://drive/42"]);
 });
+
+test("a form whose native copy fails on a full disk fails with PROVIDER, since the source was readable", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  fake.seed("file:///picker/cat.jpg", new TextEncoder().encode("jpeg"));
+  fake.fill();
+
+  await expect(
+    expoTransport({ sdk: fake.sdk }).send(FORM, createContext()),
+  ).rejects.toMatchObject({ code: "PROVIDER" });
+  expect(fake.uploads).toEqual([]);
+  expect(fake.uris()).toEqual(["file:///picker/cat.jpg"]);
+});

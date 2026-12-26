@@ -288,3 +288,18 @@ test("a file that is empty is stored empty", async () => {
     new Uint8Array(),
   );
 });
+
+test("a source URI the SDK cannot make a file of fails with SOURCE_UNREADABLE", async () => {
+  const { fake, drafts } = createPorter();
+
+  expect(
+    await drafts
+      .file("photo.jpg")
+      .write(source.uri("ph://ABC/L0/001"), { mode: "upsert" }).result,
+  ).toMatchObject({
+    status: "failed",
+    effect: "none",
+    error: { code: "SOURCE_UNREADABLE" },
+  });
+  expect(fake.uris()).toEqual([]);
+});
