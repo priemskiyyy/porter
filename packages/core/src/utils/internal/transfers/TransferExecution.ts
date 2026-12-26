@@ -92,6 +92,7 @@ export class TransferExecution {
   // more than the file, such as a form's own bytes; only a source that could
   // not state its size is held to the limit by what the adapter reports.
   #reportedLimit: number | null;
+  #size: number | null;
   #store: ValueStore<TransferState>;
   #result = createDeferred<TerminalTransferState>();
   #controller = new AbortController();
@@ -112,6 +113,7 @@ export class TransferExecution {
 
     this.#options = options;
     this.#mode = request.mode;
+    this.#size = request.source.size;
     this.#reportedLimit =
       request.source.size === null ? options.validation.maximum : null;
     this.#phase = { kind: "PENDING", request };
@@ -403,7 +405,9 @@ export class TransferExecution {
           return;
         }
 
-        const total = reported !== null && isCount(reported) ? reported : null;
+        const total =
+          reported !== null && isCount(reported) ? reported : this.#size;
+
         const limit = this.#reportedLimit;
         const size = Math.max(transferred, total ?? 0);
 
@@ -421,7 +425,11 @@ export class TransferExecution {
 
         this.#peak = Math.max(this.#peak, transferred);
         this.#progress.report(
-          Object.freeze({ transferred: this.#peak, total }),
+          Object.freeze({
+            transferred: this.#peak,
+            // Never less than what was sent: a form counts its own bytes, and a later attempt may count fewer.
+            total: total === null ? null : Math.max(total, this.#peak),
+          }),
         );
       },
       effect: (effect: Exclude<DestinationEffect, "committed">) => {

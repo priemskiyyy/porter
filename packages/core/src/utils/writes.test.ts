@@ -1,3 +1,4 @@
+import type { TransferProgress } from "src/types/TransferProgress";
 import { createTestClock } from "src/mock/createTestClock";
 import type { AdapterCommit } from "src/types/AdapterCommit";
 import type { AttemptContext } from "src/types/AttemptContext";
@@ -690,4 +691,60 @@ test("the published progress never goes back across attempts, though a retry rep
     transferred: 1_000,
     total: 1_000,
   });
+});
+
+test("a total the source states stays known when the adapter reports none", async () => {
+  const seen: TransferProgress[] = [];
+
+  const { custom } = createSessionPorter(async (context) => {
+    context.progress(4, null);
+
+    return { metadata: METADATA };
+  });
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "upsert" });
+
+  transfer.state.subscribe(() => {
+    seen.push(transfer.state.get().progress);
+  });
+
+  expect((await transfer.result).progress).toEqual({
+    transferred: 13,
+    total: 13,
+  });
+  expect(seen).toContainEqual({ transferred: 4, total: 13 });
+});
+
+test("a success never takes back bytes an earlier attempt reported beyond the last one's total", async () => {
+  let attempts = 0;
+
+  const { custom, clock } = createSessionPorter(async (context) => {
+    attempts += 1;
+
+    if (attempts === 1) {
+      context.progress(200, 213);
+
+      throw new PorterError({ code: "NETWORK" });
+    }
+
+    context.progress(13, 13);
+
+    return { metadata: METADATA };
+  });
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "upsert" });
+  const seen: number[] = [];
+
+  transfer.state.subscribe(() => {
+    seen.push(transfer.state.get().progress.transferred);
+  });
+
+  await flush();
+  clock.advance(1_000);
+
+  expect((await transfer.result).progress).toEqual({
+    transferred: 200,
+    total: 200,
+  });
+  expect(seen).toEqual([...seen].sort((left, right) => left - right));
 });
