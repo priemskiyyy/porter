@@ -217,3 +217,25 @@ test("the folder refusal names no key", async () => {
     },
   });
 });
+
+test("bytes a nearly full Android disk cuts short never replace the stored file", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.seed("file:///document/porter/note.txt", encoder.encode("old text"));
+  fake.leave(4);
+
+  const outcome = await drafts
+    .file("note.txt")
+    .write(source.bytes(encoder.encode("the new text")), { mode: "upsert" })
+    .result;
+
+  expect(outcome).toMatchObject({
+    status: "failed",
+    effect: "none",
+    error: { code: "PROVIDER" },
+  });
+  expect(fake.read("file:///document/porter/note.txt")).toEqual(
+    encoder.encode("old text"),
+  );
+  expect(fake.uris()).toEqual(["file:///document/porter/note.txt"]);
+});

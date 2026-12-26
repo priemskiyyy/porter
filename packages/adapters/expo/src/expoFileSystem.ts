@@ -14,6 +14,7 @@ import type { ExpoFileSystemOptions } from "src/types/ExpoFileSystemOptions";
 import type { ExpoFileSystemStorage } from "src/types/ExpoFileSystemStorage";
 import { DEFAULT_DIRECTORY } from "src/utils/constants/expo";
 import { discard } from "src/utils/discard";
+import { writeBytes } from "src/utils/writeBytes";
 import { getExpoError } from "src/utils/getExpoError";
 import { getStagingFile } from "src/utils/getStagingFile";
 import { isFolderPath } from "src/utils/isFolderPath";
@@ -59,13 +60,8 @@ export const expoFileSystem = <TSdk extends ExpoFileSystemLike>({
     { source }: WriteRequest<"uri" | "bytes">,
     staged: ExpoFileLike,
   ) => {
-    // Bytes are in memory, so only the store can fail to stage them.
     if (source.kind === "bytes") {
-      try {
-        staged.write(source.bytes);
-      } catch (error) {
-        throw getExpoError(error, "PROVIDER");
-      }
+      writeBytes(staged, source.bytes);
 
       return;
     }

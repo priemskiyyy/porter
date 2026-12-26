@@ -67,6 +67,7 @@ export const createFakeExpoFileSystem = ({
   const calls: string[] = [];
   let time = 1_000;
   let full = false;
+  let room = Number.POSITIVE_INFINITY;
   let folderless = false;
 
   const isDirectory = (uri: string) =>
@@ -159,7 +160,10 @@ export const createFakeExpoFileSystem = ({
       }
 
       time += 1;
-      files.set(this.uri, { bytes: new Uint8Array(content), modified: time });
+      files.set(this.uri, {
+        bytes: content.slice(0, room),
+        modified: time,
+      });
     }
 
     delete() {
@@ -311,6 +315,10 @@ export const createFakeExpoFileSystem = ({
     /** Makes every later `write` throw before it creates anything, as a full disk does. */
     fill: () => {
       full = true;
+    },
+    /** Makes every later `write` keep this many bytes and throw nothing, as Android does on a nearly full disk: FileSystemFile.kt drops the count its FileChannel answers. */
+    leave: (bytes: number) => {
+      room = bytes;
     },
     /** Makes every later folder creation throw, as a store that cannot make one does. */
     refuseFolders: () => {

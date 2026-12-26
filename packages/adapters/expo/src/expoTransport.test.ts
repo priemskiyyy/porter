@@ -382,3 +382,21 @@ test("a file URI the SDK cannot parse fails with SOURCE_UNREADABLE before the ex
   ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
   expect(fake.uploads).toEqual([]);
 });
+
+test("bytes a nearly full Android disk cuts short are never uploaded, raw or in a form", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  fake.leave(4);
+
+  for (const request of [RAW, FORM]) {
+    await expect(
+      expoTransport({ sdk: fake.sdk }).send(request, {
+        ...createContext(),
+        source: source.bytes(new TextEncoder().encode("the new text")),
+      }),
+    ).rejects.toMatchObject({ code: "PROVIDER" });
+  }
+
+  expect(fake.uploads).toEqual([]);
+  expect(fake.uris()).toEqual([]);
+});

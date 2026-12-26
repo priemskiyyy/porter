@@ -14,6 +14,7 @@ import type {
 import type { ExpoTransportOptions } from "src/types/ExpoTransportOptions";
 import { FILE_SCHEME } from "src/utils/constants/expo";
 import { discard } from "src/utils/discard";
+import { writeBytes } from "src/utils/writeBytes";
 import { getExpoError } from "src/utils/getExpoError";
 import { getStagingDirectory } from "src/utils/getStagingDirectory";
 import { getStagingFile } from "src/utils/getStagingFile";
@@ -126,7 +127,7 @@ const stageBytes = (
   staged: ExpoFileLike | ExpoDirectoryLike,
 ) => {
   try {
-    file.write(getStagedBytes(sdk, context));
+    writeBytes(file, getStagedBytes(sdk, context));
   } catch (error) {
     discard(staged);
 
