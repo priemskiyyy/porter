@@ -50,3 +50,7 @@ A `signal` cancels the write when it aborts, and a signal aborted before the wri
 ## Disposing
 
 `porter.dispose()` cancels every transfer and operation, synchronously, and refuses later writes with `DISPOSED`. It never closes an adapter's SDK.
+
+## Writing again after a failure
+
+Porter stops after its attempts, and it does not hold back an application that writes again each time. A listener that answers every failed state with a new write goes on for as long as the server is down, and sends the bytes each time. A refusal that needs no provider, such as `QUEUE_FULL`, `SIZE_LIMIT` or `DISPOSED`, comes back within the same turn, so such a listener then never lets the page do anything else. Write again when a person asks for it, or after a wait of your own.

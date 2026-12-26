@@ -1,7 +1,7 @@
 import { createPorter, flush, note } from "src/utils/porter.fixture";
 import { expect, test } from "vitest";
 
-test("porter.transfers lists every running transfer, then the most recent ended ones", async () => {
+test("porter.transfers lists every running transfer and the most recent ended ones", async () => {
   const { porter, files, control } = createPorter({ limits: { history: 1 } });
 
   control.script({ outcome: "hold" });

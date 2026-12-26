@@ -10,8 +10,8 @@ const NO_TRANSFERS: Transfer[] = [];
 Object.freeze(NO_TRANSFERS);
 
 /**
- * Observes the provider's transfer list: every running transfer, then the
- * most recent ended ones. A server render reads an empty list.
+ * Observes the provider's transfer list: every running transfer and the most
+ * recent ended ones, in the order they were written. A server render reads an empty list.
  *
  * @example
  * ```tsx
