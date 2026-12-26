@@ -13,7 +13,7 @@ export const devtoolsReducer = (
   if (action.type === "CLOSE") {
     return {
       ...state,
-      panel: { state: "CLOSED", autoFocus: true, seen: action.seen },
+      panel: { state: "CLOSED", autoFocus: true },
     };
   }
 

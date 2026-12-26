@@ -9,9 +9,9 @@ test("opening and closing move focus, and closing remembers the newest event on 
 
   expect(opened.panel).toEqual({ state: "OPEN", autoFocus: true });
 
-  const closed = devtoolsReducer(opened, { type: "CLOSE", seen: 42 });
+  const closed = devtoolsReducer(opened, { type: "CLOSE" });
 
-  expect(closed.panel).toEqual({ state: "CLOSED", autoFocus: true, seen: 42 });
+  expect(closed.panel).toEqual({ state: "CLOSED", autoFocus: true });
 });
 
 test("pausing toggles and leaves the panel alone", () => {
