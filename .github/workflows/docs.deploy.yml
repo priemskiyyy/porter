@@ -1,0 +1,84 @@
+name: docs-deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "main"
+    paths:
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/actions/setup/**"
+      - ".github/workflows/docs.deploy.yml"
+      - "docs/**"
+      - "packages/**"
+      - "examples/**"
+      - "scripts/verify-docs.mjs"
+      - "scripts/build-demo.mjs"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+# Let a running deployment finish; queue at most one more behind it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# The docs are built and checked on every push, and deployed once the
+# repository is public: Pages needs a public repository on the current plan.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DOCS_SITE_URL: https://priemskiyyy.github.io/porter/
+      DOCS_BASE_PATH: /porter/
+    steps:
+      # The whole history, because every page shows the date of the commit that last touched it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Build packages for the hosted Parcel demo
+        run: pnpm build
+
+      - name: Check documentation config types
+        run: pnpm lint:docs
+
+      - name: Build documentation
+        env:
+          DOCS_REPOSITORY_URL: https://github.com/${{ github.repository }}
+        run: pnpm build:docs
+
+      - name: Verify links, anchors and metadata
+        run: pnpm verify:docs
+
+      - name: Upload artifact
+        if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
