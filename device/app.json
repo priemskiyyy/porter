@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Porter device checks",
+    "slug": "porter-device-checks",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "dev.porter.devicechecks"
+    },
+    "android": {
+      "package": "dev.porter.devicechecks"
+    }
+  }
+}
