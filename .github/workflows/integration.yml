@@ -1,0 +1,54 @@
+name: integration-test
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches:
+      - "main"
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: integration-test-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: integration-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Builds the packages, starts versitygw, fake-gcs-server and tusd in
+      # Docker by digest, runs the Playwright suite in Chromium, and always
+      # removes the containers and their volume.
+      - name: Integration tests
+        run: pnpm test:integration
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: integration-results
+          path: .artifacts/integration-results/
+          # The folder begins with a dot.
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
