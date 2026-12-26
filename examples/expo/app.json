@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Parcel",
+    "slug": "porter-parcel",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "bundleIdentifier": "dev.porter.example"
+    },
+    "android": {
+      "package": "dev.porter.example"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
