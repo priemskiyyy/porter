@@ -1,0 +1,30 @@
+name: Bug report
+description: Report incorrect behavior with a reproducible example.
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Link a minimal repository or provide steps and a small code example. Include the storages, the write options and the source kind involved, and whether the failure happened before, during or after the bytes were sent.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Environment
+      description: Include the Porter packages, the provider SDK and its version, React and React Native or Expo, and the platform.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Transfer state and diagnostics
+      description: Include the transfer's terminal state, its effect and error code, and the `porter.diagnostics` events around it. Diagnostics carry no key, URL, header or bytes, but remove tokens, signed URLs and personal data from anything else you paste.
