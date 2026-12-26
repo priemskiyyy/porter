@@ -353,6 +353,13 @@ export class TransferExecution {
     }
   };
 
+  // Nothing runs any more. A confirmation is a closure of the adapter's over
+  // the source, and the handle may stay in the history for long.
+  #settle = () => {
+    this.#phase = { kind: "SETTLED" };
+    this.#commit = null;
+  };
+
   // Ended while the attempt was in flight: its answer was ignored, and only
   // now is the session done with.
   #releaseAttempt = (session: WriteSession) => {
@@ -360,7 +367,7 @@ export class TransferExecution {
       return;
     }
 
-    this.#phase = { kind: "SETTLED" };
+    this.#settle();
     this.#disposeSession(session);
   };
 
@@ -539,10 +546,11 @@ export class TransferExecution {
       return;
     }
 
-    this.#phase =
-      phase.kind === "RUNNING"
-        ? { kind: "DRAINING", session: phase.session }
-        : { kind: "SETTLED" };
+    if (phase.kind === "RUNNING") {
+      this.#phase = { kind: "DRAINING", session: phase.session };
+    } else {
+      this.#settle();
+    }
 
     // A finished write is never aborted: an adapter may clean up on abort,
     // and a successful upload has nothing left to clean.
