@@ -1,3 +1,7 @@
+import { createTestClock } from "src/mock/createTestClock";
+import { createMockStorage } from "src/mock/createMockStorage";
+import type { PorterClock } from "src/types/PorterClock";
+import { Porter } from "src/utils/Porter";
 import {
   METADATA,
   createPorter,
@@ -454,4 +458,42 @@ test("a thrown object that only looks like a PorterError with an unknown code is
   expect(
     await custom.file("note.txt").write(note(), { mode: "create" }).result,
   ).toMatchObject({ status: "failed", error: { code: "PROVIDER" } });
+});
+
+test("a clock written as a class keeps its own state when a retry asks it for its jitter", async () => {
+  const inner = createTestClock();
+
+  class SeededClock implements PorterClock {
+    #seed = 0.5;
+
+    now = inner.now;
+    monotonic = inner.monotonic;
+    setTimer = inner.setTimer;
+
+    random() {
+      return this.#seed;
+    }
+  }
+
+  const { storage, control } = createMockStorage();
+
+  const porter = new Porter({
+    storages: { files: storage },
+    clock: new SeededClock(),
+  });
+
+  control.script({ outcome: "fail", code: "NETWORK" });
+
+  const transfer = porter
+    .storage("files")
+    .file("note.txt")
+    .write(note(), { mode: "create" });
+
+  await flush();
+
+  expect(transfer.state.get()).toMatchObject({
+    status: "retrying",
+    next: { at: inner.now() + 250 },
+  });
+  transfer.cancel();
 });

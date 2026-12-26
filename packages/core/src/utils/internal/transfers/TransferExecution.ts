@@ -487,7 +487,7 @@ export class TransferExecution {
     // A provider's wait is a floor: a zero from it never skips the backoff.
     const delay = Math.max(
       error.retryAfter ?? 0,
-      getRetryDelay(this.#attempt, retry, clock.random),
+      getRetryDelay(this.#attempt, retry, () => clock.random()),
     );
 
     const cancel = clock.setTimer(() => this.#requeue(session), delay);
