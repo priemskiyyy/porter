@@ -1,0 +1,68 @@
+import type { FileOperations } from "src/types/internal/FileOperations";
+import type { FullFile } from "src/types/internal/FullFile";
+import type { StorageBinding } from "src/types/internal/StorageBinding";
+import type { ReadOptions } from "src/types/ReadOptions";
+import type { StorageOperations } from "src/types/StorageOperations";
+import { UNSUPPORTED_OPERATIONS } from "src/utils/constants/operations";
+import { getAccessResult } from "src/utils/internal/files/getAccessResult";
+import { getOperationResult } from "src/utils/internal/files/getOperationResult";
+import { getReadResult } from "src/utils/internal/files/getReadResult";
+import { getRemoveResult } from "src/utils/internal/files/getRemoveResult";
+import { getStatResult } from "src/utils/internal/files/getStatResult";
+import { getTextResult } from "src/utils/internal/files/getTextResult";
+import { getCount } from "src/utils/internal/options/getCount";
+
+// Every method exists at runtime, and an operation the adapter lacks answers
+// UNSUPPORTED; a file reference's type shows only the ones it provides.
+export const createFile = (
+  { runtime, storage, operations }: StorageBinding<StorageOperations>,
+  key: string,
+): FullFile => {
+  const { write, stat, read, remove, access }: FileOperations = {
+    ...UNSUPPORTED_OPERATIONS,
+    ...operations,
+  };
+
+  const readBytes = ({ size, ...options }: ReadOptions) => {
+    const maximum = getCount(size.maximum, {
+      name: "size.maximum",
+      minimum: 1,
+    });
+
+    return runtime
+      .operate(storage, "read", options, async (context) =>
+        getReadResult(
+          await read(key, { ...context, size: { maximum } }),
+          maximum,
+        ),
+      )
+      .then(getOperationResult);
+  };
+
+  return Object.freeze({
+    key,
+    storage,
+    write: (source, options) =>
+      runtime.write(storage, write, key, source, options),
+    stat: (options = {}) =>
+      runtime
+        .operate(storage, "stat", options, async (context) =>
+          getStatResult(await stat(key, context)),
+        )
+        .then(getOperationResult),
+    bytes: readBytes,
+    text: (options) => readBytes(options).then(getTextResult),
+    remove: (options = {}) =>
+      runtime
+        .operate(storage, "remove", options, async (context) =>
+          getRemoveResult(await remove(key, context)),
+        )
+        .then(getOperationResult),
+    access: (options = {}) =>
+      runtime
+        .operate(storage, "access", options, async (context) =>
+          getAccessResult(await access(key, context)),
+        )
+        .then(getOperationResult),
+  });
+};
