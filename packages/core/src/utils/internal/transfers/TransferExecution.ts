@@ -101,6 +101,7 @@ export class TransferExecution {
   #attempt = 0;
   // A retried chunk may report fewer bytes than before; the bar never goes back.
   #peak = 0;
+  #reported: TransferProgress;
   #effect: DestinationEffect = "none";
   // What the provider committed; once set, an attempt only confirms.
   #commit: AdapterCommit | null = null;
@@ -117,12 +118,16 @@ export class TransferExecution {
     this.#reportedLimit =
       request.source.size === null ? options.validation.maximum : null;
     this.#phase = { kind: "PENDING", request };
+    this.#reported = Object.freeze({
+      transferred: 0,
+      total: request.source.size,
+    });
     this.#store = new ValueStore<TransferState>(
       Object.freeze({
         status: "queued",
         attempt: 0,
         effect: "none",
-        progress: Object.freeze({ transferred: 0, total: request.source.size }),
+        progress: this.#reported,
         timestamps: Object.freeze({ created: now, updated: now }),
       }),
     );
@@ -305,8 +310,10 @@ export class TransferExecution {
       return null;
     }
 
+    const earlier = this.#commit;
+
     const commit =
-      this.#commit ?? (await session.run(this.#createAttemptContext(attempt)));
+      earlier ?? (await session.run(this.#createAttemptContext(attempt)));
 
     this.#commit = commit;
     this.#effect = "committed";
@@ -317,7 +324,10 @@ export class TransferExecution {
       return { metadata: commit.metadata, completion: "provider" };
     }
 
-    this.#enterStage("finalizing");
+    // An attempt after the commit began in this stage, and nothing changed since.
+    if (earlier === null) {
+      this.#enterStage("finalizing");
+    }
 
     if (this.#phase.kind !== "RUNNING") {
       return null;
@@ -429,13 +439,23 @@ export class TransferExecution {
         }
 
         this.#peak = Math.max(this.#peak, transferred);
-        this.#progress.report(
-          Object.freeze({
-            transferred: this.#peak,
-            // Never less than what was sent: a form counts its own bytes, and a later attempt may count fewer.
-            total: total === null ? null : Math.max(total, this.#peak),
-          }),
-        );
+
+        const sample = Object.freeze({
+          transferred: this.#peak,
+          // Never less than what was sent: a form counts its own bytes, and a later attempt may count fewer.
+          total: total === null ? null : Math.max(total, this.#peak),
+        });
+
+        // A state keeps its identity until something changes.
+        if (
+          sample.transferred === this.#reported.transferred &&
+          sample.total === this.#reported.total
+        ) {
+          return;
+        }
+
+        this.#reported = sample;
+        this.#progress.report(sample);
       },
       effect: (effect: Exclude<DestinationEffect, "committed">) => {
         const run = getCurrentRun();

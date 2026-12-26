@@ -748,3 +748,69 @@ test("a success never takes back bytes an earlier attempt reported beyond the la
   });
   expect(seen).toEqual([...seen].sort((left, right) => left - right));
 });
+
+test("progress that says the same again keeps the state it has", async () => {
+  const contexts: AttemptContext[] = [];
+
+  const { custom, clock } = createSessionPorter((context) => {
+    contexts.push(context);
+
+    return new Promise(() => {});
+  });
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "upsert" });
+
+  await flush();
+  contexts[0]?.progress(5, 13);
+
+  const before = transfer.state.get();
+
+  clock.advance(200);
+  contexts[0]?.progress(5, 13);
+  contexts[0]?.progress(3, null);
+
+  expect(before.progress.transferred).toBe(5);
+  expect(transfer.state.get()).toBe(before);
+  transfer.cancel();
+});
+
+test("an attempt that only confirms publishes its stage once", async () => {
+  let confirmations = 0;
+
+  const { custom, clock } = createSessionPorter(async () => ({
+    metadata: METADATA,
+    confirm: async () => {
+      confirmations += 1;
+
+      if (confirmations === 1) {
+        throw new PorterError({ code: "NETWORK" });
+      }
+
+      return METADATA;
+    },
+  }));
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "create" });
+  const seen: string[] = [];
+
+  transfer.state.subscribe(() => {
+    const state = transfer.state.get();
+
+    seen.push(
+      `${state.attempt}:${state.status}:${state.status === "running" ? state.stage : "-"}:${state.effect}`,
+    );
+  });
+
+  await flush();
+  clock.advance(1_000);
+  await transfer.result;
+
+  expect(seen).toEqual([
+    "1:running:preparing:none",
+    "1:running:finalizing:committed",
+    "1:retrying:-:committed",
+    "1:queued:-:committed",
+    "2:running:finalizing:committed",
+    "2:succeeded:-:committed",
+  ]);
+});
