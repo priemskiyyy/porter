@@ -376,11 +376,16 @@ export class TransferExecution {
   #createAttemptContext = (attempt: number): AttemptContext => {
     const earlier = this.#effect;
 
-    // A callback from an attempt that already ended moves nothing.
+    // A callback from an attempt that already ended moves nothing, nor does one
+    // from a run that already committed: only the confirmation is left then.
     const getCurrentRun = () => {
       const phase = this.#phase;
 
-      if (phase.kind !== "RUNNING" || this.#attempt !== attempt) {
+      if (
+        phase.kind !== "RUNNING" ||
+        this.#attempt !== attempt ||
+        this.#commit !== null
+      ) {
         return null;
       }
 
@@ -435,11 +440,9 @@ export class TransferExecution {
       effect: (effect: Exclude<DestinationEffect, "committed">) => {
         const run = getCurrentRun();
 
-        // A commit is never taken back by a later report, and this attempt's
-        // refusal says nothing of an earlier one that may have stored the file.
+        // This attempt's refusal says nothing of an earlier one that may have stored the file.
         if (
           run === null ||
-          this.#effect === "committed" ||
           this.#effect === effect ||
           (effect === "none" && earlier === "unknown")
         ) {

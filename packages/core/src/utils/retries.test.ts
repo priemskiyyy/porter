@@ -1,3 +1,7 @@
+import type { AttemptContext } from "src/types/AttemptContext";
+import type { FileMetadata } from "src/types/FileMetadata";
+import { createDeferred } from "src/utils/common/createDeferred";
+import { source } from "src/utils/source";
 import { createTestClock } from "src/mock/createTestClock";
 import { createMockStorage } from "src/mock/createMockStorage";
 import type { PorterClock } from "src/types/PorterClock";
@@ -496,4 +500,36 @@ test("a clock written as a class keeps its own state when a retry asks it for it
     next: { at: inner.now() + 250 },
   });
   transfer.cancel();
+});
+
+test("a report that arrives while the commit is confirmed neither leaves the finalizing stage nor fails the stored file", async () => {
+  const contexts: AttemptContext[] = [];
+  const confirmation = createDeferred<FileMetadata>();
+
+  const { custom } = createSessionPorter(async (context) => {
+    contexts.push(context);
+    context.stage("transferring");
+
+    return { metadata: METADATA, confirm: () => confirmation.promise };
+  });
+
+  const transfer = custom
+    .file("clip.mov")
+    .write(source.uri("file:///clip.mov"), {
+      mode: "create",
+      validation: { size: { maximum: 10 } },
+    });
+
+  await flush();
+
+  const confirming = transfer.state.get();
+
+  contexts[0]?.stage("transferring");
+  contexts[0]?.progress(12, null);
+
+  expect(transfer.state.get()).toBe(confirming);
+  expect(confirming).toMatchObject({ status: "running", stage: "finalizing" });
+
+  confirmation.resolve(METADATA);
+  expect(await transfer.result).toMatchObject({ status: "succeeded" });
 });
