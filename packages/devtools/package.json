@@ -1,0 +1,116 @@
+{
+  "name": "@priemskiyyy/porter-devtools",
+  "version": "0.1.0",
+  "description": "Devtools for Porter: a framework-independent panel for transfers, storages, the queue and a payload-free timeline, with React, Vue, Solid and Svelte wrappers.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/devtools"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "devtools",
+    "inspector",
+    "upload",
+    "react",
+    "vue",
+    "solid",
+    "svelte",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js",
+      "default": "./dist/vue.js"
+    },
+    "./solid": {
+      "types": "./dist/solid.d.ts",
+      "import": "./dist/solid.js",
+      "default": "./dist/solid.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "import": "./dist/svelte.js",
+      "default": "./dist/svelte.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../.. --project devtools"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
+    "@priemskiyyy/porter-react": ">=0.1.0-0 <0.2.0-0",
+    "@priemskiyyy/porter-vue": ">=0.1.0-0 <0.2.0-0",
+    "@priemskiyyy/porter-solid": ">=0.1.0-0 <0.2.0-0",
+    "@priemskiyyy/porter-svelte": ">=0.1.0-0 <0.2.0-0",
+    "react": ">=19.2.0 <20",
+    "solid-js": ">=1.9.0 <2",
+    "svelte": ">=5.29.0 <6",
+    "vue": ">=3.5.0 <4"
+  },
+  "peerDependenciesMeta": {
+    "@priemskiyyy/porter-react": {
+      "optional": true
+    },
+    "@priemskiyyy/porter-solid": {
+      "optional": true
+    },
+    "@priemskiyyy/porter-svelte": {
+      "optional": true
+    },
+    "@priemskiyyy/porter-vue": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*",
+    "@priemskiyyy/porter-react": "workspace:*",
+    "@priemskiyyy/porter-vue": "workspace:*",
+    "@priemskiyyy/porter-solid": "workspace:*",
+    "@priemskiyyy/porter-svelte": "workspace:*"
+  }
+}
