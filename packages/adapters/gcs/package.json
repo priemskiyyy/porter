@@ -1,0 +1,54 @@
+{
+  "name": "@priemskiyyy/porter-gcs",
+  "version": "0.1.0",
+  "description": "Resumable uploads to Google Cloud Storage for Porter: your backend opens a resumable session, and every retry resumes it from the offset the bucket reports.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/adapters/gcs"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "google-cloud-storage",
+    "gcs",
+    "resumable",
+    "upload",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project gcs"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*"
+  }
+}
