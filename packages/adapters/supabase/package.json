@@ -1,0 +1,59 @@
+{
+  "name": "@priemskiyyy/porter-supabase",
+  "version": "0.1.0",
+  "description": "Supabase Storage for Porter: uploads, reads, signed URLs and removal over the supabase-js storage client you pass in.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/adapters/supabase"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "supabase",
+    "storage",
+    "upload",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project supabase"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
+    "@supabase/supabase-js": ">=2.95.0 <3"
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@supabase/supabase-js": {
+      "optional": true
+    }
+  }
+}
