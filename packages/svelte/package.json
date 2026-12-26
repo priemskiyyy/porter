@@ -1,0 +1,58 @@
+{
+  "name": "@priemskiyyy/porter-svelte",
+  "version": "0.1.0",
+  "description": "Svelte utilities for Porter: a provider component, the Porter instance, a transfer's state and the transfer list as readable values.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/svelte"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "svelte",
+    "upload",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/**/*.fixture.*",
+    "!dist/**/*.contracts.*",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "svelte-package -i src -o dist",
+    "lint:typescript": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../.. --project svelte --project svelte-ssr"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
+    "svelte": ">=5.29.0 <6"
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*"
+  },
+  "svelte": "./dist/index.js"
+}
