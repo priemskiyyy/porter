@@ -1,3 +1,4 @@
+import type { ReadResult } from "src/types/ReadResult";
 import { discardAccess } from "src/utils/internal/files/discardAccess";
 import type { FileOperations } from "src/types/internal/FileOperations";
 import type { FullFile } from "src/types/internal/FullFile";
@@ -24,7 +25,11 @@ export const createFile = (
     ...operations,
   };
 
-  const readBytes = ({ size, ...options }: ReadOptions) => {
+  // Converted inside of the guarded call, where a throw becomes the failed answer.
+  const readAs = <TValue>(
+    { size, ...options }: ReadOptions,
+    convert: (result: ReadResult<Uint8Array>) => ReadResult<TValue>,
+  ) => {
     const maximum = getCount(size.maximum, {
       name: "size.maximum",
       minimum: 1,
@@ -32,9 +37,11 @@ export const createFile = (
 
     return runtime
       .operate(storage, "read", options, async (context) =>
-        getReadResult(
-          await read(key, { ...context, size: { maximum } }),
-          maximum,
+        convert(
+          getReadResult(
+            await read(key, { ...context, size: { maximum } }),
+            maximum,
+          ),
         ),
       )
       .then(getOperationResult);
@@ -51,8 +58,8 @@ export const createFile = (
           getStatResult(await stat(key, context)),
         )
         .then(getOperationResult),
-    bytes: readBytes,
-    text: (options) => readBytes(options).then(getTextResult),
+    bytes: (options) => readAs(options, (result) => result),
+    text: (options) => readAs(options, getTextResult),
     remove: (options = {}) =>
       runtime
         .operate(storage, "remove", options, async (context) =>

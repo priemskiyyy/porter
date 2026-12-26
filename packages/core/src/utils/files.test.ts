@@ -413,3 +413,25 @@ test("a grant that arrived in time stays, also when its signal aborts afterwards
   await flush();
   expect(released()).toBe(0);
 });
+
+test("text of more bytes than a string can hold answers failed, and never rejects", async () => {
+  // One byte more than the longest string of V8, and never touched, so it costs no memory.
+  const size = 2 ** 29;
+
+  const porter = new Porter({
+    storages: {
+      large: {
+        name: "large",
+        native: null,
+        operations: { read: async () => new Uint8Array(size) },
+      },
+    },
+  });
+
+  expect(
+    await porter
+      .storage("large")
+      .file("a.txt")
+      .text({ size: { maximum: size } }),
+  ).toMatchObject({ status: "failed", error: { code: "PROVIDER" } });
+}, 60_000);
