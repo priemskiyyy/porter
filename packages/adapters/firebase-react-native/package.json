@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/porter-firebase-react-native",
+  "version": "0.1.0",
+  "description": "React Native Firebase Storage for Porter: native putFile uploads from file URIs with progress, metadata, download URLs and removal over the storage module you pass in.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/porter.git",
+    "directory": "packages/adapters/firebase-react-native"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/porter/issues"
+  },
+  "homepage": "https://priemskiyyy.github.io/porter/",
+  "keywords": [
+    "porter",
+    "firebase",
+    "react-native-firebase",
+    "react-native",
+    "ios",
+    "android",
+    "upload",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project firebase-react-native"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
+    "@react-native-firebase/storage": ">=26.0.0 <27"
+  },
+  "devDependencies": {
+    "@priemskiyyy/porter": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-firebase/storage": {
+      "optional": true
+    }
+  }
+}
