@@ -1,0 +1,33 @@
+{
+  "name": "porter-integration",
+  "private": true,
+  "type": "module",
+  "description": "Porter's adapters and the XHR transport against real servers in Docker, driven in Chromium: versitygw for S3, fake-gcs-server for Google Cloud Storage, tusd for tus, and the Parcel server for the HTTP adapter.",
+  "exports": {
+    "./backend/*": "./backend/*.ts",
+    "./page/*": "./page/*.ts",
+    "./shared/*": "./shared/*.ts",
+    "./specs/*": "./specs/*.ts"
+  },
+  "scripts": {
+    "backend": "vite build --ssr backend/main.ts && node dist/backend/main.js",
+    "page": "vite build && vite preview",
+    "lint:typescript": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1141.0",
+    "@aws-sdk/s3-request-presigner": "3.1141.0",
+    "@priemskiyyy/porter": "workspace:*",
+    "@priemskiyyy/porter-gcs": "workspace:*",
+    "@priemskiyyy/porter-http": "workspace:*",
+    "@priemskiyyy/porter-s3": "workspace:*",
+    "@priemskiyyy/porter-tus": "workspace:*",
+    "@priemskiyyy/porter-xhr": "workspace:*",
+    "example-server": "workspace:*",
+    "tus-js-client": "4.3.1",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "vite": "8.3.0"
+  }
+}

@@ -1,0 +1,51 @@
+name: porter-integration
+
+services:
+  s3:
+    image: versity/versitygw:v1.8.0@sha256:30292fc2eeacc67a36993b01f7a7a5e3361a19cced0e80c1d71cfa2a4b0a2499
+    # CORS is the bucket's, as on AWS: the backend puts it when it creates the bucket.
+    command: ["--port", ":7070", "--health", "/health", "posix", "/srv/s3"]
+    environment:
+      ROOT_ACCESS_KEY: porter-integration
+      ROOT_SECRET_KEY: porter-integration-secret
+    ports: ["127.0.0.1:7070:7070"]
+    volumes: ["s3:/srv/s3"]
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:7070/health
+      interval: 1s
+      retries: 30
+
+  gcs:
+    image: fsouza/fake-gcs-server:1.56.1@sha256:797ce226d62f947c009dc40246b30cfb456b8473d8241407f9d6f2c04e4d69ef
+    # It answers CORS for any origin and exposes only Location, with no switch for more.
+    command:
+      - -scheme=http
+      - -port=4443
+      - -backend=memory
+      - -external-url=http://127.0.0.1:4443
+    ports: ["127.0.0.1:4443:4443"]
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:4443/_internal/healthcheck
+      interval: 1s
+      retries: 30
+
+  tus:
+    image: tusproject/tusd:v2.10.1@sha256:7b1c552a8b42f4b36cb01f2a3bd49f82ab078b2eefd191459e716141dd50376c
+    # Its default CORS answers any origin and exposes every tus header. The
+    # blocking pre-finish hook tells the backend which upload holds a key
+    # before the last PATCH is answered.
+    command:
+      - -port=8080
+      - -base-path=/files/
+      - -upload-dir=/srv/tusd-data/data
+      - -hooks-http=http://host.docker.internal:4510/tus/hooks
+      - -hooks-enabled-events=pre-finish
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:1080:8080"]
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:8080/metrics
+      interval: 1s
+      retries: 30
+
+volumes:
+  s3:

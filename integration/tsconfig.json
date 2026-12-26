@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": ["node"],
+    // The example server imports its own modules as src/..., and this program
+    // resolves them with its own paths.
+    "paths": {
+      "src/*": ["../examples/server/src/*"]
+    }
+  },
+  "include": ["*.ts", "backend", "page", "shared", "specs"]
+}
