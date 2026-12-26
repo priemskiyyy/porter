@@ -24,12 +24,15 @@ const waitForAbort = (signal: AbortSignal) =>
 const createReferenceFixture = ({
   keepsHeaderCase = false,
   resendsDropped = false,
+  count = (bytes) => ({ transferred: bytes, total: bytes }),
 }: {
   keepsHeaderCase?: boolean;
   resendsDropped?: boolean;
+  count?: (bytes: number) => { transferred: number; total: number | null };
 } = {}): HttpTransportFixture<"bytes"> => {
   const received: ReceivedHttpRequest[] = [];
   const answers: FakeHttpAnswer[] = [];
+  const swallowed: string[] = [];
 
   const transport: HttpTransport<"bytes"> = {
     sources: ["bytes"],
@@ -74,7 +77,14 @@ const createReferenceFixture = ({
         });
       }
 
-      progress(bytes.length, bytes.length);
+      // As an event listener of a browser does, which swallows what its callback throws.
+      try {
+        const { transferred, total } = count(bytes.length);
+
+        progress(transferred, total);
+      } catch (error) {
+        swallowed.push(error instanceof Error ? error.message : "");
+      }
 
       const answer = answers.shift() ?? {
         kind: "respond",
@@ -150,3 +160,27 @@ test("a transport whose platform resends a request after its connection dropped 
     },
   });
 });
+
+test.each([
+  [
+    "the body",
+    (bytes: number) => ({ transferred: bytes * 2, total: bytes * 2 }),
+  ],
+  ["its own total", (bytes: number) => ({ transferred: bytes, total: 1 })],
+  [
+    "the body, without a total",
+    (bytes: number) => ({ transferred: bytes * 2, total: null }),
+  ],
+])(
+  "a transport that reports more than %s fails the check, also when its platform swallows what a listener throws",
+  async (_what, count) => {
+    await expect(
+      testHttpTransport({
+        name: "overcounting",
+        create: () => createReferenceFixture({ count }),
+      }),
+    ).rejects.toThrow(
+      'overcounting failed "progress never goes back and never passes the body\'s size".',
+    );
+  },
+);
