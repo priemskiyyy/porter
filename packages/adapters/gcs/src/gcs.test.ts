@@ -45,6 +45,10 @@ const getBytes = (size: number) =>
 const video = (size = SIZE) =>
   source.bytes(getBytes(size), { name: "intro.mp4", contentType: "video/mp4" });
 
+/** Whether these are all the bytes of the video. `toEqual` looks at them one at a time, which takes seconds on a slow machine. */
+const isVideo = (bytes: Uint8Array = new Uint8Array()) =>
+  Buffer.compare(bytes, getBytes(SIZE)) === 0;
+
 const chunk = (first: number, last: number, total = SIZE) => ({
   headers: { "Content-Range": `bytes ${first}-${last}/${total}` },
   range: { offset: first, length: last - first + 1 },
@@ -175,7 +179,7 @@ test("a file goes up in chunks of chunkSize, each naming its bytes in Content-Ra
     { url: getUrl(1), ...chunk(262_144, 524_287) },
     { url: getUrl(1), ...chunk(524_288, 655_359) },
   ]);
-  expect(fake.objects.get("intro.mp4")).toEqual(getBytes(SIZE));
+  expect(isVideo(fake.objects.get("intro.mp4"))).toBe(true);
 });
 
 test("by default a chunk is 8 MiB", async () => {
@@ -227,7 +231,7 @@ test("a retry after a dropped chunk asks the bucket where it stands and sends on
     chunk(624_288, 655_359),
   ]);
   expect(fake.opened).toHaveLength(1);
-  expect(fake.objects.get("intro.mp4")).toEqual(getBytes(SIZE));
+  expect(isVideo(fake.objects.get("intro.mp4"))).toBe(true);
 });
 
 test("a bucket that kept fewer bytes than a chunk carried gets the rest from its offset in the same attempt", async () => {
@@ -243,7 +247,7 @@ test("a bucket that kept fewer bytes than a chunk carried gets the rest from its
     chunk(131_072, 393_215),
     chunk(393_216, 655_359),
   ]);
-  expect(fake.objects.get("intro.mp4")).toEqual(getBytes(SIZE));
+  expect(isVideo(fake.objects.get("intro.mp4"))).toBe(true);
 });
 
 test("a 308 to the last chunk or to a status query turns the effect back to none, since nothing exists at the key yet", async () => {
@@ -499,7 +503,7 @@ test("a lost answer to the last chunk: a create fails unknown, an upsert asks th
     const transfer = videos.file("intro.mp4").write(video(), { mode });
     const outcome = await settle(transfer, clock);
 
-    expect(fake.objects.get("intro.mp4")).toEqual(getBytes(SIZE));
+    expect(isVideo(fake.objects.get("intro.mp4"))).toBe(true);
 
     if (mode === "create") {
       expect(outcome).toMatchObject({
