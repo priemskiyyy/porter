@@ -38,6 +38,9 @@ test("a key segment that is empty, a dot segment or holds a separator throws INV
     "a\u0000b",
     "a\nb",
     "a\u007fb",
+    "a\u0080b",
+    "\u0085",
+    "a\u009fb",
     "a\ud800b",
     "\udc00",
   ]) {
@@ -55,6 +58,7 @@ test("spaces, case, Unicode and percent signs stay in a segment as they are", ()
 
   expect(files.file("Ünïcode 100% .txt").key).toBe("Ünïcode 100% .txt");
   expect(files.file("cat \u{1f408}.png").key).toBe("cat \u{1f408}.png");
+  expect(files.file("a\u00a0b.txt").key).toBe("a\u00a0b.txt");
 });
 
 test("an invalid segment's message never repeats it", () => {

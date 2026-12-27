@@ -6,7 +6,7 @@ description: "How keys are built from scopes and segments, which segments are re
 
 ## Keys
 
-A key is its segments joined with `/`. Each segment is checked when the reference is created, and one that is empty, `.` or `..`, or holds a `/`, `\`, a control character or an unpaired surrogate throws `PorterError` with `INVALID_KEY`, whose message never repeats the segment. Spaces, case, Unicode and percent signs stay as they are.
+A key is its segments joined with `/`. Each segment is checked when the reference is created, and one that is empty, `.` or `..`, or holds a `/`, `\`, a control character (U+0000 to U+001F and U+007F to U+009F) or an unpaired surrogate throws `PorterError` with `INVALID_KEY`, whose message never repeats the segment. Spaces, case, Unicode and percent signs stay as they are.
 
 ```ts
 const cover = porter

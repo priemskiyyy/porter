@@ -645,6 +645,19 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/keys/getSegment.ts",
+    find: "    hasC1Control(segment) ||",
+    replace: "    false ||",
+    describes:
+      "a key segment with a control character from U+0080 on was accepted",
+  },
+  {
+    file: "packages/core/src/utils/internal/text/hasC1Control.ts",
+    find: "code >= 0x80 && code <= 0x9f",
+    replace: "code > 0x80 && code < 0x9f",
+    describes: "the first and the last of the later control characters passed",
+  },
+  {
+    file: "packages/core/src/utils/internal/keys/getSegment.ts",
     find: "    hasLoneSurrogate(segment)",
     replace: "    false",
     describes: "a key segment with an unpaired surrogate was accepted",

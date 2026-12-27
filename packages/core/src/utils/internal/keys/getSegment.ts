@@ -1,3 +1,4 @@
+import { hasC1Control } from "src/utils/internal/text/hasC1Control";
 import { hasControlCharacter } from "src/utils/internal/text/hasControlCharacter";
 import { hasLoneSurrogate } from "src/utils/internal/text/hasLoneSurrogate";
 import { PorterError } from "src/utils/PorterError";
@@ -13,6 +14,7 @@ export const getSegment = (segment: string) => {
     segment === ".." ||
     SEPARATORS.some((separator) => segment.includes(separator)) ||
     hasControlCharacter(segment) ||
+    hasC1Control(segment) ||
     hasLoneSurrogate(segment)
   ) {
     throw new PorterError({ code: "INVALID_KEY" });
