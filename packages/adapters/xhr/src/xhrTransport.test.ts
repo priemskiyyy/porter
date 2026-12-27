@@ -416,3 +416,21 @@ test("a form in React Native, whose FormData sends a Blob's part empty, is refus
   expect(fake.requests).toEqual([]);
   vi.unstubAllGlobals();
 });
+
+test("a platform without XMLHttpRequest, such as a service worker, is refused UNSUPPORTED, since nothing was sent", async () => {
+  await expect(xhrTransport().send(RAW, createContext())).rejects.toMatchObject(
+    { code: "UNSUPPORTED" },
+  );
+});
+
+test("a create option that throws is refused UNSUPPORTED, with its error as the cause", async () => {
+  const cause = new Error("No request could be made.");
+
+  await expect(
+    xhrTransport({
+      create: () => {
+        throw cause;
+      },
+    }).send(RAW, createContext()),
+  ).rejects.toMatchObject({ code: "UNSUPPORTED", cause });
+});
