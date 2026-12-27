@@ -1,0 +1,10 @@
+{
+  "name": "typescript-7",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "svelte": "5.63.0",
+    "svelte-check": "4.8.2",
+    "typescript": "7.1.2"
+  }
+}

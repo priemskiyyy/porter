@@ -8,7 +8,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite build && node dist/main.js",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "example-shared": "workspace:*",

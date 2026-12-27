@@ -31,8 +31,8 @@
 
 <li aria-label={name} class="flex flex-col gap-2 px-4 py-3">
   {#if state.current !== null}
-    {@const current = state.current}
-    {@const share = getProgressShare(current.progress) ?? 0}
+    {const current = $derived(state.current)}
+    {const share = $derived(getProgressShare(current.progress) ?? 0)}
     <div class="flex items-center gap-3">
       <span class="min-w-0 flex-1 truncate text-sm font-semibold">{name}</span>
       <TransferStatusBadge status={current.status} />

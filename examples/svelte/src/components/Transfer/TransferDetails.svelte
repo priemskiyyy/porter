@@ -26,8 +26,8 @@
 </script>
 
 {#if state.current !== null}
-  {@const current = state.current}
-  {@const answers = getTransferFacts(current)}
+  {const current = $derived(state.current)}
+  {const answers = $derived(getTransferFacts(current))}
   <div
     class="-m-2 flex animate-flash flex-col gap-4 rounded-xl p-2 motion-reduce:animate-none"
   >

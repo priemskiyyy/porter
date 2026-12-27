@@ -6,14 +6,14 @@
     "dev": "vite --host 127.0.0.1",
     "build": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && vite build",
     "preview": "vite preview",
-    "lint:typescript": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+    "lint:typescript": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && ../../tools/typescript-7/node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
   },
   "dependencies": {
     "@priemskiyyy/porter": "workspace:*",
     "@priemskiyyy/porter-devtools": "workspace:*",
     "example-shared": "workspace:*",
     "@priemskiyyy/porter-svelte": "workspace:*",
-    "svelte": "5.57.0"
+    "svelte": "5.63.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",

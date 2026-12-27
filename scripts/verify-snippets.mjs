@@ -174,9 +174,11 @@ writeFileSync(
         skipLibCheck: true,
         noEmit: true,
         types: ["node", "vite/client"],
-        baseUrl: workspace,
         paths: Object.fromEntries(
-          Object.entries(entries).map(([name, file]) => [name, [file]]),
+          Object.entries(entries).map(([name, file]) => [
+            name,
+            [path.join(workspace, file)],
+          ]),
         ),
       },
       include: ["*.ts", "*.tsx"],

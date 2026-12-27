@@ -10,7 +10,7 @@ type Hints = { name: string; contentType: string };
  * requests it creates, for the check that constructing it creates none.
  */
 export const createXhrFixture = <TSource extends "bytes" | "blob">(
-  getSource: (bytes: Uint8Array, hints: Hints) => Source<TSource>,
+  getSource: (bytes: Uint8Array<ArrayBuffer>, hints: Hints) => Source<TSource>,
 ) => {
   let created = 0;
 

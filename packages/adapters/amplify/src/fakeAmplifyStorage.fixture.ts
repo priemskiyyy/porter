@@ -236,7 +236,7 @@ export const createFakeAmplifyStorage = ({
             resolve(value);
           }
         },
-        (error) => {
+        (error: Error) => {
           if (state === "IN_PROGRESS") {
             state = "ERROR";
             reject(error);

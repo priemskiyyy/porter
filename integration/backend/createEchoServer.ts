@@ -59,7 +59,7 @@ const getHeaders = (headers: IncomingHttpHeaders) =>
 
 const getBody = async (
   contentType: string | undefined,
-  bytes: Buffer,
+  bytes: Buffer<ArrayBuffer>,
 ): Promise<RecordedRequest["body"]> => {
   if (contentType?.startsWith("multipart/form-data") !== true) {
     return { kind: "raw", bytes: [...bytes] };
