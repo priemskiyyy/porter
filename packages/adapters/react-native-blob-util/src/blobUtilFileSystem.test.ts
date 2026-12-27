@@ -406,3 +406,18 @@ test("a file the full disk cannot copy fails with PROVIDER, since its path was c
     error: { code: "PROVIDER" },
   });
 });
+
+test("an asset iOS cannot resolve, which is copied to nothing, fails with SOURCE_UNREADABLE", async () => {
+  const { fake, drafts } = createPorter();
+
+  expect(
+    await drafts
+      .file("cat.jpg")
+      .write(source.uri("assets-library://asset/1"), { mode: "upsert" }).result,
+  ).toMatchObject({
+    status: "failed",
+    effect: "none",
+    error: { code: "SOURCE_UNREADABLE" },
+  });
+  expect(fake.paths()).toEqual([]);
+});

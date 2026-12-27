@@ -110,6 +110,15 @@ export const blobUtilFileSystem = <TSdk extends BlobUtilLike>({
     }
   };
 
+  // An iOS asset the SDK cannot resolve is copied to nothing, and answered as done.
+  const getStagedStat = async (staged: string) => {
+    try {
+      return await sdk.fs.stat(staged);
+    } catch (error) {
+      throw getBlobUtilError(error, "SOURCE_UNREADABLE");
+    }
+  };
+
   const run = async (
     request: WriteRequest<"uri" | "bytes">,
     { signal, clock, stage: enter, progress, effect }: AttemptContext,
@@ -135,7 +144,7 @@ export const blobUtilFileSystem = <TSdk extends BlobUtilLike>({
 
       enter("transferring");
 
-      const stat = await sdk.fs.stat(staged);
+      const stat = await getStagedStat(staged);
 
       progress(stat.size, stat.size);
       await createFolder(destination.slice(0, destination.lastIndexOf("/")));
