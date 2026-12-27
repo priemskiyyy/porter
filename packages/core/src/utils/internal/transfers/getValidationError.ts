@@ -30,13 +30,12 @@ export const getValidationError = (
     return null;
   }
 
-  if (
-    contentType === null ||
-    !contentTypes.some((allowed) => matchesContentType(contentType, allowed))
-  ) {
+  const type = contentType?.trim() ?? "";
+
+  if (!contentTypes.some((allowed) => matchesContentType(type, allowed))) {
     return new PorterError({
       code: "CONTENT_TYPE_REJECTED",
-      message: `${contentType ?? "An unknown content type"} is not one of ${contentTypes.join(", ")}.`,
+      message: `${type === "" ? "An unknown content type" : type} is not one of ${contentTypes.join(", ")}.`,
     });
   }
 

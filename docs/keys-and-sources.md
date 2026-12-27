@@ -45,6 +45,6 @@ const photo = source.uri(asset.uri, {
 });
 ```
 
-Hints are declarations: Porter never inspects bytes to check a content type. A write's `metadata.contentType` overrides the source's own, and `validation.contentTypes` checks the effective one, so a file with no known type never passes an allow list.
+Hints are declarations: Porter never inspects bytes to check a content type. A write's `metadata.contentType` overrides the source's own, and `validation.contentTypes` checks the effective one, so a file with no known type never passes an allow list, not even `*/*`. An empty type counts as none.
 
 A storage accepts only the kinds its adapter reads, and the type says which: handing a `uri` source to a browser-only storage is a type error.

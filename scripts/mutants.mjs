@@ -119,9 +119,15 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/transfers/getValidationError.ts",
-    find: "    contentType === null ||",
-    replace: "    false ||",
+    find: 'const type = contentType?.trim() ?? "";',
+    replace: 'const type = contentType?.trim() ?? "image/png";',
     describes: "a source with no content type passing an allow list",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/matchesContentType.ts",
+    find: '  if (type === "") {',
+    replace: "  if (false) {",
+    describes: "an empty content type passed an allow list with */*",
   },
   {
     file: "packages/core/src/utils/internal/keys/getSegment.ts",
