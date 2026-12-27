@@ -59,6 +59,7 @@ export const notes = (): NotesStorage => ({
 5. **Throw a `PorterError` whose code says what happened**, with the provider's error as `cause` and none of its text in the message. `NETWORK`, `RATE_LIMITED` and `UNAVAILABLE` are retried. An adapter over an `HttpTransport` reports `none` when `send` fails with a `PorterError` of any code but `NETWORK` and `CANCELLED`, since only those say bytes may have left. A transport that throws anything else has broken its contract, and the effect stays as it was.
 6. **Leave the commit to Porter.** `run` is never called again once it resolved. A confirmation by your backend goes in the answer's `confirm`: Porter runs it as the finalizing stage, retries it alone when it throws a `PorterError` with a code from rule 5, and completes the write as `application`. An application's own callback often throws a plain error, which Porter takes as `PROVIDER` and never retries: map it, or say so to the application. A resumable protocol keeps what it needs to resume in the session.
 7. **Release in `dispose`.** It runs once, after the last attempt settled.
+8. **Call the clock on the clock.** Take the time, timers and randomness from `context.clock`, as `context.clock.random()`: the application may have written it as a class, and a method handed on by itself loses its `this`.
 
 A read answers `null` for a missing file and throws `SIZE_LIMIT` rather than returning more than `size.maximum` bytes.
 

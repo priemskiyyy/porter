@@ -654,3 +654,22 @@ test("an answer that comes before the SDK knows even its status is no answer", a
     blobUtilTransport({ sdk: fake.sdk }).send(RAW, createContext()),
   ).rejects.toMatchObject({ code: "NETWORK" });
 });
+
+test("a clock whose random reads its own state names the staged file", async () => {
+  const fake = createSeededFake();
+
+  const clock = {
+    ...createTestClock(),
+    seed: 0.5,
+    random() {
+      return this.seed;
+    },
+  };
+
+  expect(
+    await blobUtilTransport({ sdk: fake.sdk }).send(
+      RAW,
+      createContext({ clock }),
+    ),
+  ).toMatchObject({ status: 200 });
+});

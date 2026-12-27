@@ -133,7 +133,7 @@ export const blobUtilFileSystem = <TSdk extends BlobUtilLike>({
       });
     }
 
-    const staged = getStagingPath(sdk, clock.random);
+    const staged = getStagingPath(sdk, () => clock.random());
 
     try {
       await stage(request, staged);

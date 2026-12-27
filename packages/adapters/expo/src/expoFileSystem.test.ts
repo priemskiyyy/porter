@@ -1,4 +1,5 @@
 import { Porter, source } from "@priemskiyyy/porter";
+import { createTestClock } from "@priemskiyyy/porter/mock";
 import { expoFileSystem } from "src/expoFileSystem";
 import { createFakeExpoFileSystem } from "src/fakeExpoFileSystem.fixture";
 import { expect, test } from "vitest";
@@ -302,4 +303,28 @@ test("a source URI the SDK cannot make a file of fails with SOURCE_UNREADABLE", 
     error: { code: "SOURCE_UNREADABLE" },
   });
   expect(fake.uris()).toEqual([]);
+});
+
+test("a clock whose random reads its own state names the staged file", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  const clock = {
+    ...createTestClock(),
+    seed: 0.5,
+    random() {
+      return this.seed;
+    },
+  };
+
+  const porter = new Porter({
+    storages: { drafts: expoFileSystem({ sdk: fake.sdk }) },
+    clock,
+  });
+
+  expect(
+    await porter
+      .storage("drafts")
+      .file("note.txt")
+      .write(source.bytes(encoder.encode("Hello")), { mode: "upsert" }).result,
+  ).toMatchObject({ status: "succeeded" });
 });

@@ -1,5 +1,6 @@
 import { Porter, source } from "@priemskiyyy/porter";
 import type { PorterDiagnostics } from "@priemskiyyy/porter";
+import { createTestClock } from "@priemskiyyy/porter/mock";
 import { blobUtilFileSystem } from "src/blobUtilFileSystem";
 import { createFakeBlobUtil } from "src/fakeBlobUtil.fixture";
 import { expect, test } from "vitest";
@@ -420,4 +421,28 @@ test("an asset iOS cannot resolve, which is copied to nothing, fails with SOURCE
     error: { code: "SOURCE_UNREADABLE" },
   });
   expect(fake.paths()).toEqual([]);
+});
+
+test("a clock whose random reads its own state names the staged file", async () => {
+  const fake = createFakeBlobUtil();
+
+  const clock = {
+    ...createTestClock(),
+    seed: 0.5,
+    random() {
+      return this.seed;
+    },
+  };
+
+  const porter = new Porter({
+    storages: { drafts: blobUtilFileSystem({ sdk: fake.sdk }) },
+    clock,
+  });
+
+  expect(
+    await porter
+      .storage("drafts")
+      .file("note.txt")
+      .write(source.bytes(encoder.encode("Hello")), { mode: "upsert" }).result,
+  ).toMatchObject({ status: "succeeded" });
 });

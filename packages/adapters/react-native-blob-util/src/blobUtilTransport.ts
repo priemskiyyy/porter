@@ -227,7 +227,7 @@ export const blobUtilTransport = ({
       }
 
       const path = await getSourcePath(sdk, source.uri);
-      const staged = getStagingPath(sdk, clock.random);
+      const staged = getStagingPath(sdk, () => clock.random());
 
       // A form part reads its path as it is; a raw body's path is re-parsed as a URL on iOS.
       if (

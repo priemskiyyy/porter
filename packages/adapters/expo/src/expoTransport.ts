@@ -258,7 +258,7 @@ export const expoTransport = ({
       let body: Awaited<ReturnType<typeof getBody>>;
 
       try {
-        body = await getBody(sdk, request, context, clock.random);
+        body = await getBody(sdk, request, context, () => clock.random());
       } catch (error) {
         throw getExpoError(error, "PROVIDER");
       }

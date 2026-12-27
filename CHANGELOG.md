@@ -132,6 +132,7 @@
 - `expoFileSystem` refuses a `directory` that could leave the documents folder with `INVALID_CONFIGURATION`, and its folder refusal names no key.
 - `expoTransport` clamps a form's progress to the staged file's size, refuses a range the file cannot fill, a URI the SDK cannot make a file of, and a form name a part header cannot carry, all before any upload, and draws its staging names from the transport context's clock.
 - A file that Android cut short while it was copied is neither stored nor uploaded, and an empty copy of a file that is not empty is refused.
+- `random` is called on the Porter's clock, so a clock written as a class works.
 
 ## @priemskiyyy/porter-react-native-blob-util 0.1.0 - Unreleased
 
@@ -139,6 +140,7 @@
 - A picked, percent-encoded file URI is decoded, `access` encodes the URI it returns, and a failed cleanup never replaces a response.
 - A raw upload whose path iOS would read back changed, or that is not an absolute path, is copied to a plain name first, so it never goes out as an empty body. A range or copy that comes out missing or short, a URL that is not http or https, and a form name a part header cannot carry are refused before any request. `directory` is validated, and staging names come from the transport context's clock.
 - A file that cannot be read is refused instead of sent as an empty one, and so is an asset that was copied to nothing. A form reports its progress in bytes of the file, and an answer whose headers the SDK does not know yet is taken.
+- `random` is called on the Porter's clock, so a clock written as a class works.
 
 ## @priemskiyyy/porter-opfs 0.1.0 - Unreleased
 

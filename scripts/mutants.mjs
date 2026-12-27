@@ -1065,7 +1065,7 @@ export const mutants = [
   },
   {
     file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
-    find: "getStagingPath(sdk, clock.random)",
+    find: "getStagingPath(sdk, () => clock.random())",
     replace: "getStagingPath(sdk, () => 0)",
     describes:
       "blob-util staging names ignored the transport clock's randomness",
@@ -1154,7 +1154,7 @@ export const mutants = [
   },
   {
     file: "packages/adapters/expo/src/expoTransport.ts",
-    find: "getBody(sdk, request, context, clock.random)",
+    find: "getBody(sdk, request, context, () => clock.random())",
     replace: "getBody(sdk, request, context, () => 0)",
     describes: "Expo staging names ignored the transport clock's randomness",
   },
@@ -1552,6 +1552,30 @@ export const mutants = [
     find: '    this.#phase = { kind: "SETTLED" };\n    this.#commit = null;',
     replace: '    this.#phase = { kind: "SETTLED" };',
     describes: "an ended transfer kept the file its confirmation closed over",
+  },
+  {
+    file: "packages/adapters/expo/src/expoFileSystem.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "an Expo write called the clock's random without its clock",
+  },
+  {
+    file: "packages/adapters/expo/src/expoTransport.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "an Expo upload called the clock's random without its clock",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "a blob-util write called the clock's random without its clock",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "a blob-util upload called the clock's random without its clock",
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",

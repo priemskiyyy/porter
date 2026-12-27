@@ -428,3 +428,24 @@ test("a form whose native copy fails on a full disk fails with PROVIDER, since t
   expect(fake.uploads).toEqual([]);
   expect(fake.uris()).toEqual(["file:///picker/cat.jpg"]);
 });
+
+test("a clock whose random reads its own state names the staged file", async () => {
+  const fake = createFakeExpoFileSystem({
+    upload: () => ({ status: 200, headers: {}, body: "" }),
+  });
+
+  const clock = {
+    ...createTestClock(),
+    seed: 0.5,
+    random() {
+      return this.seed;
+    },
+  };
+
+  expect(
+    await expoTransport({ sdk: fake.sdk }).send(
+      RAW,
+      createContext({ source: source.bytes(new Uint8Array([1])), clock }),
+    ),
+  ).toMatchObject({ status: 200 });
+});
