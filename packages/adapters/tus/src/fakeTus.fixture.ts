@@ -2,6 +2,9 @@ import type { TusErrorLike } from "src/types/TusErrorLike";
 import type { TusLike } from "src/types/TusLike";
 import type { TusUploadOptionsLike } from "src/types/TusUploadOptionsLike";
 
+/** More requests than any test sends. */
+const REQUEST_LIMIT = 100;
+
 type Method = "POST" | "HEAD" | "PATCH";
 
 /**
@@ -193,6 +196,14 @@ export const createFakeTus = () => {
       }
 
       requests.push(`${method} ${target}`);
+
+      // A loop without an end would keep the test, and its time limit, from ever running again.
+      if (requests.length > REQUEST_LIMIT) {
+        this.#fail(new FakeDetailedError(method, null, undefined));
+
+        return false;
+      }
+
       await waitAt(method, offset);
       await Promise.resolve();
 
