@@ -544,7 +544,7 @@ export const mutants = [
   {
     file: "packages/core/src/utils/internal/transfers/getRetryDelay.ts",
     find: "Math.min(attempt - 1, MAXIMUM_BACKOFF_DOUBLINGS)",
-    replace: "attempt - 1",
+    replace: "(attempt - 1)",
     describes: "a zero backoff turned into NaN after a thousand attempts",
   },
   {

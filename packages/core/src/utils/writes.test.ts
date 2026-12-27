@@ -361,12 +361,14 @@ test("an exact entry in the allow list accepts that type, ignoring case, spaces 
 test("a source with no content type never passes an allow list", async () => {
   const { files } = createPorter();
 
-  const outcome = await files.file("blob.bin").write(source.bytes(bytes("?")), {
+  const transfer = files.file("blob.bin").write(source.bytes(bytes("?")), {
     mode: "create",
     validation: { contentTypes: ["application/octet-stream"] },
-  }).result;
+  });
 
-  expect(outcome).toMatchObject({
+  await flush();
+
+  expect(transfer.state.get()).toMatchObject({
     status: "failed",
     error: { code: "CONTENT_TYPE_REJECTED" },
   });

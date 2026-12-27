@@ -232,6 +232,7 @@ const plant = async ([number, { file }]) => {
 };
 
 const survivors = [];
+const hanging = [];
 const slow = [];
 
 await runAll(waiting, async (mutant) => {
@@ -266,14 +267,29 @@ for (const mutant of slow) {
     continue;
   }
 
+  if (answer === "SLOW") {
+    hanging.push(describes);
+    console.log(`HANGS    ${describes}`);
+
+    continue;
+  }
+
   console.log(
-    answer === "SLOW"
-      ? `caught   ${describes} (a test never ends, also alone)`
-      : `caught   ${describes} (alone, after it was too slow beside others)`,
+    `caught   ${describes} (alone, after it was too slow beside others)`,
   );
 }
 
-console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
+console.log(
+  `\n${count - survivors.length - hanging.length} of ${count} mutants caught.`,
+);
+
+// A time-out says that something is wrong and not what, and a busy machine says the same.
+if (hanging.length > 0) {
+  console.error(
+    `\nNoticed only by a test that never ends. Give each a test that fails with an assertion:\n  ${hanging.join("\n  ")}`,
+  );
+  process.exitCode = 1;
+}
 
 if (survivors.length > 0) {
   console.error(

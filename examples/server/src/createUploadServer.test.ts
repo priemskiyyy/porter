@@ -1,5 +1,6 @@
 import { request as openRequest } from "node:http";
 import type { IncomingMessage } from "node:http";
+import { setTimeout as delay } from "node:timers/promises";
 import { createUploadServer } from "src/createUploadServer";
 import { expect, test } from "vitest";
 import { z } from "zod";
@@ -526,11 +527,12 @@ test("a declared length over the limit is refused 413 before a byte of the body 
     outgoing.once("error", () => {});
     outgoing.flushHeaders();
 
-    const answer = await answered;
+    // A server that waits for the body never answers, and nothing else would tell.
+    const answer = await Promise.race([answered, delay(2_000, null)]);
 
     expect({
-      status: answer.statusCode,
-      connection: answer.headers.connection,
+      status: answer?.statusCode,
+      connection: answer?.headers.connection,
     }).toEqual({ status: 413, connection: "close" });
     expect((await listFiles(host.origin)).body).toEqual([]);
   } finally {

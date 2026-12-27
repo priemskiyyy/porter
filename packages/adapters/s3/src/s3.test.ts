@@ -380,9 +380,11 @@ test("a 501 NotImplemented is PROVIDER and stored nothing, so nothing is sent ag
     script: { 1: answer(501, {}, errorBody("NotImplemented")) },
   });
 
-  expect(
-    await uploads.file("cat.jpg").write(photo(), { mode: "create" }).result,
-  ).toMatchObject({
+  const transfer = uploads.file("cat.jpg").write(photo(), { mode: "create" });
+
+  await flush();
+
+  expect(transfer.state.get()).toMatchObject({
     status: "failed",
     attempt: 1,
     effect: "none",
