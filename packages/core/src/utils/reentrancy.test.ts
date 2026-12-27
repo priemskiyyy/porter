@@ -306,6 +306,28 @@ test("a transfer that a diagnostics subscriber cancels while its own change is b
   expect(porter.transfers.get()).toEqual([late]);
 });
 
+test("the snapshot shows the end of a transfer that one of its subscribers cancels as it joins", async () => {
+  const { porter, files } = createPorter();
+
+  porter.diagnostics.subscribe(() => {
+    const [joined] = porter.diagnostics.get().transfers;
+
+    // The snapshot is read before the cancel, so an older one is kept until somebody renews it.
+    if (joined?.status === "queued") {
+      porter.transfers.get()[0]?.cancel();
+    }
+  });
+
+  const transfer = files.file("note.txt").write(note(), { mode: "create" });
+
+  expect(transfer.state.get().status).toBe("cancelled");
+  expect(porter.diagnostics.get().transfers).toMatchObject([
+    { id: transfer.id, status: "cancelled" },
+  ]);
+
+  await flush();
+});
+
 test("a cancel while the finalizing stage is published stops the confirmation from running", async () => {
   let confirmed = 0;
 

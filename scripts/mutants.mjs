@@ -494,6 +494,13 @@ export const mutants = [
       "the diagnostics snapshot kept a transfer the history had trimmed",
   },
   {
+    file: "packages/core/src/utils/internal/transfers/TransferRegistry.ts",
+    find: "    if (hasEnded(transfer)) {\n      this.#onChange();\n",
+    replace: "    if (hasEnded(transfer)) {\n",
+    describes:
+      "the diagnostics snapshot kept the old status of a transfer that ended as it joined",
+  },
+  {
     file: "packages/core/src/utils/internal/errors/getPorterError.ts",
     find: '    thrown.name === "PorterError" &&',
     replace: "    false &&",

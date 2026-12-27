@@ -70,15 +70,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "e6e74fab002b8084fa7f922cda0938b4d512a13e608a79021a8b703016ef4fe7",
+      "fingerprint": "6c45bd09ad988b3d61ff17ffdd6739fc6db69ba7d667f1fe7ba987a7c2b853b2",
       "snapshot": {
-        "CHANGELOG.md": "60ce1a4f5dfc898479b8e256596ae08d3f416760c629743f68272e152c1bfdf0"
+        "CHANGELOG.md": "a17d5320425639089f46a7cd22d953cc6d311d5650eb63d6af5e173fba32e48c"
       },
-      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
-      "outcome": "updated",
-      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "head": "99a65bd7c19a67250f367a4f2ea84340021a84d4",
+      "outcome": "no-change",
+      "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
       "evidence": [
-        "Changed: CHANGELOG.md at be8947918749abf8544854a3ceb36308bda08ba1"
+        "Changed: CHANGELOG.md at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -302,15 +302,15 @@
       "evidence": ["Not a source of any skill."]
     },
     "source:docs/diagnostics.md": {
-      "fingerprint": "9d77ebe34e3b66bd43a79fb97dff170bba9e6e9decb22ae7d12e1d7e9dbbb97d",
+      "fingerprint": "eedfc749758fb42d6551b03d7c1b59ed0467bf4ca02b573f095c414658ba2e19",
       "snapshot": {
-        "docs/diagnostics.md": "58e6b2450aeb47eb6fa2d2c550814caed4935d650f46508f24af7656dde4ae8b"
+        "docs/diagnostics.md": "6211a661aab3ab8276db65c38aa8896d89ec235099ccd15bad4729e766ffb9a2"
       },
-      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
-      "outcome": "updated",
-      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "head": "99a65bd7c19a67250f367a4f2ea84340021a84d4",
+      "outcome": "no-change",
+      "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
       "evidence": [
-        "Changed: docs/diagnostics.md at be8947918749abf8544854a3ceb36308bda08ba1"
+        "Changed: docs/diagnostics.md at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
       ]
     },
     "source:docs/errors.md": {
@@ -878,15 +878,39 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "413bf5e0b0c68114e1edaea6b07d89d86ed8e788fc5ce0abe620cf55440e9233",
+      "fingerprint": "fb17f35f496a5328b1d4575fc57355855096090d154624d8badd96f3f9a1b958",
       "snapshot": {
-        "scripts/mutants.mjs": "caaacb0f7ca8c9602a5a7099a74000f5d055d9398517d8d8f7861d1b7b55105c"
+        "scripts/mutants.mjs": "0120124ed3f91857854a5b1df9036ecf5cdfe368e02395fe7620192c9e5dc5df"
       },
-      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
-      "outcome": "updated",
-      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "head": "99a65bd7c19a67250f367a4f2ea84340021a84d4",
+      "outcome": "no-change",
+      "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at be8947918749abf8544854a3ceb36308bda08ba1"
+        "Changed: scripts/mutants.mjs at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transfers/TransferRegistry.ts": {
+      "fingerprint": "bb081e1c6c913cfec2bfee7aea4e1f93c8390fdc1e76fd25c38e99acace1cdd7",
+      "snapshot": {
+        "packages/core/src/utils/internal/transfers/TransferRegistry.ts": "da676b5a8ca55f7df616b929364c02c1ab66bd9f365bdaa03a02bd87efa7b2b4"
+      },
+      "head": "99a65bd7c19a67250f367a4f2ea84340021a84d4",
+      "outcome": "no-change",
+      "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transfers/TransferRegistry.ts at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
+      ]
+    },
+    "source:packages/core/src/utils/reentrancy.test.ts": {
+      "fingerprint": "9bdaae54c027fdd327dc4fd246af90afada31b4f48922d187eb77613ba9e7a37",
+      "snapshot": {
+        "packages/core/src/utils/reentrancy.test.ts": "4976af506d44411a38e51ec1505983e2e7cf09039903b9e1b49383e1666775a6"
+      },
+      "head": "99a65bd7c19a67250f367a4f2ea84340021a84d4",
+      "outcome": "no-change",
+      "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
+      "evidence": [
+        "Changed: packages/core/src/utils/reentrancy.test.ts at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
       ]
     }
   }

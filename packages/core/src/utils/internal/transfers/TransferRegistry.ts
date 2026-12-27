@@ -32,8 +32,9 @@ export class TransferRegistry {
     this.#store.set(freezeList([...this.#store.get(), transfer]));
     this.#onChange();
 
-    // A listener of the list, or of the first event, may have ended it already.
+    // A listener of the list, of the snapshot or of the first event may have ended it already, after the snapshot was read.
     if (hasEnded(transfer)) {
+      this.#onChange();
       this.#ended.push(transfer);
       this.#trim();
 
