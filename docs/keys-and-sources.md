@@ -19,7 +19,7 @@ console.log(cover.key);
 
 A key is an address in the storage, not a path your backend should trust: authorize every key on the server.
 
-A name a user picked can be refused: `a\b.jpg` is a legal file name on macOS and Linux, and an Android content provider may return a display name with a `/`. Derive a key from something you control, such as an id, and keep the display name in `metadata.custom`, unless you have checked the name. `expoFileSystem`, `blobUtilFileSystem` and `opfs` in Safari use the key as a file name, and a case- or normalization-insensitive file system, such as the iOS simulator's or Safari's, makes `A.jpg` and `a.jpg`, or an NFC and an NFD `é`, one file, so a write to one replaces the other. Keep keys case- and normalization-stable there.
+A name a user picked can be refused: `a\b.jpg` is a legal file name on macOS and Linux, and an Android content provider may return a display name with a `/`. Derive a key from something you control, such as an id, and keep the display name in `metadata.custom`, unless you have checked the name. `expoFileSystem`, `blobUtilFileSystem` and `opfs` in Safari use the key as a file name, and a case- or normalization-insensitive file system, such as the iOS simulator's or Safari's, makes `A.jpg` and `a.jpg`, or an NFC and an NFD `é`, one file, so a write to one replaces the other. Keep keys case- and normalization-stable there. On Android, Expo cannot make a file whose name has `[`, `]` or `|`.
 
 ## Sources
 
