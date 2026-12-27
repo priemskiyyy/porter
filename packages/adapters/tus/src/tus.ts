@@ -10,10 +10,12 @@ import type { TusOptions } from "src/types/TusOptions";
 import type { TusStorage } from "src/types/TusStorage";
 import { canCompleteUpload } from "src/utils/canCompleteUpload";
 import { METADATA_KEY } from "src/utils/constants/tus";
+import { getChunkOffset } from "src/utils/getChunkOffset";
 import { getDefaultMetadata } from "src/utils/getDefaultMetadata";
 import { getTusError } from "src/utils/getTusError";
 import { getUploadFile } from "src/utils/getUploadFile";
 import { isRefusal } from "src/utils/isRefusal";
+import { throwIfCancelled } from "src/utils/throwIfCancelled";
 
 /**
  * Resumable uploads to a tus server over the tus-js-client your app already
@@ -59,6 +61,8 @@ export const tus = <TSdk extends TusLike, TMode extends WriteMode>({
     const run = ({ signal, stage, progress, effect }: AttemptContext) =>
       new Promise<AdapterCommit>((resolve, reject) => {
         let total = request.source.size;
+        // The offset of this attempt's last chunk: each one starts later than the one before.
+        let sentFrom = -1;
 
         const uploadMetadata = metadata(request);
 
@@ -82,13 +86,29 @@ export const tus = <TSdk extends TusLike, TMode extends WriteMode>({
           storeFingerprintForResuming: false,
           // The SDK clears its own abort when a slow source finishes opening.
           onBeforeRequest: (tusRequest) => {
-            if (signal.aborted) {
-              throw new PorterError({ code: "CANCELLED" });
+            const offset = getChunkOffset(tusRequest);
+
+            // The SDK goes on for as long as the server answers, also when it keeps nothing.
+            if (offset !== null && offset <= sentFrom) {
+              const stuck = new PorterError({
+                code: "UNAVAILABLE",
+                message: "The tus server kept none of the chunk it was sent.",
+              });
+
+              signal.removeEventListener("abort", handleAbort);
+              reject(stuck);
+
+              throw stuck;
             }
+
+            sentFrom = offset ?? sentFrom;
 
             if (canCompleteUpload(tusRequest, chunk, total)) {
               effect("unknown");
             }
+
+            // Asked last: whoever heard of the effect may have cancelled, and the SDK cannot abort what has not left yet.
+            throwIfCancelled(signal);
           },
           onUploadUrlAvailable: () => {
             uploadUrl = upload.url;

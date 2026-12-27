@@ -36,7 +36,12 @@ export type HttpStorageOptions<
     intent: HttpUploadIntent<TMode>,
     context: { signal: AbortSignal },
   ) => Promise<HttpUploadPlan>;
-  /** Tells your backend the provider kept the file, and answers its metadata. */
+  /**
+   * Tells your backend the provider kept the file, and answers its metadata.
+   * Porter calls it again, and sends no file again, when it throws a
+   * `PorterError` with `NETWORK`, `RATE_LIMITED` or `UNAVAILABLE`. Anything
+   * else fails as `PROVIDER`, with the file committed.
+   */
   complete?:
     | ((
         receipt: HttpUploadReceipt<TMode>,

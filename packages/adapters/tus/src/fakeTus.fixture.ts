@@ -2,6 +2,9 @@ import type { TusErrorLike } from "src/types/TusErrorLike";
 import type { TusLike } from "src/types/TusLike";
 import type { TusUploadOptionsLike } from "src/types/TusUploadOptionsLike";
 
+/** More requests than any test sends. */
+const REQUEST_LIMIT = 100;
+
 type Method = "POST" | "HEAD" | "PATCH";
 
 /**
@@ -88,6 +91,7 @@ export const createFakeTus = () => {
   const holds: Hold[] = [];
   const runs: Promise<void>[] = [];
   let created = 0;
+  let kept = Number.POSITIVE_INFINITY;
 
   const takeHold = (at: HoldPoint, offset: number | null) => {
     const index = holds.findIndex(
@@ -192,6 +196,14 @@ export const createFakeTus = () => {
       }
 
       requests.push(`${method} ${target}`);
+
+      // A loop without an end would keep the test, and its time limit, from ever running again.
+      if (requests.length > REQUEST_LIMIT) {
+        this.#fail(new FakeDetailedError(method, null, undefined));
+
+        return false;
+      }
+
       await waitAt(method, offset);
       await Promise.resolve();
 
@@ -365,9 +377,10 @@ export const createFakeTus = () => {
           return;
         }
 
-        upload.offset = end;
-        this.#options.onProgress(end, size);
-        start = end;
+        // As 4.3.1 does: it goes on from whatever offset the server answered.
+        upload.offset = Math.min(end, start + kept);
+        this.#options.onProgress(upload.offset, size);
+        start = upload.offset;
       }
 
       this.#succeed();
@@ -382,6 +395,10 @@ export const createFakeTus = () => {
     uploads,
     requests,
     calls,
+    /** Keeps at most this many bytes of each later chunk, and answers it like any other. */
+    keep: (bytes: number) => {
+      kept = bytes;
+    },
     fail: (...failure: FakeFailure[]) => {
       failures.push(...failure);
     },

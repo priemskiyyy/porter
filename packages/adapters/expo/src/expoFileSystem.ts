@@ -13,10 +13,12 @@ import type {
 import type { ExpoFileSystemOptions } from "src/types/ExpoFileSystemOptions";
 import type { ExpoFileSystemStorage } from "src/types/ExpoFileSystemStorage";
 import { DEFAULT_DIRECTORY } from "src/utils/constants/expo";
+import { copySource } from "src/utils/copySource";
 import { discard } from "src/utils/discard";
 import { getExpoError } from "src/utils/getExpoError";
 import { getStagingFile } from "src/utils/getStagingFile";
 import { isFolderPath } from "src/utils/isFolderPath";
+import { writeBytes } from "src/utils/writeBytes";
 
 // A file keeps no custom metadata, and its type comes from its extension.
 const getMetadata = (file: ExpoFileLike): FileMetadata => ({
@@ -59,24 +61,13 @@ export const expoFileSystem = <TSdk extends ExpoFileSystemLike>({
     { source }: WriteRequest<"uri" | "bytes">,
     staged: ExpoFileLike,
   ) => {
-    // Bytes are in memory, so only the store can fail to stage them.
     if (source.kind === "bytes") {
-      try {
-        staged.write(source.bytes);
-      } catch (error) {
-        throw getExpoError(error, "PROVIDER");
-      }
+      writeBytes(staged, source.bytes);
 
       return;
     }
 
-    const file = new sdk.File(source.uri);
-
-    try {
-      await file.copy(staged);
-    } catch (error) {
-      throw getExpoError(error, file.exists ? "PROVIDER" : "SOURCE_UNREADABLE");
-    }
+    await copySource(sdk, source, staged);
   };
 
   const run = async (
@@ -93,7 +84,7 @@ export const expoFileSystem = <TSdk extends ExpoFileSystemLike>({
       });
     }
 
-    const staged = getStagingFile(sdk, clock.random);
+    const staged = getStagingFile(sdk, () => clock.random());
 
     try {
       await stage(request, staged);

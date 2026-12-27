@@ -1,3 +1,4 @@
+import { formatEventTime } from "src/formatting/formatEventTime";
 import type { EventFilters } from "src/types/internal/EventFilters";
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 
@@ -26,7 +27,7 @@ export const filterEvents = (
       return true;
     }
 
-    return `${event.type} ${event.storage ?? ""} ${event.transfer ?? ""} ${event.summary} ${event.details}`
+    return `${formatEventTime(event.timestamp)} ${event.type} ${event.storage ?? ""} ${event.transfer ?? ""} ${event.summary} ${event.details}`
       .toLowerCase()
       .includes(query);
   });

@@ -2,9 +2,11 @@ import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
   AttemptContext,
+  FileMetadata,
   ReadContext,
   WriteRequest,
 } from "@priemskiyyy/porter";
+import type { FileSystemFileHandleLike } from "src/types/FileSystemFileHandleLike";
 import type { FileSystemWritableFileStreamLike } from "src/types/FileSystemWritableFileStreamLike";
 import type { OpfsOptions } from "src/types/OpfsOptions";
 import type { OpfsStorage } from "src/types/OpfsStorage";
@@ -88,6 +90,19 @@ export const opfs = <TSdk extends StorageManagerLike>({
     }
   };
 
+  // The file is stored once `close()` resolved. Another tab may remove it right
+  // after that, which takes the answer about it and not the write.
+  const getWrittenMetadata = async (
+    handle: FileSystemFileHandleLike,
+    size: number,
+  ): Promise<FileMetadata> => {
+    try {
+      return getMetadata(await handle.getFile());
+    } catch {
+      return { size, contentType: null, modified: null, custom: {} };
+    }
+  };
+
   const write = async (
     { key, source }: WriteRequest<"bytes" | "blob">,
     { signal, stage, progress, effect }: AttemptContext,
@@ -140,9 +155,7 @@ export const opfs = <TSdk extends StorageManagerLike>({
     effect("unknown");
     await writable.close();
 
-    return {
-      metadata: getMetadata(await handle.getFile()),
-    };
+    return { metadata: await getWrittenMetadata(handle, source.size) };
   };
 
   const run = async (

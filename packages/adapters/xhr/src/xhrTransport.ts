@@ -66,10 +66,11 @@ export const xhrTransport = ({
           return;
         }
 
-        const xhr = create();
+        let xhr: ReturnType<typeof create>;
         let body: ReturnType<typeof getBody>;
 
         try {
+          xhr = create();
           xhr.open(request.method, request.url);
 
           for (const [name, value] of Object.entries(request.headers)) {

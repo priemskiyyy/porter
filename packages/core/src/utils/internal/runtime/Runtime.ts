@@ -106,6 +106,7 @@ export class Runtime {
     operation: OperationName,
     { signal, timeout }: OperationOptions,
     run: (context: OperationContext) => Promise<TValue>,
+    discard: (value: TValue) => void = () => {},
   ): Promise<OperationAnswer<TValue>> => {
     const deadline = getDuration(timeout, "timeout");
 
@@ -122,6 +123,7 @@ export class Runtime {
       clock: this.#options.clock,
       signal: signal ?? null,
       timeout: deadline,
+      discard,
     });
 
     const abort = () => pending.abort("DISPOSED");

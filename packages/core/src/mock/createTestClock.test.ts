@@ -42,3 +42,24 @@ test("advance refuses a duration that would stop or reverse time", () => {
 
   expect(clock.now()).toBe(1_000);
 });
+
+test("a clock advanced from inside a timer never goes back", () => {
+  const clock = createTestClock();
+  const seen: number[] = [];
+
+  clock.setTimer(() => {
+    clock.advance(1_000);
+    seen.push(clock.monotonic());
+  }, 100);
+  clock.setTimer(() => {
+    seen.push(clock.monotonic());
+  }, 150);
+  clock.setTimer(() => {
+    seen.push(clock.monotonic());
+  }, 2_000);
+
+  clock.advance(200);
+  expect(clock.monotonic()).toBe(1_100);
+  clock.advance(1_000);
+  expect(seen).toEqual([150, 1_100, 2_000]);
+});

@@ -25,6 +25,12 @@ const createContext = (
   ...overrides,
 });
 
+/** Answers what should never have been sent, so a test fails instead of waiting. */
+const createAnsweringXhr = () =>
+  createFakeXhr({
+    answer: async () => ({ status: 200, headers: "", body: "" }),
+  });
+
 test("a raw request carries its signed headers and the effective content type", async () => {
   const fake = createFakeXhr();
   const sending = xhrTransport(fake).send(RAW, createContext());
@@ -206,7 +212,7 @@ test("a signed header value the browser cannot encode is refused UNSUPPORTED bef
 });
 
 test("a signed header a browser cannot send is refused before any request", async () => {
-  const fake = createFakeXhr();
+  const fake = createAnsweringXhr();
 
   for (const header of [
     "Content-Length",
@@ -263,7 +269,7 @@ test("an empty body reports no upload progress, as browsers fire none", async ()
 });
 
 test("a header name or value a browser throws on is refused UNSUPPORTED before any request", async () => {
-  const fake = createFakeXhr();
+  const fake = createAnsweringXhr();
 
   for (const headers of [
     { "x-amz-meta-album": "line\nbreak" },
@@ -298,6 +304,8 @@ test("a method override header is refused only for the methods Fetch forbids", a
     fake.requests.map(({ headers }) => headers["X-HTTP-Method-Override"]),
   ).toEqual(["PATCH", "DELETE", "put"]);
 
+  const answering = createAnsweringXhr();
+
   for (const header of [
     "X-HTTP-Method",
     "x-http-method-override",
@@ -305,7 +313,7 @@ test("a method override header is refused only for the methods Fetch forbids", a
   ]) {
     for (const value of ["TRACE", "connect", "PATCH, Track"]) {
       await expect(
-        xhrTransport(fake).send(
+        xhrTransport(answering).send(
           { ...RAW, headers: { [header]: value } },
           createContext(),
         ),
@@ -313,7 +321,7 @@ test("a method override header is refused only for the methods Fetch forbids", a
     }
   }
 
-  expect(fake.requests).toHaveLength(3);
+  expect(answering.requests).toEqual([]);
 });
 
 test("React Native gets a default content type for a raw body that has none, because it never sends one without", async () => {
@@ -386,7 +394,7 @@ class ReactNativeFormData {
 }
 
 test("a form in React Native, whose FormData sends a Blob's part empty, is refused UNSUPPORTED before any request", async () => {
-  const fake = createFakeXhr();
+  const fake = createAnsweringXhr();
 
   vi.stubGlobal("FormData", ReactNativeFormData);
 
@@ -415,4 +423,22 @@ test("a form in React Native, whose FormData sends a Blob's part empty, is refus
 
   expect(fake.requests).toEqual([]);
   vi.unstubAllGlobals();
+});
+
+test("a platform without XMLHttpRequest, such as a service worker, is refused UNSUPPORTED, since nothing was sent", async () => {
+  await expect(xhrTransport().send(RAW, createContext())).rejects.toMatchObject(
+    { code: "UNSUPPORTED" },
+  );
+});
+
+test("a create option that throws is refused UNSUPPORTED, with its error as the cause", async () => {
+  const cause = new Error("No request could be made.");
+
+  await expect(
+    xhrTransport({
+      create: () => {
+        throw cause;
+      },
+    }).send(RAW, createContext()),
+  ).rejects.toMatchObject({ code: "UNSUPPORTED", cause });
 });

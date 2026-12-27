@@ -77,3 +77,6 @@ export const STATUS_ERRORS: Partial<Record<number, PorterErrorCode>> =
     412: "ALREADY_EXISTS",
     429: "RATE_LIMITED",
   });
+
+/** The names of errors that can come after S3 assembled a multipart upload: a HEAD's, which the SDK names after its bare status, and S3's for an upload that is not open any more. */
+export const COMPLETION_ERROR = /^(?:\d{3}|NotFound|NoSuchUpload)$/;

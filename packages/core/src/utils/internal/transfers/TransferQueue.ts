@@ -1,4 +1,4 @@
-type Job = () => Promise<void>;
+type Job = (release: () => void) => Promise<void>;
 
 type TransferQueueOptions = {
   concurrency: number;
@@ -7,8 +7,8 @@ type TransferQueueOptions = {
 };
 
 // Writes run in admission order, at most `concurrency` at once. A slot is
-// held until the job's promise settles, so work a cancelled transfer left in
-// flight still counts against the limit.
+// held until the job releases it or its promise settles, so work a cancelled
+// transfer left in flight still counts against the limit.
 export class TransferQueue {
   #options: TransferQueueOptions;
   #running = 0;
@@ -65,13 +65,26 @@ export class TransferQueue {
 
       this.#running += 1;
       this.#options.onChange();
-      job().finally(this.#release);
+
+      const release = this.#createRelease();
+
+      job(release).finally(release);
     }
   };
 
-  #release = () => {
-    this.#running -= 1;
-    this.#options.onChange();
-    this.#pump();
+  // Frees one slot once, however often it is called.
+  #createRelease = () => {
+    let released = false;
+
+    return () => {
+      if (released) {
+        return;
+      }
+
+      released = true;
+      this.#running -= 1;
+      this.#options.onChange();
+      this.#pump();
+    };
   };
 }

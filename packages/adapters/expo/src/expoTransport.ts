@@ -13,12 +13,15 @@ import type {
 } from "src/types/ExpoFileSystemLike";
 import type { ExpoTransportOptions } from "src/types/ExpoTransportOptions";
 import { FILE_SCHEME } from "src/utils/constants/expo";
+import { copySource } from "src/utils/copySource";
 import { discard } from "src/utils/discard";
 import { getExpoError } from "src/utils/getExpoError";
+import { getSourceFile } from "src/utils/getSourceFile";
 import { getStagingDirectory } from "src/utils/getStagingDirectory";
 import { getStagingFile } from "src/utils/getStagingFile";
 import { isFileName } from "src/utils/isFileName";
 import { isFormPartName } from "src/utils/isFormPartName";
+import { writeBytes } from "src/utils/writeBytes";
 
 const hasHeader = (headers: Record<string, string>, name: string) =>
   Object.keys(headers).some((header) => header.toLowerCase() === name);
@@ -71,15 +74,6 @@ type Body = {
   staged: ExpoFileLike | ExpoDirectoryLike | null;
 };
 
-// The SDK throws a plain Error for a URI it cannot make a file of, such as an iOS photo library one.
-const getSourceFile = (sdk: ExpoFileSystemLike, uri: string) => {
-  try {
-    return new sdk.File(uri);
-  } catch (error) {
-    throw getExpoError(error, "SOURCE_UNREADABLE");
-  }
-};
-
 const getStagedBytes = (
   sdk: ExpoFileSystemLike,
   { source, range }: HttpContext<"uri" | "bytes">,
@@ -126,7 +120,7 @@ const stageBytes = (
   staged: ExpoFileLike | ExpoDirectoryLike,
 ) => {
   try {
-    file.write(getStagedBytes(sdk, context));
+    writeBytes(file, getStagedBytes(sdk, context));
   } catch (error) {
     discard(staged);
 
@@ -162,11 +156,11 @@ const getFormBody = async (
   }
 
   try {
-    await new sdk.File(source.uri).copy(file);
+    await copySource(sdk, source, file);
   } catch (error) {
     discard(staged);
 
-    throw getExpoError(error, "SOURCE_UNREADABLE");
+    throw error;
   }
 
   return { file, staged };
@@ -264,7 +258,7 @@ export const expoTransport = ({
       let body: Awaited<ReturnType<typeof getBody>>;
 
       try {
-        body = await getBody(sdk, request, context, clock.random);
+        body = await getBody(sdk, request, context, () => clock.random());
       } catch (error) {
         throw getExpoError(error, "PROVIDER");
       }

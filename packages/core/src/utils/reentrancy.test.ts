@@ -1,6 +1,8 @@
 import { getEventListeners } from "node:events";
+import { createTestClock } from "src/mock/createTestClock";
 import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
 import type { TransferState } from "src/types/TransferState";
+import { Porter } from "src/utils/Porter";
 import {
   METADATA,
   createPorter,
@@ -8,6 +10,7 @@ import {
   flush,
   note,
 } from "src/utils/porter.fixture";
+import { PorterError } from "src/utils/PorterError";
 import { expect, test } from "vitest";
 
 const record = (
@@ -331,3 +334,86 @@ test("a cancel while the finalizing stage is published stops the confirmation fr
   });
   expect(confirmed).toBe(0);
 });
+
+test.each<"now" | "monotonic" | "random" | "setTimer">([
+  "now",
+  "monotonic",
+  "random",
+  "setTimer",
+])(
+  "a transfer that the application's clock cancels inside of %s stays cancelled, and leaves no timer",
+  async (member) => {
+    const inner = createTestClock();
+    let isArmed = false;
+
+    let cancel = () => {};
+
+    const act = (called: string) => {
+      if (isArmed && called === member) {
+        isArmed = false;
+        cancel();
+      }
+    };
+
+    const porter = new Porter({
+      storages: {
+        custom: {
+          name: "custom",
+          native: null,
+          operations: {
+            write: {
+              sources: ["bytes"],
+              modes: ["upsert"],
+              createSession: () => ({
+                run: async ({ progress, stage }) => {
+                  isArmed = true;
+                  progress(4, 13);
+                  stage("transferring");
+
+                  throw new PorterError({ code: "NETWORK" });
+                },
+              }),
+            },
+          },
+        },
+      },
+      clock: {
+        now: () => {
+          act("now");
+
+          return inner.now();
+        },
+        monotonic: () => {
+          act("monotonic");
+
+          return inner.monotonic();
+        },
+        random: () => {
+          act("random");
+
+          return inner.random();
+        },
+        setTimer: (callback, delay) => {
+          act("setTimer");
+
+          return inner.setTimer(callback, delay);
+        },
+      },
+    });
+
+    const transfer = porter
+      .storage("custom")
+      .file("note.txt")
+      .write(note(), { mode: "upsert" });
+
+    cancel = transfer.cancel;
+    await flush();
+
+    const outcome = await transfer.result;
+
+    expect(isArmed).toBe(false);
+    expect(outcome.status).toBe("cancelled");
+    expect(transfer.state.get()).toBe(outcome);
+    expect(inner.pending()).toBe(0);
+  },
+);

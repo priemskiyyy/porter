@@ -382,3 +382,70 @@ test("a file URI the SDK cannot parse fails with SOURCE_UNREADABLE before the ex
   ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
   expect(fake.uploads).toEqual([]);
 });
+
+test("bytes a nearly full Android disk cuts short are never uploaded, raw or in a form", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  fake.leave(4);
+
+  for (const request of [RAW, FORM]) {
+    await expect(
+      expoTransport({ sdk: fake.sdk }).send(request, {
+        ...createContext(),
+        source: source.bytes(new TextEncoder().encode("the new text")),
+      }),
+    ).rejects.toMatchObject({ code: "PROVIDER" });
+  }
+
+  expect(fake.uploads).toEqual([]);
+  expect(fake.uris()).toEqual([]);
+});
+
+test("a form never sends the empty copy of a content URI that its provider serves as a pipe", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  fake.seedPipe("content://drive/42", new TextEncoder().encode("a page"));
+
+  await expect(
+    expoTransport({ sdk: fake.sdk }).send(FORM, {
+      ...createContext(),
+      source: source.uri("content://drive/42"),
+    }),
+  ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
+  expect(fake.uploads).toEqual([]);
+  expect(fake.uris()).toEqual(["content://drive/42"]);
+});
+
+test("a form whose native copy fails on a full disk fails with PROVIDER, since the source was readable", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  fake.seed("file:///picker/cat.jpg", new TextEncoder().encode("jpeg"));
+  fake.fill();
+
+  await expect(
+    expoTransport({ sdk: fake.sdk }).send(FORM, createContext()),
+  ).rejects.toMatchObject({ code: "PROVIDER" });
+  expect(fake.uploads).toEqual([]);
+  expect(fake.uris()).toEqual(["file:///picker/cat.jpg"]);
+});
+
+test("a clock whose random reads its own state names the staged file", async () => {
+  const fake = createFakeExpoFileSystem({
+    upload: () => ({ status: 200, headers: {}, body: "" }),
+  });
+
+  const clock = {
+    ...createTestClock(),
+    seed: 0.5,
+    random() {
+      return this.seed;
+    },
+  };
+
+  expect(
+    await expoTransport({ sdk: fake.sdk }).send(
+      RAW,
+      createContext({ source: source.bytes(new Uint8Array([1])), clock }),
+    ),
+  ).toMatchObject({ status: 200 });
+});

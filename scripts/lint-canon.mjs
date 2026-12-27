@@ -124,11 +124,13 @@ const eslint = new ESLint({
       // `JSON.parse` answers any, and the line after it checks what came.
       files: [
         "packages/adapters/gcs/src/utils/getObjectSize.ts",
+        "packages/adapters/supabase/src/utils/getDownloadError.ts",
         "packages/devtools/src/hooks/useStoredValue.ts",
       ],
       rules: {
         "@typescript-eslint/no-unsafe-assignment": "off",
         "@typescript-eslint/no-unsafe-argument": "off",
+        "@typescript-eslint/no-unsafe-call": "off",
       },
     },
     {
@@ -183,6 +185,8 @@ const eslint = new ESLint({
         "canon/no-ambiguous-date-parsing": "off",
         "canon/no-boolean-parameters": "off",
         "canon/no-short-circuit-evaluation": "off",
+        // A test lets go of what it holds, so that the collector may take it.
+        "no-useless-assignment": "off",
         // It picks the few it looks at.
         "canon/no-partial-union-checks": "off",
       },

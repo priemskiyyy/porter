@@ -1,2 +1,2 @@
 export type DevtoolsAction =
-  { type: "OPEN" } | { type: "CLOSE"; seen: number } | { type: "TOGGLE_PAUSE" };
+  { type: "OPEN" } | { type: "CLOSE" } | { type: "TOGGLE_PAUSE" };

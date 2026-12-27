@@ -66,7 +66,7 @@ export const firebase = <
         customMetadata: metadata.custom,
       });
 
-      const stored = await waitForUpload(task, context);
+      const stored = await waitForUpload(task, source.size, context);
 
       return { metadata: getFileMetadata(stored) };
     } catch (thrown) {

@@ -9,6 +9,7 @@ import type { SupabaseOptions } from "src/types/SupabaseOptions";
 import type { SupabaseStorage } from "src/types/SupabaseStorage";
 import type { SupabaseStorageLike } from "src/types/SupabaseStorageLike";
 import { DEFAULT_CONTENT_TYPE } from "src/utils/constants/supabase";
+import { getDownloadError } from "src/utils/getDownloadError";
 import { getExpiresIn } from "src/utils/getExpiresIn";
 import { getInfoMetadata } from "src/utils/getInfoMetadata";
 import { getObjectPath } from "src/utils/getObjectPath";
@@ -138,7 +139,7 @@ export const supabase = <TSdk extends SupabaseStorageLike>({
           });
 
         if (answer.error !== null) {
-          return throwUnlessMissing(answer.error);
+          return throwUnlessMissing(await getDownloadError(answer.error));
         }
 
         if (answer.data.size > size.maximum) {

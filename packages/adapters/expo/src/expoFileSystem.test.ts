@@ -1,4 +1,5 @@
 import { Porter, source } from "@priemskiyyy/porter";
+import { createTestClock } from "@priemskiyyy/porter/mock";
 import { expoFileSystem } from "src/expoFileSystem";
 import { createFakeExpoFileSystem } from "src/fakeExpoFileSystem.fixture";
 import { expect, test } from "vitest";
@@ -216,4 +217,114 @@ test("the folder refusal names no key", async () => {
       message: "A folder already exists at this key.",
     },
   });
+});
+
+test("bytes a nearly full Android disk cuts short never replace the stored file", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.seed("file:///document/porter/note.txt", encoder.encode("old text"));
+  fake.leave(4);
+
+  const outcome = await drafts
+    .file("note.txt")
+    .write(source.bytes(encoder.encode("the new text")), { mode: "upsert" })
+    .result;
+
+  expect(outcome).toMatchObject({
+    status: "failed",
+    effect: "none",
+    error: { code: "PROVIDER" },
+  });
+  expect(fake.read("file:///document/porter/note.txt")).toEqual(
+    encoder.encode("old text"),
+  );
+  expect(fake.uris()).toEqual(["file:///document/porter/note.txt"]);
+});
+
+test("a content URI that its provider serves as a pipe never replaces the stored file with an empty one", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.seed("file:///document/porter/scan.pdf", encoder.encode("old scan"));
+  fake.seedPipe("content://drive/42", encoder.encode("a scanned page"));
+
+  const outcome = await drafts
+    .file("scan.pdf")
+    .write(source.uri("content://drive/42"), { mode: "upsert" }).result;
+
+  expect(outcome).toMatchObject({
+    status: "failed",
+    effect: "none",
+    error: { code: "SOURCE_UNREADABLE" },
+  });
+  expect(fake.read("file:///document/porter/scan.pdf")).toEqual(
+    encoder.encode("old scan"),
+  );
+});
+
+test("a copy that comes out empty is refused by the size the source states, when the file does not know its own", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.seed("content://drive/42", new Uint8Array());
+
+  expect(
+    await drafts
+      .file("scan.pdf")
+      .write(source.uri("content://drive/42", { size: 14 }), {
+        mode: "upsert",
+      }).result,
+  ).toMatchObject({ error: { code: "SOURCE_UNREADABLE" } });
+});
+
+test("a file that is empty is stored empty", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.seed("file:///picker/empty.txt", new Uint8Array());
+
+  expect(
+    await drafts
+      .file("empty.txt")
+      .write(source.uri("file:///picker/empty.txt"), { mode: "upsert" }).result,
+  ).toMatchObject({ status: "succeeded" });
+  expect(fake.read("file:///document/porter/empty.txt")).toEqual(
+    new Uint8Array(),
+  );
+});
+
+test("a source URI the SDK cannot make a file of fails with SOURCE_UNREADABLE", async () => {
+  const { fake, drafts } = createPorter();
+
+  expect(
+    await drafts
+      .file("photo.jpg")
+      .write(source.uri("ph://ABC/L0/001"), { mode: "upsert" }).result,
+  ).toMatchObject({
+    status: "failed",
+    effect: "none",
+    error: { code: "SOURCE_UNREADABLE" },
+  });
+  expect(fake.uris()).toEqual([]);
+});
+
+test("a clock whose random reads its own state names the staged file", async () => {
+  const fake = createFakeExpoFileSystem();
+
+  const clock = {
+    ...createTestClock(),
+    seed: 0.5,
+    random() {
+      return this.seed;
+    },
+  };
+
+  const porter = new Porter({
+    storages: { drafts: expoFileSystem({ sdk: fake.sdk }) },
+    clock,
+  });
+
+  expect(
+    await porter
+      .storage("drafts")
+      .file("note.txt")
+      .write(source.bytes(encoder.encode("Hello")), { mode: "upsert" }).result,
+  ).toMatchObject({ status: "succeeded" });
 });

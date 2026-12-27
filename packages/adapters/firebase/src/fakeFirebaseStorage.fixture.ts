@@ -273,7 +273,11 @@ export const createFakeFirebaseStorage = ({
       }
 
       if (typeof answer === "object") {
-        report(totalBytes);
+        // The SDK counts the bytes of a file that goes in one request only when it succeeds.
+        if (totalBytes > RESUMABLE_THRESHOLD) {
+          report(totalBytes);
+        }
+
         failure = createStorageError(answer.code);
         transition("error");
 

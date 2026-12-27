@@ -62,6 +62,10 @@ export const createFakeBlobUtil = ({
   const calls: string[] = [];
   let time = 1_000;
   let full = false;
+  let fullSlice: "rejects" | "copies nothing" = "rejects";
+  let early: "iOS" | "Android" | null = null;
+  const locked = new Set<string>();
+  let lock: "rejects" | "copies nothing" = "rejects";
 
   const exists = (path: string) => files.has(path) || directories.has(path);
 
@@ -111,7 +115,7 @@ export const createFakeBlobUtil = ({
     if (typeof body === "string") {
       const path = getReparsedPath(body.slice(FILE_PREFIX.length));
 
-      if (path === null) {
+      if (path === null || locked.has(path)) {
         return new Uint8Array(0);
       }
 
@@ -120,8 +124,12 @@ export const createFakeBlobUtil = ({
 
     const data = body.find((part) => part.filename !== undefined)?.data ?? "";
 
+    const path = data.startsWith(CONTENT_PREFIX)
+      ? data.slice(CONTENT_PREFIX.length)
+      : data.slice(FILE_PREFIX.length);
+
     return new Uint8Array(
-      files.get(data.slice(FILE_PREFIX.length))?.bytes ?? [],
+      (locked.has(path) ? undefined : files.get(path)?.bytes) ?? [],
     );
   };
 
@@ -242,10 +250,26 @@ export const createFakeBlobUtil = ({
     slice: async (path, destination, start, end) => {
       calls.push(`slice:${path}`);
 
+      // fs.js asks for the source's size when the start is 0, and Android answers it only for a path.
+      if (start === 0 && !path.startsWith("/")) {
+        throw new Error(`failed to stat path \`${path}\``);
+      }
+
       const file = getFile(path);
 
+      if (locked.has(path) && lock === "rejects") {
+        throw new Error("open failed: EACCES (Permission denied)");
+      }
+
+      if (full && fullSlice === "rejects") {
+        throw new Error("write failed: ENOSPC (No space left on device)");
+      }
+
       files.set(destination, {
-        bytes: file.bytes.slice(start, end),
+        bytes:
+          locked.has(path) || full
+            ? new Uint8Array()
+            : file.bytes.slice(start, end),
         modified: time,
       });
 
@@ -305,7 +329,18 @@ export const createFakeBlobUtil = ({
         }
 
         resolve({
-          info: () => ({ status: answered.status, headers: answered.headers }),
+          // @ts-expect-error the SDK's own fallback info carries no headers
+          info: () => {
+            if (early === "iOS") {
+              return { status: answered.status };
+            }
+
+            if (early === "Android") {
+              return {};
+            }
+
+            return { status: answered.status, headers: answered.headers };
+          },
           text: () => answered.body,
         });
       });
@@ -346,9 +381,26 @@ export const createFakeBlobUtil = ({
     },
     read: (path: string) => files.get(path)?.bytes ?? null,
     paths: () => [...files.keys()],
-    /** Makes every later `writeFile` and `cp` reject before it creates anything, as a full disk does. */
-    fill: () => {
+    /**
+     * Seeds a file that exists and cannot be opened. Its body goes out empty:
+     * ReactNativeBlobUtilBody.java swallows the exception, and
+     * ReactNativeBlobUtilReqBuilder.mm sets no body. A slice of it rejects on
+     * Android, and on iOS copies nothing and resolves.
+     */
+    seedLocked: (path: string, bytes: Uint8Array, slice: typeof lock) => {
+      addFolder(getParent(path));
+      files.set(path, { bytes: new Uint8Array(bytes), modified: 0 });
+      locked.add(path);
+      lock = slice;
+    },
+    /** Makes every later answer come before the SDK's state event, whose place an info takes that holds only the status on iOS, and nothing on Android: fetch.js and ReactNativeBlobUtilRequest.mm. */
+    answerEarly: (platform: "iOS" | "Android") => {
+      early = platform;
+    },
+    /** Makes every later `writeFile` and `cp` reject before it creates anything, as a full disk does. A slice rejects on Android, and on iOS its stream may write nothing and say nothing. */
+    fill: (slice: typeof fullSlice = "rejects") => {
       full = true;
+      fullSlice = slice;
     },
   };
 };

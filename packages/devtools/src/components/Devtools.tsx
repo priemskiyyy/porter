@@ -61,17 +61,15 @@ export const Devtools = (props: DevtoolsProps) => {
     return assertUnreachable(current);
   });
 
-  // Ids only grow, so an error newer than the last one on screen was never seen.
   const unseenErrors = createMemo(() => {
-    const current = panel();
+    // The log says when to count again.
+    events();
 
-    if (current.state !== "CLOSED") {
+    if (panel().state !== "CLOSED") {
       return 0;
     }
 
-    return events().filter(
-      (event) => event.kind === "ERROR" && event.id > current.seen,
-    ).length;
+    return props.log.countUnseenErrors();
   });
 
   const dispatch = (action: DevtoolsAction) => {
@@ -114,9 +112,21 @@ export const Devtools = (props: DevtoolsProps) => {
     assertUnreachable(current);
   };
 
-  const handleClose = () => {
-    dispatch({ type: "CLOSE", seen: events()[0]?.id ?? 0 });
+  // Ids only grow, so an error newer than the last one on screen was never seen.
+  const markSeen = () => {
+    props.log.look(events()[0]?.id ?? 0);
   };
+
+  const handleClose = () => {
+    markSeen();
+    dispatch({ type: "CLOSE" });
+  };
+
+  onCleanup(() => {
+    if (panel().state === "OPEN") {
+      markSeen();
+    }
+  });
 
   createEffect(() => {
     props.log.setLimit(props.maxEvents());

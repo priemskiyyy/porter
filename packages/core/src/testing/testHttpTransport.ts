@@ -226,25 +226,23 @@ const CHECKS: Check[] = [
   {
     name: "progress never goes back and never passes the body's size",
     run: async (fixture, url) => {
-      const reports: number[] = [];
+      const reports: { transferred: number; total: number | null }[] = [];
 
+      // Judged after the send: a platform may swallow what a progress listener throws.
       await send(fixture, raw(url), {
         progress: (transferred, total) => {
-          assert(
-            total === null || transferred <= total,
-            `Progress reported ${transferred} of ${total}.`,
-          );
-          reports.push(transferred);
+          reports.push({ transferred, total });
         },
       });
 
       assert(
         reports.every(
-          (transferred, index) =>
+          ({ transferred, total }, index) =>
+            transferred <= (total ?? BYTES.length) &&
             transferred <= BYTES.length &&
-            transferred >= (reports[index - 1] ?? 0),
+            transferred >= (reports[index - 1]?.transferred ?? 0),
         ),
-        `Progress went back or past the body: ${reports.join(", ")}.`,
+        `Progress went back or past the body: ${reports.map(({ transferred, total }) => `${transferred} of ${total}`).join(", ")}.`,
       );
     },
   },

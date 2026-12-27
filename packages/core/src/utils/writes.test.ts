@@ -1,6 +1,7 @@
 import { createTestClock } from "src/mock/createTestClock";
 import type { AdapterCommit } from "src/types/AdapterCommit";
 import type { AttemptContext } from "src/types/AttemptContext";
+import type { TransferProgress } from "src/types/TransferProgress";
 import type { TransferState } from "src/types/TransferState";
 import { Porter } from "src/utils/Porter";
 import {
@@ -360,12 +361,14 @@ test("an exact entry in the allow list accepts that type, ignoring case, spaces 
 test("a source with no content type never passes an allow list", async () => {
   const { files } = createPorter();
 
-  const outcome = await files.file("blob.bin").write(source.bytes(bytes("?")), {
+  const transfer = files.file("blob.bin").write(source.bytes(bytes("?")), {
     mode: "create",
     validation: { contentTypes: ["application/octet-stream"] },
-  }).result;
+  });
 
-  expect(outcome).toMatchObject({
+  await flush();
+
+  expect(transfer.state.get()).toMatchObject({
     status: "failed",
     error: { code: "CONTENT_TYPE_REJECTED" },
   });
@@ -690,4 +693,126 @@ test("the published progress never goes back across attempts, though a retry rep
     transferred: 1_000,
     total: 1_000,
   });
+});
+
+test("a total the source states stays known when the adapter reports none", async () => {
+  const seen: TransferProgress[] = [];
+
+  const { custom } = createSessionPorter(async (context) => {
+    context.progress(4, null);
+
+    return { metadata: METADATA };
+  });
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "upsert" });
+
+  transfer.state.subscribe(() => {
+    seen.push(transfer.state.get().progress);
+  });
+
+  expect((await transfer.result).progress).toEqual({
+    transferred: 13,
+    total: 13,
+  });
+  expect(seen).toContainEqual({ transferred: 4, total: 13 });
+});
+
+test("a success never takes back bytes an earlier attempt reported beyond the last one's total", async () => {
+  let attempts = 0;
+
+  const { custom, clock } = createSessionPorter(async (context) => {
+    attempts += 1;
+
+    if (attempts === 1) {
+      context.progress(200, 213);
+
+      throw new PorterError({ code: "NETWORK" });
+    }
+
+    context.progress(13, 13);
+
+    return { metadata: METADATA };
+  });
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "upsert" });
+  const seen: number[] = [];
+
+  transfer.state.subscribe(() => {
+    seen.push(transfer.state.get().progress.transferred);
+  });
+
+  await flush();
+  clock.advance(1_000);
+
+  expect((await transfer.result).progress).toEqual({
+    transferred: 200,
+    total: 200,
+  });
+  expect(seen).toEqual([...seen].sort((left, right) => left - right));
+});
+
+test("progress that says the same again keeps the state it has", async () => {
+  const contexts: AttemptContext[] = [];
+
+  const { custom, clock } = createSessionPorter((context) => {
+    contexts.push(context);
+
+    return new Promise(() => {});
+  });
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "upsert" });
+
+  await flush();
+  contexts[0]?.progress(5, 13);
+
+  const before = transfer.state.get();
+
+  clock.advance(200);
+  contexts[0]?.progress(5, 13);
+  contexts[0]?.progress(3, null);
+
+  expect(before.progress.transferred).toBe(5);
+  expect(transfer.state.get()).toBe(before);
+  transfer.cancel();
+});
+
+test("an attempt that only confirms publishes its stage once", async () => {
+  let confirmations = 0;
+
+  const { custom, clock } = createSessionPorter(async () => ({
+    metadata: METADATA,
+    confirm: async () => {
+      confirmations += 1;
+
+      if (confirmations === 1) {
+        throw new PorterError({ code: "NETWORK" });
+      }
+
+      return METADATA;
+    },
+  }));
+
+  const transfer = custom.file("note.txt").write(note(), { mode: "create" });
+  const seen: string[] = [];
+
+  transfer.state.subscribe(() => {
+    const state = transfer.state.get();
+
+    seen.push(
+      `${state.attempt}:${state.status}:${state.status === "running" ? state.stage : "-"}:${state.effect}`,
+    );
+  });
+
+  await flush();
+  clock.advance(1_000);
+  await transfer.result;
+
+  expect(seen).toEqual([
+    "1:running:preparing:none",
+    "1:running:finalizing:committed",
+    "1:retrying:-:committed",
+    "1:queued:-:committed",
+    "2:running:finalizing:committed",
+    "2:succeeded:-:committed",
+  ]);
 });

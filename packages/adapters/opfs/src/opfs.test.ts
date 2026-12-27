@@ -781,3 +781,19 @@ test("a browser without createWritable leaves no empty file at a new key, and th
   });
   expect(fake.read("porter/new.txt")).toBeNull();
 });
+
+test("a file that another tab removes right after its write closed was stored all the same", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.removeOnClose();
+
+  expect(
+    await drafts
+      .file("note.txt")
+      .write(source.bytes(encoder.encode("abc")), { mode: "upsert" }).result,
+  ).toMatchObject({
+    status: "succeeded",
+    effect: "committed",
+    result: { metadata: { size: 3, contentType: null, modified: null } },
+  });
+});

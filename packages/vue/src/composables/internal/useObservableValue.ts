@@ -21,6 +21,8 @@ export const useObservableValue = <TValue>(
             snapshot.value = current.get();
           }),
         );
+        // Showing the value may have changed it, before anybody listened.
+        snapshot.value = current.get();
       },
       { immediate: true, flush: "sync" },
     );

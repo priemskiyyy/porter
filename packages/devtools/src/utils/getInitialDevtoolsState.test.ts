@@ -1,9 +1,9 @@
 import { getInitialDevtoolsState } from "src/utils/getInitialDevtoolsState";
 import { expect, test } from "vitest";
 
-test("the initial state opens only when asked, never moves focus on mount, and has seen nothing", () => {
+test("the initial state opens only when asked, never moves focus on mount", () => {
   expect(getInitialDevtoolsState(false)).toEqual({
-    panel: { state: "CLOSED", autoFocus: false, seen: 0 },
+    panel: { state: "CLOSED", autoFocus: false },
     isPaused: false,
   });
   expect(getInitialDevtoolsState(true)).toEqual({

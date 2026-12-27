@@ -27,20 +27,20 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: '      if (phase.kind !== "RUNNING" || this.#attempt !== attempt) {',
-    replace: '      if (phase.kind !== "RUNNING") {',
+    find: "        this.#attempt !== attempt ||",
+    replace: "        false ||",
     describes: "a callback from an earlier attempt moving a later one",
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: '          this.#effect === "committed" ||',
-    replace: "          false ||",
+    find: "        this.#commit !== null\n      ) {",
+    replace: "        false\n      ) {",
     describes: "a commit taken back by a later report",
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: '        ? { kind: "DRAINING", session: phase.session }',
-    replace: '        ? { kind: "SETTLED" }',
+    find: '      this.#phase = { kind: "DRAINING", session: phase.session };',
+    replace: '      this.#phase = { kind: "SETTLED" };',
     describes: "a session never disposed after its in-flight attempt settled",
   },
   {
@@ -57,7 +57,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: "      this.#commit ?? (await session.run(this.#createAttemptContext(attempt)));",
+    find: "      earlier ?? (await session.run(this.#createAttemptContext(attempt)));",
     replace:
       "      null ?? (await session.run(this.#createAttemptContext(attempt)));",
     describes: "a retry after the commit sending the file again",
@@ -242,8 +242,8 @@ export const mutants = [
   },
   {
     file: "packages/adapters/amplify/src/amplify.ts",
-    find: "      if (!sent && isRefusal(thrown, error)) {",
-    replace: "      if (isRefusal(thrown, error)) {",
+    find: "        sent || (multipart && !started && mayFollowCompletion(thrown));",
+    replace: "        multipart && !started && mayFollowCompletion(thrown);",
     describes:
       "an Amplify multipart refusal after its last part reported as storing nothing",
   },
@@ -461,20 +461,6 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: '    // A listener may have ended the transfer; its terminal state stands.\n    if (this.#phase.kind === "RUNNING") {\n      this.#publish({ status: "running", stage });\n    }\n',
-    replace: '    this.#publish({ status: "running", stage });\n',
-    describes:
-      "an attempt was published over the terminal state a listener had set",
-  },
-  {
-    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: '    // A listener may have ended the transfer; its terminal state stands.\n    if (this.#phase.kind !== "RUNNING") {\n      return;\n    }\n\n    if (!this.#canRetry(error)) {',
-    replace: "    if (!this.#canRetry(error)) {",
-    describes:
-      "a failed attempt was retried after a listener ended the transfer",
-  },
-  {
-    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
     find: '    this.#announce();\n\n    if (state.status === "succeeded") {',
     replace: '    if (state.status === "succeeded") {',
     describes:
@@ -558,7 +544,7 @@ export const mutants = [
   {
     file: "packages/core/src/utils/internal/transfers/getRetryDelay.ts",
     find: "Math.min(attempt - 1, MAXIMUM_BACKOFF_DOUBLINGS)",
-    replace: "attempt - 1",
+    replace: "(attempt - 1)",
     describes: "a zero backoff turned into NaN after a thousand attempts",
   },
   {
@@ -691,13 +677,6 @@ export const mutants = [
   },
   {
     file: "packages/adapters/tus/src/tus.ts",
-    find: "            if (signal.aborted) {",
-    replace: "            if (false) {",
-    describes:
-      "a tus write cancelled before its source opened sent its requests anyway",
-  },
-  {
-    file: "packages/adapters/tus/src/tus.ts",
     find: "            if (canCompleteUpload(tusRequest, chunk, total)) {",
     replace: "            if (false) {",
     describes:
@@ -717,8 +696,8 @@ export const mutants = [
   },
   {
     file: "packages/adapters/tus/src/utils/canCompleteUpload.ts",
-    find: "  return offset + chunkSize >= total;",
-    replace: "  return offset + chunkSize > total;",
+    find: "offset + chunkSize >= total;",
+    replace: "offset + chunkSize > total;",
     describes:
       "a tus upload whose chunk ended exactly at the end reported that it stored nothing",
   },
@@ -1086,7 +1065,7 @@ export const mutants = [
   },
   {
     file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
-    find: "getStagingPath(sdk, clock.random)",
+    find: "getStagingPath(sdk, () => clock.random())",
     replace: "getStagingPath(sdk, () => 0)",
     describes:
       "blob-util staging names ignored the transport clock's randomness",
@@ -1175,7 +1154,7 @@ export const mutants = [
   },
   {
     file: "packages/adapters/expo/src/expoTransport.ts",
-    find: "getBody(sdk, request, context, clock.random)",
+    find: "getBody(sdk, request, context, () => clock.random())",
     replace: "getBody(sdk, request, context, () => 0)",
     describes: "Expo staging names ignored the transport clock's randomness",
   },
@@ -1554,5 +1533,353 @@ export const mutants = [
     replace:
       '        if (true) {\n          setFiles({ state: "loaded", files: loaded });',
     describes: "the Expo example showed shared files from an outdated refresh",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "    this.#releaseAttempt(session);\n    release();",
+    replace: "    this.#releaseAttempt(session);",
+    describes: "a slot freed only after the news that its write ended",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferQueue.ts",
+    find: "      if (released) {\n        return;\n      }\n",
+    replace: "",
+    describes:
+      "a slot freed twice, so more writes ran than the concurrency allows",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: '    this.#phase = { kind: "SETTLED" };\n    this.#commit = null;',
+    replace: '    this.#phase = { kind: "SETTLED" };',
+    describes: "an ended transfer kept the file its confirmation closed over",
+  },
+  {
+    file: "packages/adapters/expo/src/expoFileSystem.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "an Expo write called the clock's random without its clock",
+  },
+  {
+    file: "packages/adapters/expo/src/expoTransport.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "an Expo upload called the clock's random without its clock",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "a blob-util write called the clock's random without its clock",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "a blob-util upload called the clock's random without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "() => clock.random()",
+    replace: "clock.random",
+    describes: "the clock's random called without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "isCount(reported) ? reported : this.#size;",
+    replace: "isCount(reported) ? reported : null;",
+    describes: "a total the source knew forgotten",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "total: total === null ? null : Math.max(total, this.#peak),",
+    replace: "total,",
+    describes:
+      "more bytes shown as sent than there are, and taken back at the end",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "          sample.transferred === this.#reported.transferred &&",
+    replace: "          false &&",
+    describes: "the same progress published as a new state",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "          sample.total === this.#reported.total",
+    replace: "          true",
+    describes: "a new total never published",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "    if (earlier === null) {",
+    replace: "    if (true) {",
+    describes: "an attempt that only confirms published its stage twice",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: '    if (this.#phase.kind !== "RUNNING") {\n      cancel();\n\n      return;\n    }\n',
+    replace: "",
+    describes: "a retry scheduled for a transfer that the clock had cancelled",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: '    if (this.#phase.kind === "DRAINING" || this.#phase.kind === "SETTLED") {\n      return;\n    }\n\n    this.#store.set(state);',
+    replace: "    this.#store.set(state);",
+    describes:
+      "a state published after the terminal one, when reading the time ended the transfer",
+  },
+  {
+    file: "packages/core/src/utils/internal/files/getReadResult.ts",
+    find: '    throw new PorterError({ code: "SIZE_LIMIT" });',
+    replace:
+      '    return Object.freeze({ status: "failed", error: new PorterError({ code: "SIZE_LIMIT" }) });',
+    describes: "a read refused for its size without an event",
+  },
+  {
+    file: "packages/core/src/utils/internal/operations/PendingOperation.ts",
+    find: "        this.#options.discard(value);\n",
+    replace: "",
+    describes: "a grant that came too late kept for ever",
+  },
+  {
+    file: "packages/core/src/mock/createTestClock.ts",
+    find: "      elapsed = Math.max(elapsed, until);",
+    replace: "      elapsed = until;",
+    describes: "the test clock went back at the end of an advance",
+  },
+  {
+    file: "packages/core/src/testing/testHttpTransport.ts",
+    find: "            transferred <= (total ?? BYTES.length) &&",
+    replace: "            true &&",
+    describes: "the transport suite let progress pass its own total",
+  },
+  {
+    file: "packages/core/src/testing/testHttpTransport.ts",
+    find: "            transferred <= BYTES.length &&",
+    replace: "            true &&",
+    describes: "the transport suite let progress pass the body",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "        snapshot.value = current.get();\n      },",
+    replace: "      },",
+    describes: "a Vue ref left on the state that its own watcher ended",
+  },
+  {
+    file: "packages/devtools/src/utils/EventLog.ts",
+    find: "      this.#unseenErrors += 1;",
+    replace: "",
+    describes: "the devtools launcher never lit for an error",
+  },
+  {
+    file: "packages/devtools/src/utils/EventLog.ts",
+    find: "id > seen,",
+    replace: "true,",
+    describes: "errors that had been on screen counted as new",
+  },
+  {
+    file: "packages/devtools/src/components/Devtools.tsx",
+    find: '    if (panel().state === "OPEN") {\n      markSeen();\n    }',
+    replace: "",
+    describes: "errors on screen while the panel was taken away counted as new",
+  },
+  {
+    file: "packages/devtools/src/utils/filterEvents.ts",
+    find: "${formatEventTime(event.timestamp)} ",
+    replace: "",
+    describes: "the devtools search missed the time a row shows",
+  },
+  {
+    file: "packages/adapters/expo/src/utils/writeBytes.ts",
+    find: "    if (file.size !== bytes.length) {",
+    replace: "    if (false) {",
+    describes: "bytes that Android cut short stored or uploaded as whole",
+  },
+  {
+    file: "packages/adapters/expo/src/utils/copySource.ts",
+    find: "((size ?? 0) > 0 || file.size > 0)",
+    replace: "file.size > 0",
+    describes:
+      "an empty copy of a file whose size only the source stated was taken",
+  },
+  {
+    file: "packages/adapters/expo/src/utils/copySource.ts",
+    find: "((size ?? 0) > 0 || file.size > 0)",
+    replace: "(size ?? 0) > 0",
+    describes: "an empty copy of a file that knew its size was taken",
+  },
+  {
+    file: "packages/adapters/expo/src/utils/copySource.ts",
+    find: "destination.size === 0 && ",
+    replace: "",
+    describes: "a whole copy refused as if it were empty",
+  },
+  {
+    file: "packages/adapters/expo/src/utils/copySource.ts",
+    find: 'file.exists ? "PROVIDER" : "SOURCE_UNREADABLE"',
+    replace: '"SOURCE_UNREADABLE"',
+    describes: "a full disk blamed on the source",
+  },
+  {
+    file: "packages/adapters/expo/src/utils/getSourceFile.ts",
+    find: '    throw getExpoError(error, "SOURCE_UNREADABLE");',
+    replace: "    throw error;",
+    describes: "a URI the Expo SDK refuses failed without its code",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/utils/refuseUnreadable.ts",
+    find: "    if (start === 0 && size === 0) {",
+    replace: "    if (false) {",
+    describes: "a file that iOS cannot open uploaded as an empty one",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
+    find: "        if (size !== 0) {",
+    replace: "        if (true) {",
+    describes: "an empty file refused as unreadable",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/utils/refuseUnreadable.ts",
+    find: "    await discard(sdk, staged);",
+    replace: "",
+    describes: "the byte that proves a file readable left behind",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/utils/refuseUnreadable.ts",
+    find: "problem !== null && (await canStore(sdk, staged))",
+    replace: "false",
+    describes: "a form sent the empty part of a content URI it could not read",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/utils/refuseUnreadable.ts",
+    find: "problem !== null && (await canStore(sdk, staged))",
+    replace: "problem !== null",
+    describes:
+      "a full device refused a blob-util upload that needs no room as unreadable",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/utils/refuseUnreadable.ts",
+    find: 'path.startsWith("/") ? 0 : 1',
+    replace: "0",
+    describes:
+      "every content URI in a form refused, since the SDK knows no size of it",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/utils/refuseUnreadable.ts",
+    find: "    if (start === 0 && size === 0) {",
+    replace: "    if (size === 0) {",
+    describes: "a content URI of one byte refused as unreadable",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/utils/getSourceSize.ts",
+    find: "    return source.size;",
+    replace: "    return null;",
+    describes: "a form's stated size not used for its progress",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
+    find: "progress(Math.min(sent, size), size);",
+    replace: "progress(sent, total);",
+    describes: "a form's framing counted as bytes of the file",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
+    find: "headers: headers ?? {}",
+    replace: "headers",
+    describes: "an answer without headers called a lost connection",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
+    find: '  if (typeof status !== "number") {',
+    replace: "  if (false) {",
+    describes: "an answer without a status taken for one",
+  },
+  {
+    file: "packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts",
+    find: "      const stat = await getStagedStat(staged);",
+    replace: "      const stat = await sdk.fs.stat(staged);",
+    describes: "an asset copied to nothing blamed on the store",
+  },
+  {
+    file: "packages/adapters/firebase/src/utils/waitForUpload.ts",
+    find: "clock.monotonic() - started < MINIMUM_RESEND_WAIT;",
+    replace: "true;",
+    describes:
+      "a small Firebase upload refused by its own first copy reported as not stored",
+  },
+  {
+    file: "packages/adapters/firebase/src/utils/waitForUpload.ts",
+    find: "size > ONE_REQUEST_SIZE",
+    replace: "size >= ONE_REQUEST_SIZE",
+    describes: "a Firebase file of exactly one request taken for one in chunks",
+  },
+  {
+    file: "packages/adapters/firebase/src/utils/waitForUpload.ts",
+    find: "clock.monotonic() - started < MINIMUM_RESEND_WAIT;",
+    replace: "false;",
+    describes: "an ordinary Firebase refusal reported as perhaps stored",
+  },
+  {
+    file: "packages/adapters/amplify/src/utils/constants/amplify.ts",
+    find: "|NoSuchUpload)",
+    replace: "|NoSuchUploads)",
+    describes:
+      "an Amplify completion that was sent twice reported as not stored",
+  },
+  {
+    file: "packages/adapters/amplify/src/amplify.ts",
+    find: "(multipart && !started && mayFollowCompletion(thrown))",
+    replace: "false",
+    describes:
+      "an Amplify upload without progress, refused after it was assembled, reported as not stored",
+  },
+  {
+    file: "packages/adapters/supabase/src/supabase.ts",
+    find: "throwUnlessMissing(await getDownloadError(answer.error))",
+    replace: "throwUnlessMissing(answer.error)",
+    describes: "a missing file failed with the oldest supabase-js",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getDownloadError.ts",
+    find: "      statusCode: body?.statusCode,",
+    replace: "      statusCode: undefined,",
+    describes: "the status in the body of an old supabase-js download ignored",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getDownloadError.ts",
+    find: "      code: body?.code,",
+    replace: "      code: undefined,",
+    describes: "the code in the body of an old supabase-js download ignored",
+  },
+  {
+    file: "packages/adapters/opfs/src/opfs.ts",
+    find: "{ metadata: await getWrittenMetadata(handle, source.size) }",
+    replace: "{ metadata: getMetadata(await handle.getFile()) }",
+    describes:
+      "an OPFS write that closed failed because its file was removed later",
+  },
+  {
+    file: "packages/adapters/tus/src/tus.ts",
+    find: "offset <= sentFrom",
+    replace: "offset < sentFrom",
+    describes: "a tus server that keeps nothing sent the same chunk for ever",
+  },
+  {
+    file: "packages/adapters/tus/src/tus.ts",
+    find: '              effect("unknown");\n            }\n\n            // Asked last: whoever heard of the effect may have cancelled, and the SDK cannot abort what has not left yet.\n            throwIfCancelled(signal);',
+    replace: '              effect("unknown");\n            }',
+    describes: "a tus request sent after the write was cancelled",
+  },
+  {
+    file: "packages/adapters/gcs/src/utils/createResumableSession.ts",
+    find: "if (untouched && answer.status >= 400 && answer.status < 500) {",
+    replace: "if (false) {",
+    describes: "a refused Cloud Storage question reported as perhaps stored",
+  },
+  {
+    file: "packages/adapters/gcs/src/utils/createResumableSession.ts",
+    find: "if (untouched && answer.status >= 400 && answer.status < 500) {",
+    replace: "if (answer.status >= 400 && answer.status < 500) {",
+    describes:
+      "a refused Cloud Storage question forgot what an earlier attempt may have stored",
   },
 ];

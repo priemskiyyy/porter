@@ -67,13 +67,13 @@ export const Application = () => (
 
 ## API
 
-| Export             | What it does                                                                                  |
-| ------------------ | --------------------------------------------------------------------------------------------- |
-| `PorterProvider`   | Publishes one Porter; mounting starts nothing and unmounting cancels nothing                  |
-| `usePorter()`      | The provider's Porter, typed by `Register`; throws `INVALID_CONFIGURATION` outside a provider |
-| `useTransfer(t)`   | The transfer's state, or `null` for no transfer; one subscription however often it renders    |
-| `useTransfers()`   | The provider's transfer list: running transfers, then the most recent ended ones              |
-| `useDiagnostics()` | The diagnostics snapshot, for a status bar; use it in a small leaf component                  |
+| Export             | What it does                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `PorterProvider`   | Publishes one Porter; mounting starts nothing and unmounting cancels nothing                    |
+| `usePorter()`      | The provider's Porter, typed by `Register`; throws `INVALID_CONFIGURATION` outside a provider   |
+| `useTransfer(t)`   | The transfer's state, or `null` for no transfer; one subscription however often it renders      |
+| `useTransfers()`   | The provider's transfer list: running ones and the most recent ended ones, as they were written |
+| `useDiagnostics()` | The diagnostics snapshot, for a status bar; use it in a small leaf component                    |
 
 Augment `Register` once. Unregistered, the provider takes the untyped Porter, which no typed Porter is, so registration cannot be forgotten.
 

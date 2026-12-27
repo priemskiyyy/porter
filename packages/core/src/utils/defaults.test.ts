@@ -115,11 +115,11 @@ test("the default backoff doubles from 500 ms and never waits more than 30 s", a
     clock.advance(30_000);
   }
 
-  await transfer.result;
-
+  // Compared before the transfer is awaited: with a longer wait it never ends.
   expect(waits).toEqual([
     500, 1_000, 2_000, 4_000, 8_000, 16_000, 30_000, 30_000,
   ]);
+  await transfer.result;
 });
 
 test("a Retry-After equal to the delay maximum is waited for, and one above it ends the transfer", async () => {

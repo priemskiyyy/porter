@@ -1,4 +1,5 @@
 import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
+import { Porter } from "src/utils/Porter";
 import { bytes, createPorter, flush, note } from "src/utils/porter.fixture";
 import { source } from "src/utils/source";
 import { expect, test, vi } from "vitest";
@@ -372,4 +373,35 @@ test("a state or snapshot subscriber that throws stops no other, and its error s
   expect(snapshots).toBeGreaterThan(0);
   expect(errors).toContain("state listener failed");
   expect(errors).toContain("snapshot listener failed");
+});
+
+test("a read refused because the adapter answered more than the maximum is reported like any other", async () => {
+  const porter = new Porter({
+    storages: {
+      grown: {
+        name: "grown",
+        native: null,
+        operations: { read: async () => new Uint8Array(6) },
+      },
+    },
+  });
+
+  const events: PorterDiagnosticEvent[] = [];
+
+  porter.diagnostics.events.subscribe((event) => {
+    events.push(event);
+  });
+
+  await porter
+    .storage("grown")
+    .file("note.txt")
+    .bytes({ size: { maximum: 3 } });
+
+  expect(events).toMatchObject([
+    {
+      type: "operation-failed",
+      operation: "read",
+      error: { code: "SIZE_LIMIT" },
+    },
+  ]);
 });

@@ -46,11 +46,13 @@ test("a server that never answers fails with NETWORK once the timeout passes, so
   expect(vi.getTimerCount()).toBe(1);
   await vi.advanceTimersByTimeAsync(1);
 
+  // A request that still waits has its timer, so this fails before the line below would wait for ever.
+  expect(vi.getTimerCount()).toBe(0);
+
   const error = await pending;
 
   expect(error).toBeInstanceOf(PorterError);
   expect(error).toMatchObject({ code: "NETWORK" });
-  expect(vi.getTimerCount()).toBe(0);
 });
 
 test("the signal Porter passes cancels the request, which fails with CANCELLED and leaves no timer behind", async () => {

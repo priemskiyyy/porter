@@ -934,3 +934,59 @@ test("clearing the filters moves focus to the search box instead of losing it wi
   expect(search).toHaveProperty("value", "");
   devtools.unmount();
 });
+
+test("errors nobody looked at stay on the launcher, however many events follow and trim them", async () => {
+  const { porter, control } = createPorter();
+  const { devtools, view } = mountDevtools({ porter, maxEvents: 5 });
+
+  const write = () =>
+    porter.storage("uploads").file("cat.jpg").write(photo(), { mode: "upsert" })
+      .result;
+
+  control.script({ outcome: "fail", code: "UNAUTHORIZED" });
+  await write();
+  await write();
+  await write();
+  await flush();
+
+  expect(
+    view().getByRole("button", { name: "Open Porter devtools, 2 new errors" }),
+  ).toBeTruthy();
+  devtools.unmount();
+});
+
+test("errors that were on screen are not new when the panel is mounted again, whether it was closed or open", async () => {
+  const { porter, control } = createPorter();
+  const { devtools, view, host } = mountDevtools({ porter });
+
+  const fail = async () => {
+    control.script({ outcome: "fail", code: "UNAUTHORIZED" });
+    await porter
+      .storage("uploads")
+      .file("cat.jpg")
+      .write(photo(), { mode: "upsert" }).result;
+    await flush();
+  };
+
+  const getLauncherName = () =>
+    view()
+      .getByRole("button", { name: /^Open Porter devtools/ })
+      .getAttribute("aria-label");
+
+  await fail();
+  fireEvent.click(view().getByRole("button", { name: /^Open Porter/ }));
+  fireEvent.click(view().getByRole("button", { name: "Close devtools" }));
+  devtools.unmount();
+  devtools.mount(host);
+  expect(getLauncherName()).toBe("Open Porter devtools");
+
+  await fail();
+  expect(getLauncherName()).toBe("Open Porter devtools, 2 new errors");
+  fireEvent.click(view().getByRole("button", { name: /^Open Porter/ }));
+  await flush();
+  devtools.unmount();
+  localStorage.clear();
+  devtools.mount(host);
+  expect(getLauncherName()).toBe("Open Porter devtools");
+  devtools.unmount();
+});

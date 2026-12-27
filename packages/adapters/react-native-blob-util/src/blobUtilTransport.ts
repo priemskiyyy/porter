@@ -14,8 +14,10 @@ import { HTTP_URL, PLAIN_PATH } from "src/utils/constants/blobUtil";
 import { discard } from "src/utils/discard";
 import { getBlobUtilError } from "src/utils/getBlobUtilError";
 import { getSourcePath } from "src/utils/getSourcePath";
+import { getSourceSize } from "src/utils/getSourceSize";
 import { getStagingPath } from "src/utils/getStagingPath";
 import { isFormPartName } from "src/utils/isFormPartName";
+import { refuseUnreadable } from "src/utils/refuseUnreadable";
 
 const hasHeader = (headers: Record<string, string>, name: string) =>
   Object.keys(headers).some((header) => header.toLowerCase() === name);
@@ -93,6 +95,8 @@ const stage = async (
     if (range !== null && size !== range.length) {
       throw new PorterError({ code: "SOURCE_UNREADABLE" });
     }
+
+    return size;
   } catch (error) {
     // A path that was checked to hold a file fails to copy for the store's reasons, such as a full disk.
     throw getBlobUtilError(
@@ -102,10 +106,26 @@ const stage = async (
   }
 };
 
+// On iOS the SDK may answer before its own event with the headers came, and
+// then knows only the status. The server has answered all the same.
+const getAnswerInfo = ({
+  status,
+  headers,
+}: {
+  status: number;
+  headers?: Record<string, string>;
+}) => {
+  if (typeof status !== "number") {
+    throw new PorterError({ code: "NETWORK" });
+  }
+
+  return { status, headers: headers ?? {} };
+};
+
 const sendFile = async (
   sdk: BlobUtilLike,
   request: HttpRequest,
-  path: string,
+  { path, size }: { path: string; size: number | null },
   { contentType, signal, progress, response }: HttpContext<"uri">,
 ): Promise<HttpResponse> => {
   if (signal.aborted) {
@@ -123,12 +143,21 @@ const sendFile = async (
     task.cancel();
   };
 
-  task.uploadProgress(progress);
+  task.uploadProgress((sent, total) => {
+    // A form's native samples count its framing, so the file part is the total where its size is known.
+    if (request.kind === "form" && size !== null) {
+      progress(Math.min(sent, size), size);
+
+      return;
+    }
+
+    progress(sent, total);
+  });
   signal.addEventListener("abort", handleAbort, { once: true });
 
   try {
     const answer = await task;
-    const { status, headers } = answer.info();
+    const { status, headers } = getAnswerInfo(answer.info());
     const body = await answer.text();
 
     return Object.freeze({
@@ -198,22 +227,29 @@ export const blobUtilTransport = ({
       }
 
       const path = await getSourcePath(sdk, source.uri);
+      const staged = getStagingPath(sdk, () => clock.random());
 
       // A form part reads its path as it is; a raw body's path is re-parsed as a URL on iOS.
       if (
         range === null &&
         (request.kind === "form" || PLAIN_PATH.test(path))
       ) {
-        return sendFile(sdk, request, path, context);
+        const size = await getSourceSize(sdk, path, source);
+
+        // An empty file is sent as it is.
+        if (size !== 0) {
+          await refuseUnreadable(sdk, path, staged);
+        }
+
+        return sendFile(sdk, request, { path, size }, context);
       }
 
       // A request sends a whole file, so a range, and a path the SDK could read wrongly, go from a copy in the cache folder.
-      const staged = getStagingPath(sdk, clock.random);
 
       try {
-        await stage(sdk, path, staged, range);
+        const size = await stage(sdk, path, staged, range);
 
-        return await sendFile(sdk, request, staged, context);
+        return await sendFile(sdk, request, { path: staged, size }, context);
       } finally {
         await discard(sdk, staged);
       }

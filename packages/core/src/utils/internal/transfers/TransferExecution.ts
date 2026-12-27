@@ -62,6 +62,11 @@ type Phase =
   | { kind: "DRAINING"; session: WriteSession }
   | { kind: "SETTLED" };
 
+type Completed = {
+  metadata: FileMetadata;
+  completion: WriteResult["completion"];
+};
+
 type TransferExecutionOptions = {
   id: string;
   storage: { name: string };
@@ -87,6 +92,7 @@ export class TransferExecution {
   // more than the file, such as a form's own bytes; only a source that could
   // not state its size is held to the limit by what the adapter reports.
   #reportedLimit: number | null;
+  #size: number | null;
   #store: ValueStore<TransferState>;
   #result = createDeferred<TerminalTransferState>();
   #controller = new AbortController();
@@ -95,6 +101,7 @@ export class TransferExecution {
   #attempt = 0;
   // A retried chunk may report fewer bytes than before; the bar never goes back.
   #peak = 0;
+  #reported: TransferProgress;
   #effect: DestinationEffect = "none";
   // What the provider committed; once set, an attempt only confirms.
   #commit: AdapterCommit | null = null;
@@ -107,15 +114,20 @@ export class TransferExecution {
 
     this.#options = options;
     this.#mode = request.mode;
+    this.#size = request.source.size;
     this.#reportedLimit =
       request.source.size === null ? options.validation.maximum : null;
     this.#phase = { kind: "PENDING", request };
+    this.#reported = Object.freeze({
+      transferred: 0,
+      total: request.source.size,
+    });
     this.#store = new ValueStore<TransferState>(
       Object.freeze({
         status: "queued",
         attempt: 0,
         effect: "none",
-        progress: Object.freeze({ transferred: 0, total: request.source.size }),
+        progress: this.#reported,
         timestamps: Object.freeze({ created: now, updated: now }),
       }),
     );
@@ -198,7 +210,9 @@ export class TransferExecution {
       return;
     }
 
-    const leave = this.#options.queue.enqueue(() => this.#runAttempt(session));
+    const leave = this.#options.queue.enqueue((release) =>
+      this.#runAttempt(session, release),
+    );
 
     if (leave === null) {
       this.#disposeSession(session);
@@ -248,7 +262,7 @@ export class TransferExecution {
     }
   };
 
-  #runAttempt = async (session: WriteSession) => {
+  #runAttempt = async (session: WriteSession, release: () => void) => {
     // The queue tells its subscribers before it starts a job, and one of them may have ended this transfer.
     if (this.#phase.kind !== "QUEUED") {
       return;
@@ -265,30 +279,38 @@ export class TransferExecution {
       ...this.#getEventBase(),
     }));
 
-    // A listener may have ended the transfer; its terminal state stands.
-    if (this.#phase.kind === "RUNNING") {
-      this.#publish({ status: "running", stage });
-    }
+    this.#publish({ status: "running", stage });
 
     try {
-      await this.#complete(session, this.#attempt);
+      const completed = await this.#complete(session, this.#attempt);
+
+      if (completed !== null) {
+        this.#handleSuccess(completed);
+      }
     } catch (thrown) {
       this.#handleFailure(session, getPorterError(thrown));
     }
 
+    // In the turn that published how it ended, so whoever writes at that news finds the slot free.
     this.#releaseAttempt(session);
+    release();
   };
 
   // The file is sent until the provider commits it, once; the adapter's
   // confirmation follows, and a retry after the commit repeats only that.
-  #complete = async (session: WriteSession, attempt: number) => {
+  #complete = async (
+    session: WriteSession,
+    attempt: number,
+  ): Promise<Completed | null> => {
     // A subscriber that ended the transfer as the attempt started leaves nothing to run.
     if (this.#phase.kind !== "RUNNING") {
-      return;
+      return null;
     }
 
+    const earlier = this.#commit;
+
     const commit =
-      this.#commit ?? (await session.run(this.#createAttemptContext(attempt)));
+      earlier ?? (await session.run(this.#createAttemptContext(attempt)));
 
     this.#commit = commit;
     this.#effect = "committed";
@@ -296,15 +318,16 @@ export class TransferExecution {
     const { confirm } = commit;
 
     if (confirm === undefined) {
-      this.#handleSuccess(commit.metadata, "provider");
-
-      return;
+      return { metadata: commit.metadata, completion: "provider" };
     }
 
-    this.#enterStage("finalizing");
+    // An attempt after the commit began in this stage, and nothing changed since.
+    if (earlier === null) {
+      this.#enterStage("finalizing");
+    }
 
     if (this.#phase.kind !== "RUNNING") {
-      return;
+      return null;
     }
 
     const metadata = await confirm({
@@ -312,7 +335,7 @@ export class TransferExecution {
       clock: this.#options.clock,
     });
 
-    this.#handleSuccess(metadata, "application");
+    return { metadata, completion: "application" };
   };
 
   // Announced before it is published, and published only while the
@@ -334,9 +357,14 @@ export class TransferExecution {
       }));
     }
 
-    if (this.#phase.kind === "RUNNING") {
-      this.#publish({ status: "running", stage });
-    }
+    this.#publish({ status: "running", stage });
+  };
+
+  // Nothing runs any more. A confirmation is a closure of the adapter's over
+  // the source, and the handle may stay in the history for long.
+  #settle = () => {
+    this.#phase = { kind: "SETTLED" };
+    this.#commit = null;
   };
 
   // Ended while the attempt was in flight: its answer was ignored, and only
@@ -346,18 +374,23 @@ export class TransferExecution {
       return;
     }
 
-    this.#phase = { kind: "SETTLED" };
+    this.#settle();
     this.#disposeSession(session);
   };
 
   #createAttemptContext = (attempt: number): AttemptContext => {
     const earlier = this.#effect;
 
-    // A callback from an attempt that already ended moves nothing.
+    // A callback from an attempt that already ended moves nothing, nor does one
+    // from a run that already committed: only the confirmation is left then.
     const getCurrentRun = () => {
       const phase = this.#phase;
 
-      if (phase.kind !== "RUNNING" || this.#attempt !== attempt) {
+      if (
+        phase.kind !== "RUNNING" ||
+        this.#attempt !== attempt ||
+        this.#commit !== null
+      ) {
         return null;
       }
 
@@ -382,7 +415,9 @@ export class TransferExecution {
           return;
         }
 
-        const total = reported !== null && isCount(reported) ? reported : null;
+        const total =
+          reported !== null && isCount(reported) ? reported : this.#size;
+
         const limit = this.#reportedLimit;
         const size = Math.max(transferred, total ?? 0);
 
@@ -399,18 +434,30 @@ export class TransferExecution {
         }
 
         this.#peak = Math.max(this.#peak, transferred);
-        this.#progress.report(
-          Object.freeze({ transferred: this.#peak, total }),
-        );
+
+        const sample = Object.freeze({
+          transferred: this.#peak,
+          // Never less than what was sent: a form counts its own bytes, and a later attempt may count fewer.
+          total: total === null ? null : Math.max(total, this.#peak),
+        });
+
+        // A state keeps its identity until something changes.
+        if (
+          sample.transferred === this.#reported.transferred &&
+          sample.total === this.#reported.total
+        ) {
+          return;
+        }
+
+        this.#reported = sample;
+        this.#progress.report(sample);
       },
       effect: (effect: Exclude<DestinationEffect, "committed">) => {
         const run = getCurrentRun();
 
-        // A commit is never taken back by a later report, and this attempt's
-        // refusal says nothing of an earlier one that may have stored the file.
+        // This attempt's refusal says nothing of an earlier one that may have stored the file.
         if (
           run === null ||
-          this.#effect === "committed" ||
           this.#effect === effect ||
           (effect === "none" && earlier === "unknown")
         ) {
@@ -423,10 +470,7 @@ export class TransferExecution {
     });
   };
 
-  #handleSuccess = (
-    metadata: FileMetadata,
-    completion: WriteResult["completion"],
-  ) => {
+  #handleSuccess = ({ metadata, completion }: Completed) => {
     if (this.#phase.kind !== "RUNNING") {
       return;
     }
@@ -453,11 +497,6 @@ export class TransferExecution {
       ...this.#getEventBase(),
     }));
 
-    // A listener may have ended the transfer; its terminal state stands.
-    if (this.#phase.kind !== "RUNNING") {
-      return;
-    }
-
     if (!this.#canRetry(error)) {
       this.#end({ status: "failed", error });
 
@@ -469,11 +508,18 @@ export class TransferExecution {
     // A provider's wait is a floor: a zero from it never skips the backoff.
     const delay = Math.max(
       error.retryAfter ?? 0,
-      getRetryDelay(this.#attempt, retry, clock.random),
+      getRetryDelay(this.#attempt, retry, () => clock.random()),
     );
 
     const cancel = clock.setTimer(() => this.#requeue(session), delay);
     const next = Object.freeze({ at: clock.now() + delay });
+
+    // A listener that heard of the failure, or the clock, may have ended the transfer.
+    if (this.#phase.kind !== "RUNNING") {
+      cancel();
+
+      return;
+    }
 
     this.#phase = { kind: "RETRYING", session, cancel };
     this.#options.emit(() => ({
@@ -482,9 +528,7 @@ export class TransferExecution {
       ...this.#getEventBase(),
     }));
 
-    if (this.#phase.kind === "RETRYING") {
-      this.#publish({ status: "retrying", error, next });
-    }
+    this.#publish({ status: "retrying", error, next });
   };
 
   // An unknown effect is replayed only by an upsert: sending the same bytes
@@ -498,7 +542,9 @@ export class TransferExecution {
     (error.retryAfter ?? 0) <= this.#options.retry.delay.maximum;
 
   #requeue = (session: WriteSession) => {
-    const leave = this.#options.queue.requeue(() => this.#runAttempt(session));
+    const leave = this.#options.queue.requeue((release) =>
+      this.#runAttempt(session, release),
+    );
 
     // The queue tells its subscribers first, and one of them may have ended this transfer, which disposed its session.
     if (this.#phase.kind !== "RETRYING") {
@@ -526,10 +572,11 @@ export class TransferExecution {
       return;
     }
 
-    this.#phase =
-      phase.kind === "RUNNING"
-        ? { kind: "DRAINING", session: phase.session }
-        : { kind: "SETTLED" };
+    if (phase.kind === "RUNNING") {
+      this.#phase = { kind: "DRAINING", session: phase.session };
+    } else {
+      this.#settle();
+    }
 
     // A finished write is never aborted: an adapter may clean up on abort,
     // and a successful upload has nothing left to clean.
@@ -617,17 +664,26 @@ export class TransferExecution {
   };
 
   #publish = (variant: ActiveVariant) => {
-    this.#store.set(Object.freeze({ ...this.#getBase(), ...variant }));
+    this.#set(Object.freeze({ ...this.#getBase(), ...variant }));
   };
 
   #publishProgress = (progress: TransferProgress) => {
-    this.#store.set(
+    this.#set(
       Object.freeze({
         ...this.#store.get(),
         progress,
         timestamps: this.#getTimestamps(),
       }),
     );
+  };
+
+  // A listener that heard of the event before, or the clock that was asked for the time, may have ended the transfer, and its terminal state stands.
+  #set = (state: TransferState) => {
+    if (this.#phase.kind === "DRAINING" || this.#phase.kind === "SETTLED") {
+      return;
+    }
+
+    this.#store.set(state);
   };
 
   #getBase = (): TransferBase =>

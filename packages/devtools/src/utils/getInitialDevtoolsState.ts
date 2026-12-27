@@ -9,7 +9,7 @@ export const getInitialDevtoolsState = (
   }
 
   return {
-    panel: { state: "CLOSED", autoFocus: false, seen: 0 },
+    panel: { state: "CLOSED", autoFocus: false },
     isPaused: false,
   };
 };

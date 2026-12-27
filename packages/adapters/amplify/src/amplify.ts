@@ -17,6 +17,7 @@ import { getPropertiesMetadata } from "src/utils/getPropertiesMetadata";
 import { getUnlessMissing } from "src/utils/getUnlessMissing";
 import { isHeaderMetadata } from "src/utils/isHeaderMetadata";
 import { isRefusal } from "src/utils/isRefusal";
+import { mayFollowCompletion } from "src/utils/mayFollowCompletion";
 import { waitForTask } from "src/utils/waitForTask";
 
 /**
@@ -137,8 +138,12 @@ export const amplify = <TSdk extends AmplifyStorageLike>({
       const error = getAmplifyError(thrown);
 
       // Parts leave no object behind, and once they are all sent an error
-      // may come from CompleteMultipartUpload or the HEAD after it.
-      if (!sent && isRefusal(thrown, error)) {
+      // may come from CompleteMultipartUpload or the HEAD after it. The SDK's
+      // fetch handler reports no progress, so there only the error can tell.
+      const isAfterParts =
+        sent || (multipart && !started && mayFollowCompletion(thrown));
+
+      if (!isAfterParts && isRefusal(thrown, error)) {
         effect("none");
       }
 

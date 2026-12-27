@@ -909,3 +909,41 @@ test("constructing the storage and a file reference calls Amplify nothing", asyn
 
   expect([fake.invocations(), fake.calls, fake.requests]).toEqual([0, [], []]);
 });
+
+// The fetch handler of Node, server rendering and bundles without the `browser`
+// field reports no progress of a multipart upload: s3TransferHandler/fetch.ts.
+// What it stored it then heads, which a rule without s3:GetObject refuses.
+test.each<[string, number, DestinationEffect]>([
+  ["403", 403, "unknown"],
+  ["NotFound", 404, "unknown"],
+  ["NoSuchUpload", 404, "unknown"],
+  ["AccessDenied", 403, "none"],
+])(
+  "a multipart upload without progress events that ends with %s after S3 may have assembled it keeps the effect true",
+  async (name, status, effect) => {
+    const fake = createFakeAmplifyStorage();
+
+    const uploadData: AmplifyStorageLike["uploadData"] = (input) => {
+      const task = fake.sdk.uploadData({
+        ...input,
+        options: { ...input.options, onProgress: () => {} },
+      });
+
+      return {
+        cancel: task.cancel,
+        result: task.result.then(() => {
+          throw createStorageError(name, status);
+        }),
+      };
+    };
+
+    const outcome = await new Porter({
+      storages: { photos: amplify({ sdk: { ...fake.sdk, uploadData } }) },
+    })
+      .storage("photos")
+      .file("clip.mp4")
+      .write(video(), { mode: "create" }).result;
+
+    expect(outcome).toMatchObject({ status: "failed", effect });
+  },
+);

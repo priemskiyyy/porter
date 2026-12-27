@@ -13,10 +13,7 @@ export const getReadResult = (
   }
 
   if (bytes.length > maximum) {
-    return Object.freeze({
-      status: "failed",
-      error: new PorterError({ code: "SIZE_LIMIT" }),
-    });
+    throw new PorterError({ code: "SIZE_LIMIT" });
   }
 
   return Object.freeze({ status: "found", value: bytes });

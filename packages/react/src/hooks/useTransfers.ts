@@ -11,9 +11,9 @@ Object.freeze(NO_TRANSFERS);
 const getServerTransfers = () => NO_TRANSFERS;
 
 /**
- * Observes the provider's transfer list: every running transfer, then the
- * most recent ended ones. The list changes when a transfer joins or leaves
- * it; read each transfer's own state with `useTransfer`. A server render reads
+ * Observes the provider's transfer list: every running transfer and the most
+ * recent ended ones, in the order they were written. The list changes when a
+ * transfer joins or leaves it; read each transfer's own state with `useTransfer`. A server render reads
  * an empty list.
  *
  * @example

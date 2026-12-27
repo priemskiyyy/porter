@@ -746,3 +746,43 @@ test("constructing the storage and a session calls the SDK and the callbacks not
   expect(fake.calls).toEqual([]);
   expect(called).toBe(0);
 });
+
+test("a write that a subscriber cancels as its last chunk is about to leave sends no chunk", async () => {
+  const { fake, write } = createPorter();
+  const transfer = write();
+
+  transfer.state.subscribe(() => {
+    if (transfer.state.get().effect === "unknown") {
+      transfer.cancel();
+    }
+  });
+
+  expect(await transfer.result).toMatchObject({ status: "cancelled" });
+  await fake.settled();
+  expect(fake.requests).toEqual([`POST ${ENDPOINT}`]);
+});
+
+test("a server that keeps nothing of a chunk is sent it once per attempt, and not for ever", async () => {
+  const { fake, write } = createPorter({ chunkSize: 4 });
+
+  fake.keep(0);
+
+  expect(await write("create").result).toMatchObject({
+    status: "failed",
+    effect: "none",
+    attempt: 3,
+    error: { code: "UNAVAILABLE" },
+  });
+  expect(
+    fake.requests.filter((request) => request.startsWith("PATCH")),
+  ).toHaveLength(3);
+});
+
+test("a server that keeps a part of each chunk is sent the rest", async () => {
+  const { fake, write } = createPorter({ chunkSize: 4 });
+
+  fake.keep(3);
+
+  expect(await write("create").result).toMatchObject({ status: "succeeded" });
+  expect(fake.server.get(FIRST)?.offset).toBe(10);
+});

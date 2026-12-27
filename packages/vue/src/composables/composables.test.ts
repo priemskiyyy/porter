@@ -19,6 +19,7 @@ import {
   h,
   nextTick,
   shallowRef,
+  watch,
 } from "vue";
 import { renderToString } from "vue/server-renderer";
 
@@ -197,4 +198,46 @@ test("hydrating server markup reads empty diagnostics first, so a Porter that al
   expect(container.textContent).toBe("1:1");
 
   control.held()[0]?.release();
+});
+
+test("a transfer that a synchronous watcher cancels while it is first shown ends on the screen too", async () => {
+  const { porter, control } = createPorter();
+
+  control.script({ outcome: "hold" });
+
+  const transfer = porter
+    .storage("photos")
+    .file("a.jpg")
+    .write(photo(), { mode: "create" });
+
+  await tick();
+
+  const current: ShallowRef<Transfer | null> = shallowRef(null);
+
+  const Probe = defineComponent(() => {
+    const state = useTransfer(current);
+
+    watch(
+      state,
+      (next) => {
+        if (next?.status === "running") {
+          current.value?.cancel();
+        }
+      },
+      { flush: "sync" },
+    );
+
+    return () => h("span", state.value?.status ?? "none");
+  });
+
+  const container = document.body.appendChild(document.createElement("div"));
+  const app = createApp(() => h(PorterProvider, { porter }, () => h(Probe)));
+
+  app.mount(container);
+  current.value = transfer;
+  await tick();
+
+  expect(transfer.state.get().status).toBe("cancelled");
+  expect(container.textContent).toBe("cancelled");
+  app.unmount();
 });

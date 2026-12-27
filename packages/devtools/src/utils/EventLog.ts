@@ -20,6 +20,7 @@ export class EventLog {
   #listeners = new Set<() => void>();
   #limit: number;
   #next = 0;
+  #unseenErrors = 0;
   #scheduled = false;
 
   constructor(limit: number) {
@@ -27,6 +28,16 @@ export class EventLog {
   }
 
   get = () => this.#events;
+
+  // Counted apart from the events, which are trimmed, and outliving the panel, which may be mounted again.
+  countUnseenErrors = () => this.#unseenErrors;
+
+  // Everything up to the event with this id was on screen.
+  look = (seen: number) => {
+    this.#unseenErrors = this.#events.filter(
+      ({ kind, id }) => kind === "ERROR" && id > seen,
+    ).length;
+  };
 
   setLimit = (limit: number) => {
     this.#limit = clampLimit(limit);
@@ -52,10 +63,14 @@ export class EventLog {
 
   add = (event: PorterDiagnosticEvent) => {
     this.#next += 1;
-    this.#events = [
-      { id: this.#next, ...describeEvent(event) },
-      ...this.#events,
-    ].slice(0, this.#limit);
+
+    const recorded = { id: this.#next, ...describeEvent(event) };
+
+    if (recorded.kind === "ERROR") {
+      this.#unseenErrors += 1;
+    }
+
+    this.#events = [recorded, ...this.#events].slice(0, this.#limit);
     this.#notify();
   };
 
