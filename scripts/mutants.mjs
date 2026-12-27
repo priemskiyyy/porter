@@ -574,9 +574,49 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/runtime/Runtime.ts",
-    find: ".then((answer) => this.#report(storage, operation, answer));",
-    replace: ".then((answer) => answer);",
+    find: "    this.#report(storage, operation, answer);\n\n    return Promise.resolve(answer);",
+    replace: "    return Promise.resolve(answer);",
     describes: "an operation refused before it started went unreported",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/Runtime.ts",
+    find: "    this.#report(storage, operation, answer);\n\n    return Promise.resolve(answer);",
+    replace:
+      "    return Promise.resolve(answer).finally(() => this.#report(storage, operation, answer));",
+    describes: "a refused read was announced after the end of the Porter",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/Runtime.ts",
+    find: '    for (const abort of [...this.#aborts]) {\n      abort();\n    }\n\n    this.#diagnostics.invalidate();\n    this.#diagnostics.emitLast(() => ({ type: "porter-disposed" }));',
+    replace:
+      '    this.#diagnostics.invalidate();\n    this.#diagnostics.emitLast(() => ({ type: "porter-disposed" }));\n\n    for (const abort of [...this.#aborts]) {\n      abort();\n    }',
+    describes: "the reads that a dispose ended were announced after it",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/Runtime.ts",
+    find: 'this.#diagnostics.emitLast(() => ({ type: "porter-disposed" }));',
+    replace: 'this.#diagnostics.emit(() => ({ type: "porter-disposed" }));',
+    describes:
+      "a listener that disposed the Porter as a transfer ended heard that end after it",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "this.#options.tell(() => this.#endOnce(variant));",
+    replace: "this.#endOnce(variant);",
+    describes: "the end of the Porter did not wait for a transfer that ends",
+  },
+  {
+    file: "packages/core/src/utils/internal/diagnostics/Diagnostics.ts",
+    find: "    this.tell(() => {\n      for",
+    replace: "    [null].forEach(() => {\n      for",
+    describes:
+      "the end of the Porter did not wait for the event that led to it",
+  },
+  {
+    file: "packages/core/src/utils/internal/operations/PendingOperation.ts",
+    find: '    if (this.#state === "ANSWERED") {\n      return;',
+    replace: "    if (false) {\n      return;",
+    describes: "a read that had ended was announced as failed again",
   },
   {
     file: "packages/core/src/utils/internal/transfers/matchesContentType.ts",

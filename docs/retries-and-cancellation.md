@@ -49,7 +49,7 @@ A `signal` cancels the write when it aborts, and a signal aborted before the wri
 
 ## Disposing
 
-`porter.dispose()` cancels every transfer and operation, synchronously, and refuses later writes with `DISPOSED`. It never closes an adapter's SDK.
+`porter.dispose()` cancels every transfer and operation, synchronously, and refuses later writes with `DISPOSED`. It never closes an adapter's SDK. The [diagnostics](diagnostics.md#events) announce each of these ends first, and `porter-disposed` last.
 
 ## Writing again after a failure
 
