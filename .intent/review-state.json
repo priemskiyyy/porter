@@ -3,81 +3,83 @@
   "baseline": "9dd7a7db8655698a8a22efee314f1fa82ef49a68",
   "items": {
     "skill:packages/core/skills/porter-transfers/SKILL.md": {
-      "fingerprint": "16a897108b7f4d4d26ccec2d3bd3d33bc8b6ec1a2eb3832d0f2e2a6a1ca43ae9",
+      "fingerprint": "ce39d20eedb09b3e0bd5af46ea968a062d2af56125590d450f65ea4110841705",
       "snapshot": {
         "docs/mental-model.md": "85f6a35beff25b3e75c3ac94297f750f703b23cf261fb34d4bd680b9e46e3753",
-        "docs/reads.md": "71b1fbe5a4951abfb9111e46c7e7e20b040215ee78d945107310297ef3ea1162",
-        "docs/retries-and-cancellation.md": "54b8365e3e2a625c101ab0c78a904850f161bb0272abd717ccf46a436517fc7e",
+        "docs/reads.md": "3b3b5167c076ebc8f96da53ad9d38fe9ee4fe08459dbbd841859b825317ec21f",
+        "docs/retries-and-cancellation.md": "fb769f7a9e4385b9bbdd7d0728a5a162e3d68ee6eedf02e96dfd966868445d16",
         "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
         "docs/transfers.md": "57b6dc41222b1a64c46f8538934486f520ea8a8478be95f7b48e84ecb7f8465d",
-        "packages/core/skills/porter-transfers/SKILL.md": "909de4bb8ace291131e496a86a498e568117ad926acc934f03218cc29f1e192e",
+        "packages/core/skills/porter-transfers/SKILL.md": "925801c704d89b2d5f6e3b0069d94543d7a5efff27d3ae43ae85932fb8cd40cd",
         "packages/core/src/types/TransferState.ts": "50fc4a5deda72561834763e167d50b6a7e1d9753dfe4a7da089c052885b239fa",
-        "packages/core/src/utils/Porter.ts": "85cfc4bd0fa903fcbe111614f516c8c09b8bb2874cdc1f49ba93861c54439574",
-        "packages/core/src/utils/internal/transfers/TransferExecution.ts": "0a4e2b949968ff4e2c5bb64cda82937f6f6dbb0e8a65827a2ef4b4feb33265b5"
+        "packages/core/src/utils/Porter.ts": "e52a3b0bb651e8ef8d5623c3e0cafe4a9cc2611a26d03fe7bec8d8fbaee39bb3",
+        "packages/core/src/utils/internal/transfers/TransferExecution.ts": "d0debc0ed00b49ab424c7b518f3d859d117b1b7e3f6e289a9772737e98fb041b"
       },
-      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
       "outcome": "updated",
-      "reason": "New: written against the docs and the code.",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
       "evidence": [
-        "pnpm verify:snippets compiles the examples, and pnpm lint:skills validates the files."
+        "Changed: docs/reads.md, docs/retries-and-cancellation.md, packages/core/skills/porter-transfers/SKILL.md, packages/core/src/utils/Porter.ts, packages/core/src/utils/internal/transfers/TransferExecution.ts at be8947918749abf8544854a3ceb36308bda08ba1"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "963cbbcb23b44a4b98d408958c16f0164bc47057a6f8797e55391ea168f58074",
+      "fingerprint": "4deecb20e4f59eba13788fceabb00a42953f6389069eeba69da36f5393d9dbbb",
       "snapshot": {
         "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
-        "docs/writing-an-adapter.md": "534123e5c37a95a55973ea4257ae644234bd60f3be57e2f252bb17538666e75d",
-        "packages/core/skills/write-adapter/SKILL.md": "32cec56dd93a498835a71ed5857ea5b1e017b1cb00fe25cd53fdc4642e857877",
+        "docs/writing-an-adapter.md": "a9861f95edc6f9a8b4bcbfb150c0d26fcf93bfe5547d0a40cbe481e5c36657a8",
+        "packages/core/skills/write-adapter/SKILL.md": "90104d1974059987bc6a60214c44b835bf3611932128a5580399d5b5ff38497d",
         "packages/core/src/testing/testStorageAdapter.ts": "d102cf4e7ff47a87da0ea4fafc76ca65ae48b02bf38a185651ad76a60f941226",
         "packages/core/src/types/AttemptContext.ts": "ea0368b2e27aeddcaac8e92984b3709286601c6fce6b6b5e3b2d6a5d91db46f0",
         "packages/core/src/types/StorageAdapter.ts": "f403a28d988cda3e3a0c5bb94fb354895618be94d6f587a08462e4c3f623d625",
         "packages/core/src/types/WriteOperation.ts": "9c8c6cd4d681cf9023542b23c4a629eaf194aba1eb94a52c55d829e2b7042e6d"
       },
-      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
       "outcome": "updated",
-      "reason": "New: written against the docs and the code.",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
       "evidence": [
-        "pnpm verify:snippets compiles the examples, and pnpm lint:skills validates the files."
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at be8947918749abf8544854a3ceb36308bda08ba1"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2b7b56c103b9e599e4846c32d5263a59f2bd9f16d9a6d22eb519031929507540",
+      "fingerprint": "2a5139c9020f709e76f4bad92e0e3542dac7a280af0de5038e90ebc49bc8542b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "4be1c727612eafeb8f83eb30ab0ac75f0ffe995dfe3f09a810b4384a6ac37caa",
         "_artifacts/skill_spec.md": "3b05992f266337ea54baa55ebddc536c2e83320bf2fc2d315c939fb6daa4b688",
         "_artifacts/skill_tree.yaml": "f241fc622bdf4d7071b3c8d24dd6948d3a65d499e62365aabce0b837367b7f56",
         "docs/mental-model.md": "85f6a35beff25b3e75c3ac94297f750f703b23cf261fb34d4bd680b9e46e3753",
-        "docs/reads.md": "71b1fbe5a4951abfb9111e46c7e7e20b040215ee78d945107310297ef3ea1162",
-        "docs/retries-and-cancellation.md": "54b8365e3e2a625c101ab0c78a904850f161bb0272abd717ccf46a436517fc7e",
+        "docs/reads.md": "3b3b5167c076ebc8f96da53ad9d38fe9ee4fe08459dbbd841859b825317ec21f",
+        "docs/retries-and-cancellation.md": "fb769f7a9e4385b9bbdd7d0728a5a162e3d68ee6eedf02e96dfd966868445d16",
         "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
         "docs/transfers.md": "57b6dc41222b1a64c46f8538934486f520ea8a8478be95f7b48e84ecb7f8465d",
-        "docs/writing-an-adapter.md": "534123e5c37a95a55973ea4257ae644234bd60f3be57e2f252bb17538666e75d",
-        "packages/core/skills/porter-transfers/SKILL.md": "909de4bb8ace291131e496a86a498e568117ad926acc934f03218cc29f1e192e",
-        "packages/core/skills/write-adapter/SKILL.md": "32cec56dd93a498835a71ed5857ea5b1e017b1cb00fe25cd53fdc4642e857877",
+        "docs/writing-an-adapter.md": "a9861f95edc6f9a8b4bcbfb150c0d26fcf93bfe5547d0a40cbe481e5c36657a8",
+        "packages/core/skills/porter-transfers/SKILL.md": "925801c704d89b2d5f6e3b0069d94543d7a5efff27d3ae43ae85932fb8cd40cd",
+        "packages/core/skills/write-adapter/SKILL.md": "90104d1974059987bc6a60214c44b835bf3611932128a5580399d5b5ff38497d",
         "packages/core/src/testing/testStorageAdapter.ts": "d102cf4e7ff47a87da0ea4fafc76ca65ae48b02bf38a185651ad76a60f941226",
         "packages/core/src/types/AttemptContext.ts": "ea0368b2e27aeddcaac8e92984b3709286601c6fce6b6b5e3b2d6a5d91db46f0",
         "packages/core/src/types/StorageAdapter.ts": "f403a28d988cda3e3a0c5bb94fb354895618be94d6f587a08462e4c3f623d625",
         "packages/core/src/types/TransferState.ts": "50fc4a5deda72561834763e167d50b6a7e1d9753dfe4a7da089c052885b239fa",
         "packages/core/src/types/WriteOperation.ts": "9c8c6cd4d681cf9023542b23c4a629eaf194aba1eb94a52c55d829e2b7042e6d",
-        "packages/core/src/utils/Porter.ts": "85cfc4bd0fa903fcbe111614f516c8c09b8bb2874cdc1f49ba93861c54439574",
-        "packages/core/src/utils/internal/transfers/TransferExecution.ts": "0a4e2b949968ff4e2c5bb64cda82937f6f6dbb0e8a65827a2ef4b4feb33265b5"
+        "packages/core/src/utils/Porter.ts": "e52a3b0bb651e8ef8d5623c3e0cafe4a9cc2611a26d03fe7bec8d8fbaee39bb3",
+        "packages/core/src/utils/internal/transfers/TransferExecution.ts": "d0debc0ed00b49ab424c7b518f3d859d117b1b7e3f6e289a9772737e98fb041b"
       },
-      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
       "outcome": "updated",
-      "reason": "New: written against the docs and the code.",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
       "evidence": [
-        "pnpm verify:snippets compiles the examples, and pnpm lint:skills validates the files."
+        "Changed: docs/reads.md, docs/retries-and-cancellation.md, docs/writing-an-adapter.md, packages/core/skills/porter-transfers/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/utils/Porter.ts, packages/core/src/utils/internal/transfers/TransferExecution.ts at be8947918749abf8544854a3ceb36308bda08ba1"
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "e21f38dc9b82b434f57fd2be5773a9dd3a9079ee3ef1ae1293896fdeb4726b13",
+      "fingerprint": "e6e74fab002b8084fa7f922cda0938b4d512a13e608a79021a8b703016ef4fe7",
       "snapshot": {
-        "CHANGELOG.md": "8da24b446309b187873a28303df0a47c0f1375a3cc11cd06a4272849b11a6a45"
+        "CHANGELOG.md": "60ce1a4f5dfc898479b8e256596ae08d3f416760c629743f68272e152c1bfdf0"
       },
-      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
-      "outcome": "out-of-scope",
-      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
-      "evidence": ["Not a source of any skill."]
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: CHANGELOG.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "3ef277139234e60535d5edbcd004fe20726c30f80dd0fab96c5d8b0389195532",
@@ -298,6 +300,594 @@
       "outcome": "out-of-scope",
       "reason": "Belongs to the skills or to the app that tries them, or checks them.",
       "evidence": ["Not a source of any skill."]
+    },
+    "source:docs/diagnostics.md": {
+      "fingerprint": "9d77ebe34e3b66bd43a79fb97dff170bba9e6e9decb22ae7d12e1d7e9dbbb97d",
+      "snapshot": {
+        "docs/diagnostics.md": "58e6b2450aeb47eb6fa2d2c550814caed4935d650f46508f24af7656dde4ae8b"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: docs/diagnostics.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:docs/errors.md": {
+      "fingerprint": "f9bd76a01cf3a531e44e6360a168bbfd3bbeca104c7e068ff8b70ad740e613a5",
+      "snapshot": {
+        "docs/errors.md": "9dd8d48a3b1fec25772e35fd7e4619ec644d3479cf4785007ad2a8027db64093"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: docs/errors.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "0b2d898868685d10e16dc50a80e0a030527a1b2cf5d27043d32e822267b02c17",
+      "snapshot": {
+        "docs/internals/architecture.md": "9160ef45245e5a8e5b60bd22decf9842ba88ff03a226c518d214478f632aeb39"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: docs/internals/architecture.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:docs/keys-and-sources.md": {
+      "fingerprint": "5ad957afa48f5597d11824b57f0866e1b0b34db9b2d903abe2d8720817e60b0e",
+      "snapshot": {
+        "docs/keys-and-sources.md": "7cc6699ce2930ccaae69a81e848966fa9becc7d7f48052cf8cce351d91e147ef"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: docs/keys-and-sources.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/expo/README.md": {
+      "fingerprint": "58cd6ad1d916bb866ee1644e6ebe0eeccec07538bb39c5a3e25a0aa526c03d7f",
+      "snapshot": {
+        "packages/adapters/expo/README.md": "520566924eb0554ddde4e660b8219699f99b14018b2b0123da3ba10a8de7684d"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/expo/README.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/expo/src/expoFileSystem.ts": {
+      "fingerprint": "4a33bc44bfb899bf0b274c87fcce690d5ca1bfc4ebb029c7289a1c7a30f1fd7b",
+      "snapshot": {
+        "packages/adapters/expo/src/expoFileSystem.ts": "9d8cf49e3456571e4754859d184f2dacc38ee31250389b6f0daf2563cd939a46"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/expo/src/expoFileSystem.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/gcs/src/utils/constants/gcs.ts": {
+      "fingerprint": "d5d17e1616556cfd8901cb1d83aeffb04203e8b2a95a2f7f71c8ebd6de6f0540",
+      "snapshot": {
+        "packages/adapters/gcs/src/utils/constants/gcs.ts": "9bf21329c97900f5c0cc2ebd2de62e352d616d104dfd460dec6f17bb9e347b87"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/gcs/src/utils/constants/gcs.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/http/README.md": {
+      "fingerprint": "ea435aa95276cd0357df1557b47929860568023a5c0a46ecf79b5e406433955d",
+      "snapshot": {
+        "packages/adapters/http/README.md": "56e498d71c12d00ae8b2278a080c0614b45ce13c6881125e6fe222ba187c1335"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/http/README.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/http/src/types/HttpStorageOptions.ts": {
+      "fingerprint": "c068dc0e2e1b32ac203b65eeff897c09164731a53d122ac7d0dc512e584d44e6",
+      "snapshot": {
+        "packages/adapters/http/src/types/HttpStorageOptions.ts": "a331bf9f232bfc1a13dc45341ad2fbd4ce34e5240ea75086fa4472f35d93d5a6"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/http/src/types/HttpStorageOptions.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/http/src/utils/constants/http.ts": {
+      "fingerprint": "9a8736b61d77ac37528a3927818e8842aa0b9a9dae8c28cc1dfb24ed86942a80",
+      "snapshot": {
+        "packages/adapters/http/src/utils/constants/http.ts": "e620df7ae70506a7e56fc7e3582ed90a51da5ec4d4714cd70baae63d9e758baa"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/http/src/utils/constants/http.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/opfs/README.md": {
+      "fingerprint": "0d4dbbafba868a83c1bebf0d18d764acc2096872127fb281dcf2dd2ee22d4c0f",
+      "snapshot": {
+        "packages/adapters/opfs/README.md": "c534d78fdd25ec04a27fb8b52447df6866f07975dcefa899f55ad05fa3de1195"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/opfs/README.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/opfs/src/fakeStorageManager.fixture.ts": {
+      "fingerprint": "48fe9234e035fb728ca48a2a317c2802975efaec43d4acb03b5af2e4ed2a3ec6",
+      "snapshot": {
+        "packages/adapters/opfs/src/fakeStorageManager.fixture.ts": "1f1978f83cc90d4c379fa79ebb3463807f1b12c2e879a13f0e43d29652780ed8"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/opfs/src/fakeStorageManager.fixture.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/opfs/src/opfs.test.ts": {
+      "fingerprint": "0d261a51c2734a48a76c07a8caecf32104b7e5d5842e135c2bebff1dc3f569e7",
+      "snapshot": {
+        "packages/adapters/opfs/src/opfs.test.ts": "79edf7ab3018be40431371b5e33e6fb042f37249199b35508dc1e735acd57d88"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/opfs/src/opfs.test.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/opfs/src/opfs.ts": {
+      "fingerprint": "9a4ff6b3bc30abc762d53c2ac5f2718f7eb384caf3d83e55508cd7b49cf5fb4c",
+      "snapshot": {
+        "packages/adapters/opfs/src/opfs.ts": "2ed8f63b5c554fc4f91eec0e728379f0ef1278191583670be08e2764d47fba5a"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/opfs/src/opfs.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/opfs/src/utils/constants/opfs.ts": {
+      "fingerprint": "00b597e90a3bc4fee3ea17a5b4e1667d39974eda20140a78892f9e7b9d894ce0",
+      "snapshot": {
+        "packages/adapters/opfs/src/utils/constants/opfs.ts": "e48c8a6671826c185b07f3e91e9d1d7e3556694b4bb880687716238194e07626"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/opfs/src/utils/constants/opfs.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/opfs/src/utils/retryAfterRace.ts": {
+      "fingerprint": "0ec37084c7c70b8dd81d339b64f8c45536a07597b66c88b0a860de5a23c3c305",
+      "snapshot": {
+        "packages/adapters/opfs/src/utils/retryAfterRace.ts": "ddf23e943c7307e488b5a9bded9fa9194b6aafc54b451a131cc62f4220e15e56"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/opfs/src/utils/retryAfterRace.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts": {
+      "fingerprint": "48f5f48021aff04a738b9dc4ebba8280239777c4762e35f32d7cd400291800c2",
+      "snapshot": {
+        "packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts": "6ac630da0c3bcc33d163acc47daa9279b1b99d1a35ebc490144cb82dc685e3f9"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/s3/README.md": {
+      "fingerprint": "772dd796bc84fb94843816588a4e1f17547b712240617e21edd5bae162f8d864",
+      "snapshot": {
+        "packages/adapters/s3/README.md": "1d420cbb9211d4b2d71b44b00dd55eddfd7d2578119c33a4a4e549ff806fe1bf"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/s3/README.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/s3/src/utils/constants/s3.ts": {
+      "fingerprint": "09093dd6f57394a987fa62fa83901a8fa6e512555b0e40c1c08eaf0ed8b9bddb",
+      "snapshot": {
+        "packages/adapters/s3/src/utils/constants/s3.ts": "c8c1ac37e7b1cbe583b351e515869e3a812eacd9eb2d1cfb3da0ae40469b30b1"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/s3/src/utils/constants/s3.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/supabase/README.md": {
+      "fingerprint": "8dc11ee603ae52b86958454a96681ec00d70b4f0a237221c44ab1ba7adf2d1c2",
+      "snapshot": {
+        "packages/adapters/supabase/README.md": "faacdb7e62eee821ca74af21be5cc87ec07b61ec208b89cc56e1474716f92066"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/README.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/supabase/src/fakeSupabaseStorage.fixture.ts": {
+      "fingerprint": "dbdc56ab91445efbd12bf9d4c3ae57e1a5f53910fdbe158ba778a8a1b5ecb5a7",
+      "snapshot": {
+        "packages/adapters/supabase/src/fakeSupabaseStorage.fixture.ts": "74d24d2edffa0342bd470716022de4deaaffcd3225ca57eb28789c3865613483"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/fakeSupabaseStorage.fixture.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/supabase/src/supabase.test.ts": {
+      "fingerprint": "cbfe7835f45c393c760ea7de2ff82176b5817487239c0f5856df04358ba55b04",
+      "snapshot": {
+        "packages/adapters/supabase/src/supabase.test.ts": "fa33f9ee1d22405683235d1d69b39ddc24763c46f49e2334ddf5cbf51926d222"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/supabase.test.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/supabase/src/supabase.ts": {
+      "fingerprint": "3c5f99f0e48c26f959a55768a89bc9945f23afefd53bc91bc69d38ed834a4b28",
+      "snapshot": {
+        "packages/adapters/supabase/src/supabase.ts": "c23cbf9e8efda479c529339d00f23cb9b258277e0f25399684702051ff2be0ef"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/supabase.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/getDownload.ts": {
+      "fingerprint": "e68ec7de94ec8ffa194383191a1a415060cfc5e0a4bfcf4db2e4988920dc6e81",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/getDownload.ts": "c33329465ca9ac38729542b00901bb5ea8d7d0a7e49269d7b2acf5105d211c9b"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/getDownload.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/adapters/xhr/README.md": {
+      "fingerprint": "33aebd466eb3efffdc342d7e1a03ca5fcf3e9d43e050d55c49634a0cf2d2b486",
+      "snapshot": {
+        "packages/adapters/xhr/README.md": "9abf7f7be9b9abd19203483d0a59ee39d3ea0e366d92b55dd08a4975f77c3e8b"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/adapters/xhr/README.md at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/laws/World.fixture.ts": {
+      "fingerprint": "95b497f7f5c5c93c253129e9131b5378c428efb21160acb7659010c6cc8e6b55",
+      "snapshot": {
+        "packages/core/src/laws/World.fixture.ts": "906f1fcb11728c81bef461c6b1a28ce5bd00218b6f20b6a7a07598cdb39d22e2"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/laws/World.fixture.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/laws/findBroken.fixture.ts": {
+      "fingerprint": "3a85e7c05e80b709c5fc8a48d42fe8af7d39233193556dcffb4b2bbcfe369ffa",
+      "snapshot": {
+        "packages/core/src/laws/findBroken.fixture.ts": "329001b39df8af4a6632fe58bbd49d2c4db385236d9570935a9be1480bd61452"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/types/AccessResult.ts": {
+      "fingerprint": "976d3f7f8beb103934d5c547da70c66ba27fae2f97de49cb47d63a3b79e71ddc",
+      "snapshot": {
+        "packages/core/src/types/AccessResult.ts": "0bb32a875aed317adb20c2d526b18c40df3948fbcc50a746a6ed07a68440da4b"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/types/AccessResult.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/types/AdapterAccess.ts": {
+      "fingerprint": "f96c91790b7744ffb183d57569d587687d2ee4b9148de3740772258eeda1c5e4",
+      "snapshot": {
+        "packages/core/src/types/AdapterAccess.ts": "76d72a9be5e29d1d41bb00b8a9de4662a0e7541ab94b950e2f15387aadd14f42"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/types/AdapterAccess.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/types/HttpContext.ts": {
+      "fingerprint": "187cb4e54c78bdf83c1e7e8498abe0e81ca1683145114a8eed4b437d367ee9eb",
+      "snapshot": {
+        "packages/core/src/types/HttpContext.ts": "1300af4ab707239745dd8effaf23bf2efd920a825e435c7b80ef99e546ed4802"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/types/HttpContext.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/types/OperationContext.ts": {
+      "fingerprint": "29ef37c7b5270c97d4ec55f1a513e1fc0456b2d831daf1de4f7489146768415b",
+      "snapshot": {
+        "packages/core/src/types/OperationContext.ts": "2a3d2d556c703834f5465e9ad4b175325256ab9c2ca85b44e2967e9f9fcc391f"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/types/OperationContext.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/types/PorterOptions.ts": {
+      "fingerprint": "3dbcf4a3125082d028f19b448d1fc694bde6dbf1f21c34823ad4d6230c805aa6",
+      "snapshot": {
+        "packages/core/src/types/PorterOptions.ts": "041c6a446064eb5a1fe288226a57585834082141c8d16cf0007765a95708aa98"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/types/PorterOptions.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/clock.test.ts": {
+      "fingerprint": "4837830bea72488f2aaf368f765772e94181eed0655684619f304932de12b008",
+      "snapshot": {
+        "packages/core/src/utils/clock.test.ts": "270c7c5a2e72f1be46e036afe4b4e4fdee0c3e93d21b3b96b6c5752791afe781"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/clock.test.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/diagnostics.test.ts": {
+      "fingerprint": "bdb23c162a95e147bf6706a89fd7aae2df96eec96c634ce83f4cae8b3c4046ca",
+      "snapshot": {
+        "packages/core/src/utils/diagnostics.test.ts": "e659b0c34f721ac18ec7f2d57ba9d3db0148b793678b4343b64ff3f8bd6e8f47"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/diagnostics.test.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/files.test.ts": {
+      "fingerprint": "3ebb4324f10b43ecc0c03ac2a205bc7d8a8cac2efc53821bf7218f06461e50a4",
+      "snapshot": {
+        "packages/core/src/utils/files.test.ts": "cc3cc8008eb234b4ad1f648ba5eceb3eca9599a57d6ccae02b64b772e276bf0c"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/files.test.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/clock/bindClock.ts": {
+      "fingerprint": "e686eeba683ba1470c0934593d9a30f66ee2fb59810c84a1dd1dacb6f866a6e0",
+      "snapshot": {
+        "packages/core/src/utils/internal/clock/bindClock.ts": "91342b3b03c60a15fbab97ee645e1ae5a563b3fba548db026be44d264ecd7c39"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/clock/bindClock.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/diagnostics/Diagnostics.ts": {
+      "fingerprint": "478343dbf563805a40c4fd988506e7a059c997ee5ac6116e76a057a37ab67578",
+      "snapshot": {
+        "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "58640c720b6d80493ac6902e81e46113cd88dd465a9872bb6d122d65a9f413fc"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/diagnostics/Diagnostics.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/files/getAccessResult.ts": {
+      "fingerprint": "da73666df4e80216596440baca68e5446cd2e279452e238f8dd86fc0051fb528",
+      "snapshot": {
+        "packages/core/src/utils/internal/files/getAccessResult.ts": "80ba133efc8598446c75bf622f26710081d953385e3cd6847b03c9c21f3e8e8e"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/files/getAccessResult.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/files/releaseGrant.ts": {
+      "fingerprint": "9e83f8b8852766a32a5ed70c19ed42c2dc7bf448534ceab498f598a26c0ca84b",
+      "snapshot": {
+        "packages/core/src/utils/internal/files/releaseGrant.ts": "e7679f0cd60631af5cdd68d0770e5d3330a3a58a6ba22763720e50bc40e596c4"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/files/releaseGrant.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/keys/getSegment.ts": {
+      "fingerprint": "b4c5c281d0ee1b241d2e6d0bab6a87a45a412045817f91c1dd4fba8df484aecc",
+      "snapshot": {
+        "packages/core/src/utils/internal/keys/getSegment.ts": "c7d0128ea9e2cf6d6287e7dd59a4323f9881f1253a330288df74eaccc3be0635"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/keys/getSegment.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/operations/PendingOperation.ts": {
+      "fingerprint": "3fc9c756bcaaf89cd8b8beb450e6701f689dd1c75de72f7bb0d5af3ddc46629c",
+      "snapshot": {
+        "packages/core/src/utils/internal/operations/PendingOperation.ts": "c2b89838bdc048091b08dcffe2651cd752cb253aedac9ba966de0f5ba4235731"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/operations/PendingOperation.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/runtime/Runtime.ts": {
+      "fingerprint": "3b5104efe5faebdd3d89cf02e2549c01a0e0fab97473f5adfbec021c03919f4e",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/Runtime.ts": "e4e4ae7bd8d114b7711030b2dd08657ea7e5f2e5554d5aa7e3c9eccec65962f3"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/runtime/Runtime.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/text/hasC1Control.ts": {
+      "fingerprint": "d51c35c3af108de7e5fde23db7156afe6b9f545477f18072f7aab4521d4c47c4",
+      "snapshot": {
+        "packages/core/src/utils/internal/text/hasC1Control.ts": "f5a6ae549ed83266b3d82a7bf27f2d4e829d54fe26056896cde963c63a39067b"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/text/hasC1Control.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transfers/getValidationError.test.ts": {
+      "fingerprint": "356bec0cb85acad718c6611b32f6c8471f0fa8c651a3d9e593c7f182eb518b4b",
+      "snapshot": {
+        "packages/core/src/utils/internal/transfers/getValidationError.test.ts": "413300549714d9313628c987302e30a71ecc81c7996e5094740df4451342079c"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transfers/getValidationError.test.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transfers/getValidationError.ts": {
+      "fingerprint": "f7fd7d5728db5465d45930ee11eaefd77b9ab2e1fdf14259bfffb4b4cd7d33a9",
+      "snapshot": {
+        "packages/core/src/utils/internal/transfers/getValidationError.ts": "8398d45dc94ae8bdd65c5496a9b21a461e1327a693f2d75e3e2a48785b8df130"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transfers/getValidationError.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transfers/matchesContentType.test.ts": {
+      "fingerprint": "a24ff62ea5a23ff9c257b7c5855d7adc2a43181592044ff8749a8f84bb5466f3",
+      "snapshot": {
+        "packages/core/src/utils/internal/transfers/matchesContentType.test.ts": "844391ca4a399c87099d59627c86588e8c6b4bb17cf3d42b7951940caf12b446"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transfers/matchesContentType.test.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transfers/matchesContentType.ts": {
+      "fingerprint": "5fd422cb917fd43762595bf35f7b02e19088e506e2253052d81d23bec06b6ca9",
+      "snapshot": {
+        "packages/core/src/utils/internal/transfers/matchesContentType.ts": "d2e02ee2c84f8a4adebfe49039d3169e5bd9559f1bc38d12c64518adc6c02cc2"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transfers/matchesContentType.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:packages/core/src/utils/porter.fixture.ts": {
+      "fingerprint": "9b5357b2d08b2c5c6ad339c57b8322a1933f0a2b5bfffb3183772b0c001de887",
+      "snapshot": {
+        "packages/core/src/utils/porter.fixture.ts": "5ae7805802a1c13a6140b0cd5df88ad416331716bf24b0fd3f39adab724e6548"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: packages/core/src/utils/porter.fixture.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "413bf5e0b0c68114e1edaea6b07d89d86ed8e788fc5ce0abe620cf55440e9233",
+      "snapshot": {
+        "scripts/mutants.mjs": "caaacb0f7ca8c9602a5a7099a74000f5d055d9398517d8d8f7861d1b7b55105c"
+      },
+      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
+      "outcome": "updated",
+      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at be8947918749abf8544854a3ceb36308bda08ba1"
+      ]
     }
   }
 }
