@@ -981,3 +981,49 @@ test("an empty upsert whose first answer says nothing keeps the unknown effect t
   });
   expect(opened).toBe(1);
 });
+
+// The question may complete an empty upload, and a 5xx does not say that it did not.
+test("an empty create whose status query completes it and is answered 503 opens no second session, so the file is stored once", async () => {
+  const fake = createFakeGcs({
+    1: { kind: "answer", response: answer(429) },
+    3: { kind: "answer", response: answer(410) },
+  });
+
+  let asked = 0;
+
+  const outcome = await new Porter({
+    storages: {
+      videos: gcs({
+        transport: {
+          ...fake.transport,
+          send: async (request, context) => {
+            const answered = await fake.transport.send(request, context);
+
+            asked += 1;
+
+            if (asked === 2) {
+              return answer(503);
+            }
+
+            return answered;
+          },
+        },
+        modes: ["create"],
+        open: fake.open,
+      }),
+    },
+    retry: { attempts: 5, delay: { base: 0, maximum: 0 } },
+  })
+    .storage("videos")
+    .file("empty.txt")
+    .write(source.bytes(new Uint8Array()), { mode: "create" }).result;
+
+  expect(fake.objects.get("empty.txt")).toEqual(new Uint8Array());
+  expect(fake.opened).toHaveLength(1);
+  expect(outcome).toMatchObject({
+    status: "failed",
+    attempt: 2,
+    effect: "unknown",
+    error: { code: "UNAVAILABLE" },
+  });
+});

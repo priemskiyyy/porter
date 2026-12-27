@@ -95,7 +95,6 @@ export const tus = <TSdk extends TusLike, TMode extends WriteMode>({
                 message: "The tus server kept none of the chunk it was sent.",
               });
 
-              signal.removeEventListener("abort", handleAbort);
               reject(stuck);
 
               throw stuck;

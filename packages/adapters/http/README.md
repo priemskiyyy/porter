@@ -98,8 +98,13 @@ export const complete = async (
 ) => {
   try {
     return await api.uploads.confirm(receipt, { signal });
-  } catch {
-    throw new PorterError({ code: "UNAVAILABLE" });
+  } catch (error) {
+    // `fetch` throws a TypeError when no answer came. A refusal of your backend stays one.
+    if (error instanceof TypeError) {
+      throw new PorterError({ code: "NETWORK", cause: error });
+    }
+
+    throw error;
   }
 };
 ```

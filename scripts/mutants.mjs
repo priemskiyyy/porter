@@ -242,8 +242,8 @@ export const mutants = [
   },
   {
     file: "packages/adapters/amplify/src/amplify.ts",
-    find: "        sent || (multipart && !started && mayFollowCompletion(thrown));",
-    replace: "        multipart && !started && mayFollowCompletion(thrown);",
+    find: "sent || (multipart && mayFollowCompletion(thrown));",
+    replace: "multipart && mayFollowCompletion(thrown);",
     describes:
       "an Amplify multipart refusal after its last part reported as storing nothing",
   },
@@ -1660,8 +1660,9 @@ export const mutants = [
   },
   {
     file: "packages/vue/src/composables/internal/useObservableValue.ts",
-    find: "        snapshot.value = current.get();\n      },",
-    replace: "      },",
+    find: "        onWatcherCleanup(",
+    replace:
+      "        snapshot.value = current.get();\n        if (Date.now() > 0) { onWatcherCleanup(current.subscribe(() => { snapshot.value = current.get(); })); return; }\n        onWatcherCleanup(",
     describes: "a Vue ref left on the state that its own watcher ended",
   },
   {
@@ -1827,7 +1828,7 @@ export const mutants = [
   },
   {
     file: "packages/adapters/amplify/src/amplify.ts",
-    find: "(multipart && !started && mayFollowCompletion(thrown))",
+    find: "(multipart && mayFollowCompletion(thrown))",
     replace: "false",
     describes:
       "an Amplify upload without progress, refused after it was assembled, reported as not stored",
@@ -1881,5 +1882,26 @@ export const mutants = [
     replace: "if (answer.status >= 400 && answer.status < 500) {",
     describes:
       "a refused Cloud Storage question forgot what an earlier attempt may have stored",
+  },
+  {
+    file: "packages/adapters/gcs/src/utils/createResumableSession.ts",
+    find: "if (untouched && answer.status >= 400 && answer.status < 500) {",
+    replace: "if (untouched && answer.status >= 400) {",
+    describes:
+      "an empty Cloud Storage file that a 5xx question had stored was stored again in a second session",
+  },
+  {
+    file: "packages/adapters/amplify/src/amplify.ts",
+    find: "(multipart && mayFollowCompletion(thrown))",
+    replace: "mayFollowCompletion(thrown)",
+    describes:
+      "an Amplify PutObject refused without progress reported as perhaps stored",
+  },
+  {
+    file: "packages/devtools/src/components/Devtools.tsx",
+    find: '    if (panel().state === "OPEN") {\n      markSeen();\n    }',
+    replace: "    markSeen();",
+    describes:
+      "errors nobody saw counted as seen when the closed panel was taken away",
   },
 ];
