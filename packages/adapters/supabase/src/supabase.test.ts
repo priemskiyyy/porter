@@ -653,6 +653,58 @@ test("in React Native, whose Blob has no arrayBuffer, a read goes through FileRe
   ).toEqual({ status: "found", value: encoder.encode("Hello") });
 });
 
+test("a download whose body breaks off is NETWORK, with fetch's error as the cause", async () => {
+  const { fake, photos } = createPorter();
+  const terminated = new TypeError("terminated");
+
+  fake.seed("photos/cat.jpg", encoder.encode("jpeg bytes"));
+  fake.breakBody(terminated);
+
+  expect(
+    await photos.file("cat.jpg").bytes({ size: { maximum: 64 } }),
+  ).toMatchObject({
+    status: "failed",
+    error: { code: "NETWORK", cause: terminated },
+  });
+});
+
+test("a download that fails for another reason than the connection stays PROVIDER", async () => {
+  const { fake, photos } = createPorter();
+  const unreadable = new DOMException("No room.", "NotReadableError");
+
+  fake.seed("photos/cat.jpg", encoder.encode("jpeg bytes"));
+  fake.breakBody(unreadable);
+
+  expect(
+    await photos.file("cat.jpg").bytes({ size: { maximum: 64 } }),
+  ).toMatchObject({
+    status: "failed",
+    error: { code: "PROVIDER", cause: unreadable },
+  });
+});
+
+test("a client that cannot make the request of a download is PROVIDER, whatever it throws", async () => {
+  const porter = new Porter({
+    storages: {
+      photos: supabase({
+        sdk: {
+          from: () => {
+            throw new TypeError("storage is not set up");
+          },
+        },
+        bucket: "photos",
+      }),
+    },
+  });
+
+  expect(
+    await porter
+      .storage("photos")
+      .file("cat.jpg")
+      .bytes({ size: { maximum: 64 } }),
+  ).toMatchObject({ status: "failed", error: { code: "PROVIDER" } });
+});
+
 test("a read over its maximum is refused before the downloaded bytes are read", async () => {
   const { fake, photos } = createPorter();
 

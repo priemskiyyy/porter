@@ -52,7 +52,8 @@ const camelize = (metadata: StoredObject["metadata"]) =>
 
 // Modelled on @supabase/storage-js 2.117.2: `from(bucket)` builds a
 // StorageFileApi and calls nothing; every method answers `{ data, error }`
-// and never throws. The Storage API answers HTTP 400 with the real status in
+// and never throws, but for a download whose body breaks off, which rejects
+// with what `blob()` of the response rejected with. The Storage API answers HTTP 400 with the real status in
 // the body's statusCode: "409" for an upload with `upsert: false` onto an
 // existing path, "404" for a missing object. A Blob is sent as a form part
 // typed by the Blob, so `contentType` applies to bytes only. `download`
@@ -75,6 +76,7 @@ export const createFakeSupabaseStorage = ({
   const calls: string[] = [];
   let time = 1_760_000_000_000;
   let lost = false;
+  let broken: Error | null = null;
   let protectedDeletes = false;
 
   const readBody = async (body: Blob | Uint8Array, contentType: string) => {
@@ -202,6 +204,10 @@ export const createFakeSupabaseStorage = ({
           return { data: null, error: notFound() };
         }
 
+        if (broken !== null) {
+          throw broken;
+        }
+
         const cached = cachedDownloads.get(getUrlKey(path));
 
         if (cache !== "no-cache" && cached !== undefined) {
@@ -305,6 +311,10 @@ export const createFakeSupabaseStorage = ({
     /** Makes every later remove keep its objects and answer an empty list, as row-level security does. */
     protectDeletes: () => {
       protectedDeletes = true;
+    },
+    /** Makes every later download reject with `error` once the response has begun, as when its body cannot be read. */
+    breakBody: (error: Error) => {
+      broken = error;
     },
     /** Makes every later upload keep its file while fetch rejects, as when the response is lost. */
     loseAnswer: () => {

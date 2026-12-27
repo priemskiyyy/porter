@@ -67,6 +67,7 @@ The Storage API often answers HTTP 400 with the real status in the body's `statu
 | Any other 4xx, including 402 and 423 (`ResourceLocked`)             | `PROVIDER`                                                           | `none`                   |
 | 5xx                                                                 | `UNAVAILABLE`                                                        | `unknown`                |
 | `StorageUnknownError` wrapping a fetch `TypeError`                  | `NETWORK`                                                            | `unknown`                |
+| A download whose body breaks off, which rejects with a `TypeError`  | `NETWORK`                                                            | none, it is a read       |
 | Any other `StorageUnknownError`                                     | `PROVIDER`                                                           | `unknown`                |
 
 A read larger than its `size.maximum` fails with `SIZE_LIMIT`. Remove answers `missing` when Supabase lists nothing removed and the object is not there; when the object is still there, a delete policy refused it silently, and remove fails `UNAUTHORIZED`. If that follow-up lookup fails with anything but a missing object, remove fails with that error.
@@ -89,7 +90,7 @@ A read larger than its `size.maximum` fails with `SIZE_LIMIT`. Remove answers `m
 
 ## Tests
 
-- Ran: unit tests of mapping, modes, effects, errors, coldness and cancellation against an in-process fake modelled on `@supabase/storage-js` 2.117.2 (`src/fakeSupabaseStorage.fixture.ts`), including the browser's HTTP cache, `btoa` and the server's `decodeURI` of a signing path; the shared conformance suite; and a typecheck that the real `createClient(url, key).storage` of supabase-js 2.117.2 fits `SupabaseStorageLike`. The built adapter also ran through the real supabase-js 2.117.2 against a local stub modelled on the Storage server's source.
+- Ran: unit tests of mapping, modes, effects, errors, coldness and cancellation against an in-process fake modelled on `@supabase/storage-js` 2.117.2 (`src/fakeSupabaseStorage.fixture.ts`), including the browser's HTTP cache, `btoa` and the server's `decodeURI` of a signing path; the shared conformance suite; and a typecheck that the real `createClient(url, key).storage` of supabase-js 2.117.2 fits `SupabaseStorageLike`. The built adapter also ran through the real supabase-js 2.117.2 against a local stub modelled on the Storage server's source, and in Node 22 against a local server that ends the connection in the middle of a download.
 - Not run: no request reached a real Supabase project, so the Storage API's error bodies and statuses are modelled from the supabase-js source, not observed. No React Native device test.
 
 ## License

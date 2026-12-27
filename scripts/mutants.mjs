@@ -891,6 +891,20 @@ export const mutants = [
       "a Supabase read after an upsert returned the bytes the HTTP cache kept",
   },
   {
+    file: "packages/adapters/supabase/src/utils/getDownload.ts",
+    find: "    if (thrown instanceof TypeError) {",
+    replace: "    if (false) {",
+    describes:
+      "a Supabase download that broke off was reported as a provider failure",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getDownload.ts",
+    find: "    if (thrown instanceof TypeError) {",
+    replace: "    if (true) {",
+    describes:
+      "every failure of a Supabase download was blamed on the connection",
+  },
+  {
     file: "packages/adapters/supabase/src/utils/getSigningPath.ts",
     find: "if (/[?#]/.test(key)) {",
     replace: "if (false) {",
