@@ -223,6 +223,11 @@ const LAWS: Law[] = [
           ({ isSettled, signal }) => isSettled || signal.aborted,
         )),
   },
+  {
+    // docs/diagnostics.md: `porter-disposed` comes after the end of everything that was asked for before.
+    says: "the end is announced last, after the end of each write that it ended",
+    holds: ({ announcedLate }) => announcedLate.length === 0,
+  },
 ];
 
 /** The first promise this world saw broken, or `null`. */

@@ -119,9 +119,15 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/transfers/getValidationError.ts",
-    find: "    contentType === null ||",
-    replace: "    false ||",
+    find: 'const type = contentType?.trim() ?? "";',
+    replace: 'const type = contentType?.trim() ?? "image/png";',
     describes: "a source with no content type passing an allow list",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/matchesContentType.ts",
+    find: '  if (type === "") {',
+    replace: "  if (false) {",
+    describes: "an empty content type passed an allow list with */*",
   },
   {
     file: "packages/core/src/utils/internal/keys/getSegment.ts",
@@ -488,6 +494,13 @@ export const mutants = [
       "the diagnostics snapshot kept a transfer the history had trimmed",
   },
   {
+    file: "packages/core/src/utils/internal/transfers/TransferRegistry.ts",
+    find: "    if (hasEnded(transfer)) {\n      this.#onChange();\n",
+    replace: "    if (hasEnded(transfer)) {\n",
+    describes:
+      "the diagnostics snapshot kept the old status of a transfer that ended as it joined",
+  },
+  {
     file: "packages/core/src/utils/internal/errors/getPorterError.ts",
     find: '    thrown.name === "PorterError" &&',
     replace: "    false &&",
@@ -574,9 +587,49 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/runtime/Runtime.ts",
-    find: ".then((answer) => this.#report(storage, operation, answer));",
-    replace: ".then((answer) => answer);",
+    find: "    this.#report(storage, operation, answer);\n\n    return Promise.resolve(answer);",
+    replace: "    return Promise.resolve(answer);",
     describes: "an operation refused before it started went unreported",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/Runtime.ts",
+    find: "    this.#report(storage, operation, answer);\n\n    return Promise.resolve(answer);",
+    replace:
+      "    return Promise.resolve(answer).finally(() => this.#report(storage, operation, answer));",
+    describes: "a refused read was announced after the end of the Porter",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/Runtime.ts",
+    find: '    for (const abort of [...this.#aborts]) {\n      abort();\n    }\n\n    this.#diagnostics.invalidate();\n    this.#diagnostics.emitLast(() => ({ type: "porter-disposed" }));',
+    replace:
+      '    this.#diagnostics.invalidate();\n    this.#diagnostics.emitLast(() => ({ type: "porter-disposed" }));\n\n    for (const abort of [...this.#aborts]) {\n      abort();\n    }',
+    describes: "the reads that a dispose ended were announced after it",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/Runtime.ts",
+    find: 'this.#diagnostics.emitLast(() => ({ type: "porter-disposed" }));',
+    replace: 'this.#diagnostics.emit(() => ({ type: "porter-disposed" }));',
+    describes:
+      "a listener that disposed the Porter as a transfer ended heard that end after it",
+  },
+  {
+    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
+    find: "this.#options.tell(() => this.#endOnce(variant));",
+    replace: "this.#endOnce(variant);",
+    describes: "the end of the Porter did not wait for a transfer that ends",
+  },
+  {
+    file: "packages/core/src/utils/internal/diagnostics/Diagnostics.ts",
+    find: "    this.tell(() => {\n      for",
+    replace: "    [null].forEach(() => {\n      for",
+    describes:
+      "the end of the Porter did not wait for the event that led to it",
+  },
+  {
+    file: "packages/core/src/utils/internal/operations/PendingOperation.ts",
+    find: '    if (this.#state === "ANSWERED") {\n      return;',
+    replace: "    if (false) {\n      return;",
+    describes: "a read that had ended was announced as failed again",
   },
   {
     file: "packages/core/src/utils/internal/transfers/matchesContentType.ts",
@@ -602,6 +655,19 @@ export const mutants = [
     find: "    hasControlCharacter(segment) ||",
     replace: "    false ||",
     describes: "a key segment with a control character was accepted",
+  },
+  {
+    file: "packages/core/src/utils/internal/keys/getSegment.ts",
+    find: "    hasC1Control(segment) ||",
+    replace: "    false ||",
+    describes:
+      "a key segment with a control character from U+0080 on was accepted",
+  },
+  {
+    file: "packages/core/src/utils/internal/text/hasC1Control.ts",
+    find: "code >= 0x80 && code <= 0x9f",
+    replace: "code > 0x80 && code < 0x9f",
+    describes: "the first and the last of the later control characters passed",
   },
   {
     file: "packages/core/src/utils/internal/keys/getSegment.ts",
@@ -830,6 +896,20 @@ export const mutants = [
     replace: 'cache: "default",',
     describes:
       "a Supabase read after an upsert returned the bytes the HTTP cache kept",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getDownload.ts",
+    find: "    if (thrown instanceof TypeError) {",
+    replace: "    if (false) {",
+    describes:
+      "a Supabase download that broke off was reported as a provider failure",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getDownload.ts",
+    find: "    if (thrown instanceof TypeError) {",
+    replace: "    if (true) {",
+    describes:
+      "every failure of a Supabase download was blamed on the connection",
   },
   {
     file: "packages/adapters/supabase/src/utils/getSigningPath.ts",
@@ -1222,6 +1302,19 @@ export const mutants = [
     describes: "an OPFS read that lost a race with a write failed",
   },
   {
+    file: "packages/adapters/opfs/src/opfs.ts",
+    find: "getMetadata(await retryAfterRace(() => getFile(key))),",
+    replace: "getMetadata(await getFile(key)),",
+    describes: "an OPFS stat during an overwrite said that the file is missing",
+  },
+  {
+    file: "packages/adapters/opfs/src/opfs.ts",
+    find: "const file = await retryAfterRace(() => getFile(key));",
+    replace: "const file = await getFile(key);",
+    describes:
+      "an OPFS access during an overwrite said that the file is missing",
+  },
+  {
     file: "packages/adapters/opfs/src/utils/getLockError.ts",
     find: 'thrown.name === "InvalidStateError"',
     replace: "false",
@@ -1554,22 +1647,10 @@ export const mutants = [
     describes: "an ended transfer kept the file its confirmation closed over",
   },
   {
-    file: "packages/adapters/expo/src/expoFileSystem.ts",
-    find: "() => clock.random()",
-    replace: "clock.random",
-    describes: "an Expo write called the clock's random without its clock",
-  },
-  {
     file: "packages/adapters/expo/src/expoTransport.ts",
     find: "() => clock.random()",
     replace: "clock.random",
     describes: "an Expo upload called the clock's random without its clock",
-  },
-  {
-    file: "packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts",
-    find: "() => clock.random()",
-    replace: "clock.random",
-    describes: "a blob-util write called the clock's random without its clock",
   },
   {
     file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
@@ -1578,10 +1659,34 @@ export const mutants = [
     describes: "a blob-util upload called the clock's random without its clock",
   },
   {
-    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: "() => clock.random()",
-    replace: "clock.random",
-    describes: "the clock's random called without its clock",
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "now: () => clock.now(),",
+    replace: "now: clock.now,",
+    describes: "an adapter got the clock's now without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "monotonic: () => clock.monotonic(),",
+    replace: "monotonic: clock.monotonic,",
+    describes: "an adapter got the clock's monotonic without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "setTimer: (callback: () => void, delay: number) =>\n      clock.setTimer(callback, delay),",
+    replace: "setTimer: clock.setTimer,",
+    describes: "an adapter got the clock's setTimer without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "random: () => clock.random(),",
+    replace: "random: clock.random,",
+    describes: "an adapter got the clock's random without its clock",
+  },
+  {
+    file: "packages/core/src/utils/Porter.ts",
+    find: "bindClock(clock)",
+    replace: "clock",
+    describes: "an adapter got the application's own clock",
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
@@ -1639,6 +1744,24 @@ export const mutants = [
     find: "        this.#options.discard(value);\n",
     replace: "",
     describes: "a grant that came too late kept for ever",
+  },
+  {
+    file: "packages/core/src/utils/internal/files/getAccessResult.ts",
+    find: "    releaseGrant(release);",
+    replace: "    release?.();",
+    describes: "a release that failed reached whoever called it",
+  },
+  {
+    file: "packages/core/src/utils/internal/files/releaseGrant.ts",
+    find: "    Promise.resolve(release?.()).catch((error: Error) => {\n      isolate(() => {\n        throw error;\n      });\n    });",
+    replace: "    release?.();",
+    describes: "a release that rejected was not reported as one that throws",
+  },
+  {
+    file: "packages/core/src/utils/internal/files/releaseGrant.ts",
+    find: "        throw error;",
+    replace: "",
+    describes: "the error of a release that rejected was swallowed",
   },
   {
     file: "packages/core/src/mock/createTestClock.ts",

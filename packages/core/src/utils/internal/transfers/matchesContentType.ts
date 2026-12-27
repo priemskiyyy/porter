@@ -10,6 +10,11 @@ export const matchesContentType = (contentType: string, allowed: string) => {
   const type = getEssence(contentType);
   const expected = getEssence(allowed);
 
+  // An empty type says as little as none, and a type nobody knows is never allowed.
+  if (type === "") {
+    return false;
+  }
+
   if (expected === "*/*") {
     return true;
   }

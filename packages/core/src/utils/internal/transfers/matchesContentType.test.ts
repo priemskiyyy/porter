@@ -20,3 +20,10 @@ test("a family matches every type under it and no other", () => {
 test("the wildcard family matches every type", () => {
   expect(matchesContentType("application/pdf", "*/*")).toBe(true);
 });
+
+test("an empty type matches nothing, neither the wildcard nor an empty entry", () => {
+  for (const contentType of ["", " ", "; charset=utf-8"]) {
+    expect(matchesContentType(contentType, "*/*")).toBe(false);
+    expect(matchesContentType(contentType, "")).toBe(false);
+  }
+});

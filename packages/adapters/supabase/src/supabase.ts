@@ -9,6 +9,7 @@ import type { SupabaseOptions } from "src/types/SupabaseOptions";
 import type { SupabaseStorage } from "src/types/SupabaseStorage";
 import type { SupabaseStorageLike } from "src/types/SupabaseStorageLike";
 import { DEFAULT_CONTENT_TYPE } from "src/utils/constants/supabase";
+import { getDownload } from "src/utils/getDownload";
 import { getDownloadError } from "src/utils/getDownloadError";
 import { getExpiresIn } from "src/utils/getExpiresIn";
 import { getInfoMetadata } from "src/utils/getInfoMetadata";
@@ -131,12 +132,12 @@ export const supabase = <TSdk extends SupabaseStorageLike>({
         return getInfoMetadata(answer.data);
       },
       read: async (key, { signal, size }) => {
-        const answer = await sdk
-          .from(bucket)
-          .download(getObjectPath(key), undefined, {
+        const answer = await getDownload(
+          sdk.from(bucket).download(getObjectPath(key), undefined, {
             signal,
             cache: "no-cache",
-          });
+          }),
+        );
 
         if (answer.error !== null) {
           return throwUnlessMissing(await getDownloadError(answer.error));

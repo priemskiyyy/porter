@@ -58,7 +58,7 @@ export const photos = {
 | `modes`            | `WriteMode[]`                                     | The modes your backend enforces; list `create` only if it refuses to overwrite |
 | `prepare`          | `(intent, { signal }) => Promise<HttpUploadPlan>` | Signs one request per attempt; throw a `PorterError` to say why it refused     |
 | `complete`         | `(receipt, { signal }) => Promise<FileMetadata>`  | Confirms the upload; the write then completes as `application`                 |
-| `response.maximum` | `number`                                          | Response bytes kept, 64 KiB by default                                         |
+| `response.maximum` | `number`                                          | Characters of the response body kept, 65,536 by default; not bytes             |
 
 ## Capabilities
 

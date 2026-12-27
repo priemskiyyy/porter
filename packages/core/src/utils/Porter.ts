@@ -14,6 +14,7 @@ import {
   DEFAULT_RETRY_MAXIMUM,
   MAXIMUM_TIMER,
 } from "src/utils/constants/defaults";
+import { bindClock } from "src/utils/internal/clock/bindClock";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
 import { createStorageScope } from "src/utils/internal/files/createStorageScope";
 import { getStorageSummary } from "src/utils/internal/files/getStorageSummary";
@@ -48,7 +49,7 @@ export class Porter<in out TStorages extends Storages> {
   constructor({ storages, limits, retry, clock }: PorterOptions<TStorages>) {
     this.#storages = Object.freeze({ ...storages });
     this.#runtime = new Runtime({
-      clock: clock ?? createSystemClock(),
+      clock: clock === undefined ? createSystemClock() : bindClock(clock),
       concurrency: getCountOption(limits?.concurrency, {
         name: "limits.concurrency",
         minimum: 1,

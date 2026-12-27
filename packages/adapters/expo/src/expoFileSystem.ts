@@ -84,7 +84,7 @@ export const expoFileSystem = <TSdk extends ExpoFileSystemLike>({
       });
     }
 
-    const staged = getStagingFile(sdk, () => clock.random());
+    const staged = getStagingFile(sdk, clock.random);
 
     try {
       await stage(request, staged);

@@ -17,8 +17,9 @@
 - The conformance suite fails an adapter that reports no stage, progress or effect, since its cancel check could not run. `createTestClock().advance` throws `INVALID_CONFIGURATION` for a negative or non-finite duration.
 - A write gives its slot back in the same turn that tells how it ended, so a listener that writes again is no longer refused with `QUEUE_FULL`. A transfer that ended drops its source also when it had a confirmation.
 - Progress keeps a known total, never reports more sent than the total, and nothing that arrives after the commit changes it. A state keeps its identity until something changes, and a transfer that the application's clock ends stays ended.
+- The diagnostics snapshot shows the end of a transfer that one of its subscribers cancels in the turn it was written. It kept the old status until something else changed.
 - A grant that arrives after its `access` ended is released, a read that Porter refused for its size is reported to the diagnostics, and a text longer than a string can be answers `failed`.
-- `clock.random` is called on the clock, `createTestClock` never goes back, and `testHttpTransport` judges the progress it saw after the send, so a transport that swallows an error of `progress` no longer passes.
+- The clock can be a class, and an adapter can call each method of `context.clock` without its object. `context.clock` is therefore another object than the one passed in. `createTestClock` never goes back, and `testHttpTransport` judges the progress it saw after the send, so a transport that swallows an error of `progress` no longer passes.
 - Ships two [Intent](https://tanstack.com/intent) skills for coding agents: `porter-transfers` and `write-adapter`.
 
 ## @priemskiyyy/porter-react 0.1.0 - Unreleased
@@ -147,7 +148,7 @@
 
 - First release. `opfs({ sdk, directory })`, a durable browser storage over the origin private file system: every operation, with bytes or Blobs streamed chunk by chunk through `createWritable()`, so a crash or a cancel leaves the old file. Upsert only, because the file system cannot refuse an existing file atomically.
 - A browser without `createWritable` takes back the empty file it made at a new key and leaves the effect `none`.
-- A rejection of `getDirectory()`, or no storage manager, answers `UNSUPPORTED` with the cause kept. WebKit's `InvalidStateError` from `createWritable()` is `UNAVAILABLE`. A read whose file a write replaced is retried once. `directory` must be one folder name.
+- A rejection of `getDirectory()`, or no storage manager, answers `UNSUPPORTED` with the cause kept. WebKit's `InvalidStateError` from `createWritable()` is `UNAVAILABLE`. A read whose file a write replaced is retried once, and so are a `stat` and an `access` that find no file. `directory` must be one folder name.
 - A write that closed is `committed`, also when its file was gone right after.
 
 ## @priemskiyyy/porter-memory 0.1.0 - Unreleased

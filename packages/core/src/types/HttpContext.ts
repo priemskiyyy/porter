@@ -25,9 +25,9 @@ export type HttpContext<TSource extends SourceKind> = {
   /** The type the body is sent with, unless a signed header sets its own. */
   contentType: string | null;
   signal: AbortSignal;
-  /** The Porter's clock, for the randomness and the time a transport needs. */
+  /** The Porter's clock, for the randomness and the time a transport needs. Each method works without it. */
   clock: PorterClock;
   progress: (transferred: number, total: number | null) => void;
-  /** The most response bytes to keep. */
+  /** The most of the response body to keep, counted in characters of its text as `String.length` counts them, not in bytes. */
   response: { maximum: number };
 };

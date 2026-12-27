@@ -13,6 +13,8 @@ type PendingOperationOptions<TValue> = {
   timeout: number | null;
   /** Takes a value that arrived after the operation had ended, which nobody else will hold. */
   discard: (value: TValue) => void;
+  /** Hears the one answer, in the turn that decided it. */
+  onAnswer: (answer: OperationAnswer<TValue>) => void;
 };
 
 // One adapter call that answers exactly once: with the adapter's value or
@@ -79,9 +81,12 @@ export class PendingOperation<TValue> {
     );
   };
 
-  // The first answer stands: the promise resolves once, and the cleanups are
-  // gone after the first call.
+  // The first answer stands.
   #settle = (answer: OperationAnswer<TValue>) => {
+    if (this.#state === "ANSWERED") {
+      return;
+    }
+
     this.#state = "ANSWERED";
 
     for (const cleanup of this.#cleanups.splice(0)) {
@@ -89,5 +94,6 @@ export class PendingOperation<TValue> {
     }
 
     this.#deferred.resolve(answer);
+    this.#options.onAnswer(answer);
   };
 }

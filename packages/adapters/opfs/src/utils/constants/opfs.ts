@@ -9,7 +9,7 @@ export const MISSING_ERRORS = Object.freeze([
   "TypeMismatchError",
 ]);
 
-/** The DOMException names of a read that lost a race with a write to its key: the File it holds became unreadable, or the key was absent for a moment (File System Standard 2.3.1). */
+/** The DOMException names of a lookup or a read that lost a race with a write to its key: the key was absent for a moment, or the File became unreadable (File System Standard 2.3.1). */
 export const RACE_ERRORS = Object.freeze([
   "NotFoundError",
   "NotReadableError",

@@ -3,7 +3,7 @@ import type { PorterErrorCode } from "@priemskiyyy/porter";
 /** Statuses S3 stores an object or a part with: 200 for a PUT, 204 or 201 for a POST form. */
 export const ACCEPTED_STATUSES = Object.freeze([200, 201, 204]);
 
-/** Response bytes kept: S3 answers a success or an error in a few hundred. */
+/** Characters of a response body kept: S3 answers a success or an error in a few hundred. */
 export const RESPONSE_MAXIMUM = 65_536;
 
 /** Bytes from which a source of known size goes up in parts, unless `multipart.threshold` says otherwise. */

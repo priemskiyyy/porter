@@ -93,6 +93,7 @@ export class Runtime {
       retry: this.#options.retry,
       queue: this.#queue,
       emit: this.#diagnostics.emit,
+      tell: this.#diagnostics.tell,
     });
 
     this.#registry.add(execution.handle);
@@ -124,6 +125,10 @@ export class Runtime {
       signal: signal ?? null,
       timeout: deadline,
       discard,
+      onAnswer: (answer) => {
+        this.#aborts.delete(abort);
+        this.#report(storage, operation, answer);
+      },
     });
 
     const abort = () => pending.abort("DISPOSED");
@@ -131,13 +136,10 @@ export class Runtime {
     this.#aborts.add(abort);
     pending.start();
 
-    return pending.answer.then((answer) => {
-      this.#aborts.delete(abort);
-
-      return this.#report(storage, operation, answer);
-    });
+    return pending.answer;
   };
 
+  // What it ends is announced first, and the end of the Porter last.
   dispose = () => {
     if (this.#state === "DISPOSED") {
       return;
@@ -154,33 +156,39 @@ export class Runtime {
     }
 
     this.#diagnostics.invalidate();
-    this.#diagnostics.emit(() => ({ type: "porter-disposed" }));
+    this.#diagnostics.emitLast(() => ({ type: "porter-disposed" }));
   };
 
   #refuse = (
     code: "DISPOSED" | "CANCELLED",
     storage: { name: string },
     operation: OperationName,
-  ): Promise<OperationAnswer<never>> =>
-    Promise.resolve(
-      Object.freeze({ status: "failed", error: new PorterError({ code }) }),
-    ).then((answer) => this.#report(storage, operation, answer));
+  ): Promise<OperationAnswer<never>> => {
+    const answer: OperationAnswer<never> = Object.freeze({
+      status: "failed",
+      error: new PorterError({ code }),
+    });
+
+    this.#report(storage, operation, answer);
+
+    return Promise.resolve(answer);
+  };
 
   #report = <TValue>(
     storage: { name: string },
     operation: OperationName,
     answer: OperationAnswer<TValue>,
   ) => {
-    if (answer.status === "failed") {
-      this.#diagnostics.emit(() => ({
-        type: "operation-failed",
-        storage,
-        operation,
-        error: Object.freeze({ code: answer.error.code }),
-      }));
+    if (answer.status !== "failed") {
+      return;
     }
 
-    return answer;
+    this.#diagnostics.emit(() => ({
+      type: "operation-failed",
+      storage,
+      operation,
+      error: Object.freeze({ code: answer.error.code }),
+    }));
   };
 
   #getSnapshot = (): PorterSnapshot =>

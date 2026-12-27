@@ -5,6 +5,7 @@ import { createDeferred } from "src/utils/common/createDeferred";
 import { Porter } from "src/utils/Porter";
 import {
   bytes,
+  catchReported,
   createPorter,
   createSessionPorter,
   flush,
@@ -38,6 +39,9 @@ test("a key segment that is empty, a dot segment or holds a separator throws INV
     "a\u0000b",
     "a\nb",
     "a\u007fb",
+    "a\u0080b",
+    "\u0085",
+    "a\u009fb",
     "a\ud800b",
     "\udc00",
   ]) {
@@ -55,6 +59,7 @@ test("spaces, case, Unicode and percent signs stay in a segment as they are", ()
 
   expect(files.file("Ünïcode 100% .txt").key).toBe("Ünïcode 100% .txt");
   expect(files.file("cat \u{1f408}.png").key).toBe("cat \u{1f408}.png");
+  expect(files.file("a\u00a0b.txt").key).toBe("a\u00a0b.txt");
 });
 
 test("an invalid segment's message never repeats it", () => {
@@ -365,15 +370,18 @@ const createHeldAccess = () => {
       .storage("grants")
       .file("a.txt")
       .access({ signal: controller.signal }),
-    grant: (release: () => void = () => {}) => {
-      answer.resolve({
+    grant: (release: () => void | Promise<void> = () => {}) => {
+      const access = {
         uri: "blob:1",
         expires: null,
         release: () => {
           released += 1;
-          release();
+
+          return release();
         },
-      });
+      };
+
+      answer.resolve(access);
     },
     released: () => released,
   };
@@ -390,18 +398,60 @@ test("a grant that arrives after its operation ended is released, since nobody e
   expect(released()).toBe(1);
 });
 
-test("a grant that arrives late and cannot be released troubles nobody", async () => {
-  const { controller, pending, grant, released } = createHeldAccess();
+// How an adapter's release fails: at once, or later through a promise that its type lets pass.
+const FAILING_RELEASES = [
+  {
+    how: "throws",
+    release: () => {
+      throw new Error("The URL was revoked already.");
+    },
+  },
+  {
+    how: "rejects",
+    release: async () => {
+      throw new Error("The URL was revoked already.");
+    },
+  },
+];
 
-  controller.abort();
-  grant(() => {
-    throw new Error("The URL was revoked already.");
-  });
+test.each(FAILING_RELEASES)(
+  "a release that $how never reaches whoever called it, and its error is reported once",
+  async ({ release }) => {
+    const errors = catchReported();
+    const { pending, grant, released } = createHeldAccess();
 
-  expect(await pending).toMatchObject({ error: { code: "CANCELLED" } });
-  await flush();
-  expect(released()).toBe(1);
-});
+    grant(release);
+
+    const answer = await pending;
+
+    if (answer.status !== "granted") {
+      throw new Error(`The access answered ${answer.status}.`);
+    }
+
+    expect(answer.release()).toBeUndefined();
+    answer.release();
+    await flush();
+
+    expect(released()).toBe(1);
+    expect(errors).toEqual(["The URL was revoked already."]);
+  },
+);
+
+test.each(FAILING_RELEASES)(
+  "a grant that arrives late and whose release $how changes no answer, and its error is reported once",
+  async ({ release }) => {
+    const errors = catchReported();
+    const { controller, pending, grant, released } = createHeldAccess();
+
+    controller.abort();
+    grant(release);
+
+    expect(await pending).toMatchObject({ error: { code: "CANCELLED" } });
+    await flush();
+    expect(released()).toBe(1);
+    expect(errors).toEqual(["The URL was revoked already."]);
+  },
+);
 
 test("a grant that arrived in time stays, also when its signal aborts afterwards", async () => {
   const { controller, pending, grant, released } = createHeldAccess();

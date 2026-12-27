@@ -36,5 +36,6 @@ export type PorterOptions<TStorages extends Storages> = {
           | undefined;
       }
     | undefined;
+  /** The time, timers and randomness, those of the platform by default. A class instance works: Porter calls each method on it. */
   clock?: PorterClock | undefined;
 };

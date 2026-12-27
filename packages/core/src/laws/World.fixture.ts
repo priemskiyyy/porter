@@ -3,6 +3,7 @@ import { createTestClock } from "src/mock/createTestClock";
 import type { AdapterCommit } from "src/types/AdapterCommit";
 import type { AttemptContext } from "src/types/AttemptContext";
 import type { FileMetadata } from "src/types/FileMetadata";
+import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
 import type { PorterErrorCode } from "src/types/PorterErrorCode";
 import type { StorageAdapter } from "src/types/StorageAdapter";
 import type { TerminalTransferState } from "src/types/TerminalTransferState";
@@ -107,12 +108,17 @@ export class World {
   stored: number[] = [];
   confirmed = new Set<number>();
   problems: string[] = [];
+  /** What was announced of a write from before the end once the end itself had been. */
+  announcedLate: string[] = [];
   callbacks = 0;
   isDisposed = false;
   #inside: { at: number; act: Act } | null;
   #planned: Act | null = null;
   // A listener of the list may write before the write it heard of has returned.
   #next = 0;
+  /** How many writes had been asked for when the Porter was disposed. */
+  #asked = 0;
+  #isOver = false;
   // Work that gave up in this turn, because it was told to stop. Porter hears of it in the next one, and keeps its slot until then.
   #leaving = 0;
   porter: Porter<{ files: Storage }>;
@@ -128,6 +134,8 @@ export class World {
     this.porter.transfers.subscribe(this.handleCallback);
     this.porter.diagnostics.subscribe(this.handleCallback);
     this.porter.diagnostics.events.subscribe(this.handleCallback);
+    // After the one that acts, since whoever comes later hears what it did first.
+    this.porter.diagnostics.events.subscribe(this.#handleEvent);
   }
 
   /** The next callback does this. */
@@ -149,6 +157,22 @@ export class World {
     if (planned !== null) {
       this.#planned = null;
       this.perform(planned);
+    }
+  };
+
+  #handleEvent = (event: PorterDiagnosticEvent) => {
+    if (event.type === "porter-disposed") {
+      this.#isOver = true;
+
+      return;
+    }
+
+    if (
+      this.#isOver &&
+      "transfer" in event &&
+      Number.parseInt(event.transfer.id, 10) <= this.#asked
+    ) {
+      this.announcedLate.push(event.type);
     }
   };
 
@@ -452,7 +476,10 @@ export class World {
     "fail to confirm": () => this.#getConfirmation()?.reject(),
     pass: () => this.clock.advance(1_000),
     dispose: () => {
-      this.isDisposed = true;
+      if (!this.isDisposed) {
+        this.isDisposed = true;
+        this.#asked = this.#next;
+      }
 
       this.porter.dispose();
     },

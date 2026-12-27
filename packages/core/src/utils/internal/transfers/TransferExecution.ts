@@ -80,6 +80,8 @@ type TransferExecutionOptions = {
   retry: RetryPolicy;
   queue: TransferQueue;
   emit: (build: () => DiagnosticEventInput) => void;
+  /** Runs what listeners hear of, and holds back the end of the Porter until it was announced. */
+  tell: (run: () => void) => void;
 };
 
 export class TransferExecution {
@@ -508,7 +510,7 @@ export class TransferExecution {
     // A provider's wait is a floor: a zero from it never skips the backoff.
     const delay = Math.max(
       error.retryAfter ?? 0,
-      getRetryDelay(this.#attempt, retry, () => clock.random()),
+      getRetryDelay(this.#attempt, retry, clock.random),
     );
 
     const cancel = clock.setTimer(() => this.#requeue(session), delay);
@@ -564,8 +566,11 @@ export class TransferExecution {
     });
   };
 
-  // The one place a transfer ends, exactly once.
-  #end = (variant: TerminalVariant) => {
+  // The one place a transfer ends, exactly once. Whoever hears of it, also as it leaves the queue, may dispose the Porter before the end is announced.
+  #end = (variant: TerminalVariant) =>
+    this.#options.tell(() => this.#endOnce(variant));
+
+  #endOnce = (variant: TerminalVariant) => {
     const phase = this.#phase;
 
     if (phase.kind === "DRAINING" || phase.kind === "SETTLED") {

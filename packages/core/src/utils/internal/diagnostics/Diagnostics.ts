@@ -13,6 +13,9 @@ export class Diagnostics {
   #snapshot: PorterSnapshot | null = null;
   #subscribers = new Set<() => void>();
   #listeners = new Set<(event: PorterDiagnosticEvent) => void>();
+  // How many things are being told right now, one inside of the other.
+  #telling = 0;
+  #last: (() => DiagnosticEventInput) | null = null;
 
   constructor({
     clock,
@@ -45,11 +48,41 @@ export class Diagnostics {
       ...build(),
     });
 
-    for (const listener of [...this.#listeners]) {
-      if (this.#listeners.has(listener)) {
-        isolate(() => listener(event));
+    this.tell(() => {
+      for (const listener of [...this.#listeners]) {
+        if (this.#listeners.has(listener)) {
+          isolate(() => listener(event));
+        }
       }
+    });
+  };
+
+  // A listener may dispose the Porter before the rest of what it hears was told, and the last event waits for that.
+  tell = (run: () => void) => {
+    this.#telling += 1;
+
+    try {
+      run();
+    } finally {
+      this.#telling -= 1;
+      this.#emitLast();
     }
+  };
+
+  emitLast = (build: () => DiagnosticEventInput) => {
+    this.#last = build;
+    this.#emitLast();
+  };
+
+  #emitLast = () => {
+    const last = this.#last;
+
+    if (last === null || this.#telling > 0) {
+      return;
+    }
+
+    this.#last = null;
+    this.emit(last);
   };
 
   #get = () => {

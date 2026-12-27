@@ -1,8 +1,18 @@
+import type { MockStorage } from "src/mock/types/MockStorage";
+import type { OperationContext } from "src/types/OperationContext";
 import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
+import type { Transfer } from "src/types/Transfer";
+import { ENDED_STATUSES } from "src/utils/constants/states";
 import { Porter } from "src/utils/Porter";
-import { bytes, createPorter, flush, note } from "src/utils/porter.fixture";
+import {
+  bytes,
+  catchReported,
+  createPorter,
+  flush,
+  note,
+} from "src/utils/porter.fixture";
 import { source } from "src/utils/source";
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 
 test("the snapshot names storages and transfers, and never a key", async () => {
   const { porter, files, control } = createPorter();
@@ -83,20 +93,8 @@ test("events tell a write's story in order, with no key", async () => {
 
 test("a listener that throws stops no other, and its error surfaces later", async () => {
   const { porter, files } = createPorter();
-  const errors: string[] = [];
+  const errors = catchReported();
   const seen: string[] = [];
-  const queueMicrotask = globalThis.queueMicrotask;
-
-  // Catches the rethrow that would otherwise reach the host's error reporting.
-  vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) =>
-    queueMicrotask(() => {
-      try {
-        callback();
-      } catch (error) {
-        errors.push(error instanceof Error ? error.message : "not an error");
-      }
-    }),
-  );
 
   porter.diagnostics.events.subscribe(() => {
     throw new Error("listener failed");
@@ -169,6 +167,173 @@ test("a failed operation is reported by its storage and code, and disposing is a
   ]);
   expect(JSON.stringify(events)).not.toContain("private");
   expect(porter.diagnostics.get().state).toBe("disposed");
+});
+
+test("disposing tells how each transfer and each read ended before it says that it is over, and nothing after that", async () => {
+  const { porter, files, control } = createPorter({
+    limits: { concurrency: 1 },
+  });
+
+  const events: PorterDiagnosticEvent[] = [];
+  const refused = new AbortController();
+
+  refused.abort();
+  control.script({ outcome: "hold" });
+  files.file("a.txt").write(note(), { mode: "create" });
+  files.file("b.txt").write(note(), { mode: "create" });
+  await flush();
+  porter.diagnostics.events.subscribe((event) => {
+    events.push(event);
+  });
+
+  const reads = [
+    files.file("c.txt").stat({ signal: refused.signal }),
+    files.file("d.txt").stat(),
+    files.file("e.txt").bytes({ size: { maximum: 8 } }),
+  ];
+
+  porter.dispose();
+
+  const told = [...events];
+
+  await Promise.all(reads);
+  await flush();
+
+  expect(told).toMatchObject([
+    { type: "operation-failed", error: { code: "CANCELLED" } },
+    { type: "transfer-cancelled", transfer: { id: "1" } },
+    { type: "transfer-cancelled", transfer: { id: "2" } },
+    {
+      type: "operation-failed",
+      operation: "stat",
+      error: { code: "DISPOSED" },
+    },
+    {
+      type: "operation-failed",
+      operation: "read",
+      error: { code: "DISPOSED" },
+    },
+    { type: "porter-disposed" },
+  ]);
+  expect(events).toEqual(told);
+});
+
+test("a read that its adapter gives up once the Porter is disposed is told once, before the end", async () => {
+  const porter = new Porter({
+    storages: {
+      remote: {
+        name: "remote",
+        native: null,
+        operations: {
+          stat: (_key: string, { signal }: OperationContext) =>
+            new Promise<null>((_, reject) => {
+              signal.addEventListener("abort", () => {
+                reject(new Error("aborted"));
+              });
+            }),
+        },
+      },
+    },
+  });
+
+  const events: PorterDiagnosticEvent[] = [];
+
+  porter.diagnostics.events.subscribe((event) => {
+    events.push(event);
+  });
+
+  const pending = porter.storage("remote").file("a.txt").stat();
+
+  porter.dispose();
+  await flush();
+
+  expect(await pending).toMatchObject({ error: { code: "DISPOSED" } });
+  expect(events).toMatchObject([
+    { type: "operation-failed", error: { code: "DISPOSED" } },
+    { type: "porter-disposed" },
+  ]);
+});
+
+// Where an application hears that its transfer is over, and disposes the Porter for it.
+const DISPOSERS: {
+  where: string;
+  listen: (porter: Porter<{ files: MockStorage }>, transfer: Transfer) => void;
+}[] = [
+  {
+    where: "the transfer's own state",
+    listen: (porter, transfer) => {
+      transfer.state.subscribe(() => {
+        if (ENDED_STATUSES[transfer.state.get().status]) {
+          porter.dispose();
+        }
+      });
+    },
+  },
+  {
+    where: "the snapshot",
+    listen: (porter) => {
+      porter.diagnostics.subscribe(() => {
+        if (porter.diagnostics.get().queue.waiting === 0) {
+          porter.dispose();
+        }
+      });
+    },
+  },
+  {
+    where: "an event",
+    listen: (porter) => {
+      porter.diagnostics.events.subscribe(porter.dispose);
+    },
+  },
+];
+
+test.each(DISPOSERS)(
+  "a listener of $where that disposes the Porter hears of the end first, and so does whoever listens after it",
+  async ({ listen }) => {
+    const { porter, files, control } = createPorter({
+      limits: { concurrency: 1 },
+    });
+
+    control.script({ outcome: "hold" });
+    files.file("a.txt").write(note(), { mode: "create" });
+
+    const waiting = files.file("b.txt").write(note(), { mode: "create" });
+
+    await flush();
+    listen(porter, waiting);
+
+    const types: string[] = [];
+
+    porter.diagnostics.events.subscribe((event) => {
+      types.push(event.type);
+    });
+    waiting.cancel();
+    await flush();
+
+    expect(types).toEqual([
+      "transfer-cancelled",
+      "transfer-cancelled",
+      "porter-disposed",
+    ]);
+  },
+);
+
+test("whoever listens after the one that disposed the Porter in an event still hears the end of the Porter last", async () => {
+  const { porter, files } = createPorter();
+  const types: string[] = [];
+
+  porter.diagnostics.events.subscribe(porter.dispose);
+  porter.diagnostics.events.subscribe((event) => {
+    types.push(event.type);
+  });
+  files.file("a.txt").write(note(), { mode: "create" });
+  await flush();
+
+  expect(types).toEqual([
+    "transfer-cancelled",
+    "transfer-queued",
+    "porter-disposed",
+  ]);
 });
 
 test("a listener that unsubscribed hears nothing more, whether it followed events or the snapshot", async () => {
@@ -337,19 +502,7 @@ test("no snapshot or event carries a key, a file name, a metadata value, a provi
 
 test("a state or snapshot subscriber that throws stops no other, and its error surfaces later", async () => {
   const { porter, files } = createPorter();
-  const errors: string[] = [];
-  const queueMicrotask = globalThis.queueMicrotask;
-
-  vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) =>
-    queueMicrotask(() => {
-      try {
-        callback();
-      } catch (error) {
-        errors.push(error instanceof Error ? error.message : "not an error");
-      }
-    }),
-  );
-
+  const errors = catchReported();
   const transfer = files.file("note.txt").write(note(), { mode: "create" });
   let states = 0;
   let snapshots = 0;

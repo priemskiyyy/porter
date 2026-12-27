@@ -8,9 +8,28 @@ import type { WriteOperation } from "src/types/WriteOperation";
 import type { WriteSession } from "src/types/WriteSession";
 import { Porter } from "src/utils/Porter";
 import { source } from "src/utils/source";
+import { vi } from "vitest";
 
 // Lets every queued microtask and promise continuation run.
 export const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+// Catches what Porter rethrows in a microtask, which would otherwise reach the host's error reporting and fail the run.
+export const catchReported = () => {
+  const messages: string[] = [];
+  const queueMicrotask = globalThis.queueMicrotask;
+
+  vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) =>
+    queueMicrotask(() => {
+      try {
+        callback();
+      } catch (error) {
+        messages.push(error instanceof Error ? error.message : "not an error");
+      }
+    }),
+  );
+
+  return messages;
+};
 
 export const bytes = (text: string) => new TextEncoder().encode(text);
 
