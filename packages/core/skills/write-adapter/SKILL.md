@@ -32,6 +32,7 @@ First ask whether you need one. A backend that signs requests works with `@priem
 - Call `effect("none")` only when the provider answered that it kept nothing. When in doubt leave it `unknown`.
 - Resolve `run` only when the provider acknowledged the write. Porter takes it as stored from then on, and never calls `run` again.
 - Never retry inside of the adapter, and switch off the retries of the SDK where you can.
+- Write `stat`, `read`, `remove`, `access`, `confirm` and `release` as functions that need no `this`: Porter calls them without their object, and an operation on the prototype of a class is not found at all. The methods of `context.clock` need no object either, so `const { now, setTimer } = clock` works.
 - Throw a `PorterError` with a code. Keep the provider's error as `cause`, and its text out of the message.
 
 ## A storage
@@ -156,7 +157,7 @@ Porter reads the effect to decide about a retry: an `unknown` `create` is never 
 
 ## Reads
 
-`stat`, `read` and `access` answer `null` for a missing file, and `remove` answers `"missing"`. A `read` throws `SIZE_LIMIT` before it loads more than `size.maximum`. An `access` that makes an object URL hands back a `release`: Porter calls it itself when nobody waits for the answer any more.
+`stat`, `read` and `access` answer `null` for a missing file, and `remove` answers `"missing"`. A `read` throws `SIZE_LIMIT` before it loads more than `size.maximum`. An `access` that makes an object URL hands back a `release`: Porter calls it itself when nobody waits for the answer any more. A `release` that throws or rejects never reaches the application's code: Porter reports it as an uncaught error, like a listener that throws.
 
 ## Prove it
 

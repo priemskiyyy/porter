@@ -154,7 +154,7 @@ Every read answers `found`, `granted`, `removed`, `missing` or `failed`, and nev
 ## React Native
 
 - Upload a file from the picker as `source.uri(asset.uri, { name, contentType, size })` through `expoTransport` or `blobUtilTransport`. Never read it into a `Uint8Array` first.
-- Pass the picker's `size`. With it Porter holds the size limit before anything is sent, and can tell an empty file from one that a cloud drive did not hand over.
+- Pass the picker's `size`. With it Porter holds the size limit before anything is sent, and can tell an empty file from one that a cloud drive did not hand over. Porter trusts it: a size below the real one passes the limit, and an upload in parts ends there and still succeeds. Leave it out when you are not sure.
 
 ## Test
 
