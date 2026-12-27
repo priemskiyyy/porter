@@ -18,7 +18,7 @@ export const DEFAULT_CHUNK_SIZE = 8_388_608;
 /** Consecutive 308s that keep under half of their chunk after which the upload stops sending, so a bucket cannot draw out the file a byte at a time. */
 export const MAXIMUM_SLOW_ACKNOWLEDGEMENTS = 3;
 
-/** Response bytes kept: the object resource Cloud Storage answers with is a few KiB. */
+/** Characters of a response body kept: the object resource Cloud Storage answers with is a few KiB. */
 export const RESPONSE_MAXIMUM = 65_536;
 
 /** What a refusing status means, where it means one thing. 412 is a failed `ifGenerationMatch=0`; 408 is one Google documents as retryable. */

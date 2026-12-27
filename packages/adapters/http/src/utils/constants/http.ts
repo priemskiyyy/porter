@@ -3,7 +3,7 @@ import type { PorterErrorCode } from "@priemskiyyy/porter";
 /** Statuses that mean the provider kept the file, unless a plan names its own. */
 export const DEFAULT_ACCEPTED = Object.freeze([200, 201, 204]);
 
-/** Response bytes kept when `response.maximum` is not set. */
+/** Characters of a response body kept when `response.maximum` is not set. */
 export const DEFAULT_RESPONSE_MAXIMUM = 65_536;
 
 /** What a refusing status means, where it means one thing. */

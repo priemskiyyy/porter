@@ -48,6 +48,6 @@ export type HttpStorageOptions<
         context: { signal: AbortSignal },
       ) => Promise<FileMetadata>)
     | undefined;
-  /** The most response bytes to keep, 64 KiB by default. */
+  /** The most of the response body to keep, 65,536 characters by default. A transport counts them as `String.length` does, not in bytes. */
   response?: { maximum?: number | undefined } | undefined;
 };
