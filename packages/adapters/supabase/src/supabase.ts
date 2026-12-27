@@ -1,3 +1,4 @@
+import { getDownloadError } from "src/utils/getDownloadError";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
@@ -138,7 +139,7 @@ export const supabase = <TSdk extends SupabaseStorageLike>({
           });
 
         if (answer.error !== null) {
-          return throwUnlessMissing(answer.error);
+          return throwUnlessMissing(await getDownloadError(answer.error));
         }
 
         if (answer.data.size > size.maximum) {
