@@ -427,7 +427,13 @@ test("constructing the storage calls nothing, and the first operation opens the 
 
   await drafts.file("note.txt").stat();
 
-  expect(fake.calls).toEqual(["getDirectory", "getDirectoryHandle:porter"]);
+  // Twice, since a missing folder is looked for once more.
+  expect(fake.calls).toEqual([
+    "getDirectory",
+    "getDirectoryHandle:porter",
+    "getDirectory",
+    "getDirectoryHandle:porter",
+  ]);
 });
 
 test("the directory option names the folder the storage owns", async () => {
@@ -691,6 +697,47 @@ test("a read of a key another lookup cannot find is retried once and still answe
   expect(
     fake.calls.filter((call) => call === "getFileHandle:porter/gone.txt"),
   ).toHaveLength(2);
+});
+
+test("a stat and an access look again for a key that an overwrite hides for a moment", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.seed("porter/note.txt", encoder.encode("kept"));
+
+  const file = drafts.file("note.txt");
+
+  fake.hide(1);
+  expect(await file.stat()).toMatchObject({
+    status: "found",
+    metadata: { size: 4 },
+  });
+
+  fake.hide(1);
+
+  const access = await file.access();
+
+  expect(access).toMatchObject({ status: "granted" });
+
+  if (access.status === "granted") {
+    access.release();
+  }
+});
+
+test("a stat and an access of a key that stays absent look twice, no more, and answer missing", async () => {
+  const { fake, drafts } = createPorter();
+
+  fake.seed("porter/note.txt", encoder.encode("kept"));
+
+  const file = drafts.file("note.txt");
+
+  for (const ask of [file.stat, file.access]) {
+    fake.calls.length = 0;
+    fake.hide(2);
+    expect(await ask()).toEqual({ status: "missing" });
+    expect(
+      fake.calls.filter((call) => call === "getFileHandle:porter/note.txt"),
+    ).toHaveLength(2);
+  }
 });
 
 test("a read over its maximum is not retried", async () => {

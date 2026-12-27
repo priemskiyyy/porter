@@ -147,7 +147,7 @@
 
 - First release. `opfs({ sdk, directory })`, a durable browser storage over the origin private file system: every operation, with bytes or Blobs streamed chunk by chunk through `createWritable()`, so a crash or a cancel leaves the old file. Upsert only, because the file system cannot refuse an existing file atomically.
 - A browser without `createWritable` takes back the empty file it made at a new key and leaves the effect `none`.
-- A rejection of `getDirectory()`, or no storage manager, answers `UNSUPPORTED` with the cause kept. WebKit's `InvalidStateError` from `createWritable()` is `UNAVAILABLE`. A read whose file a write replaced is retried once. `directory` must be one folder name.
+- A rejection of `getDirectory()`, or no storage manager, answers `UNSUPPORTED` with the cause kept. WebKit's `InvalidStateError` from `createWritable()` is `UNAVAILABLE`. A read whose file a write replaced is retried once, and so are a `stat` and an `access` that find no file. `directory` must be one folder name.
 - A write that closed is `committed`, also when its file was gone right after.
 
 ## @priemskiyyy/porter-memory 0.1.0 - Unreleased

@@ -181,7 +181,9 @@ export const opfs = <TSdk extends StorageManagerLike>({
         }),
       },
       stat: (key) =>
-        getUnlessMissing(async () => getMetadata(await getFile(key))),
+        getUnlessMissing(async () =>
+          getMetadata(await retryAfterRace(() => getFile(key))),
+        ),
       read: (key: string, { size }: ReadContext) =>
         getUnlessMissing(() =>
           retryAfterRace(async () => {
@@ -209,7 +211,8 @@ export const opfs = <TSdk extends StorageManagerLike>({
       },
       access: (key) =>
         getUnlessMissing(async () => {
-          const uri = URL.createObjectURL(await getFile(key));
+          const file = await retryAfterRace(() => getFile(key));
+          const uri = URL.createObjectURL(file);
 
           return {
             uri,

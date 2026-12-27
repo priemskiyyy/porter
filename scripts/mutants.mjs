@@ -1281,6 +1281,19 @@ export const mutants = [
     describes: "an OPFS read that lost a race with a write failed",
   },
   {
+    file: "packages/adapters/opfs/src/opfs.ts",
+    find: "getMetadata(await retryAfterRace(() => getFile(key))),",
+    replace: "getMetadata(await getFile(key)),",
+    describes: "an OPFS stat during an overwrite said that the file is missing",
+  },
+  {
+    file: "packages/adapters/opfs/src/opfs.ts",
+    find: "const file = await retryAfterRace(() => getFile(key));",
+    replace: "const file = await getFile(key);",
+    describes:
+      "an OPFS access during an overwrite said that the file is missing",
+  },
+  {
     file: "packages/adapters/opfs/src/utils/getLockError.ts",
     find: 'thrown.name === "InvalidStateError"',
     replace: "false",

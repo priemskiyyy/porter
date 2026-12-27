@@ -72,6 +72,7 @@ export const createFakeStorageManager = ({
   let time = 1_000;
   let onRead: (() => void) | null = null;
   let vanishing = false;
+  let hidden = 0;
 
   const locate = (path: string[]) =>
     path.reduce<Entry | null>((entry, name) => {
@@ -230,6 +231,12 @@ export const createFakeStorageManager = ({
         throw fail("TypeMismatchError");
       }
 
+      if (hidden > 0 && !create) {
+        hidden -= 1;
+
+        throw fail("NotFoundError");
+      }
+
       if (child === undefined && !create) {
         throw fail("NotFoundError");
       }
@@ -324,6 +331,10 @@ export const createFakeStorageManager = ({
     calls,
     seed,
     read,
+    /** Makes the next lookups of a file answer NotFoundError although it is there, as Chromium does while a close replaces it. */
+    hide: (lookups: number) => {
+      hidden = lookups;
+    },
     /** Makes every later getDirectory() reject with this DOMException name. */
     refuse: (name: string) => {
       refused = name;
