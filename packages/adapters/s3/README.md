@@ -69,7 +69,7 @@ const videos = {
 
 A sketch with the AWS SDK for JavaScript v3, on your server. Parse the client's JSON at this boundary, authorize the key, and answer the shapes the callbacks expect.
 
-```js
+```ts
 import {
   AbortMultipartUploadCommand,
   CompleteMultipartUploadCommand,
@@ -79,6 +79,14 @@ import {
   UploadPartCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import type { FileMetadata } from "@priemskiyyy/porter";
+import type {
+  S3MultipartReceipt,
+  S3MultipartUpload,
+  S3PartIntent,
+  S3UploadIntent,
+  S3UploadPlan,
+} from "@priemskiyyy/porter-s3";
 
 // Without WHEN_REQUIRED, the SDK signs a checksum of an empty body into every
 // presigned URL, and S3 checks it against the bytes the client uploads.
@@ -88,8 +96,24 @@ const client = new S3Client({
 });
 const Bucket = "uploads";
 
+// S3 takes custom metadata as one header for each entry.
+const getMetadataHeaders = (custom: Record<string, string>) =>
+  Object.fromEntries(
+    Object.entries(custom).map(([name, value]) => [
+      `x-amz-meta-${name.toLowerCase()}`,
+      value,
+    ]),
+  );
+
 // sign: a presigned PUT; If-None-Match: * makes S3 refuse an existing key.
-const presign = async ({ key, mode, contentType }) => {
+const presign = async ({
+  key,
+  mode,
+  contentType,
+  custom,
+}: S3UploadIntent): Promise<S3UploadPlan> => {
+  const metadataHeaders = getMetadataHeaders(custom);
+
   const url = await getSignedUrl(
     client,
     new PutObjectCommand({
@@ -97,30 +121,47 @@ const presign = async ({ key, mode, contentType }) => {
       Key: key,
       ContentType: contentType ?? undefined,
       IfNoneMatch: mode === "create" ? "*" : undefined,
+      Metadata: custom,
     }),
-    { expiresIn: 300 },
+    {
+      expiresIn: 300,
+      // Signed as headers, so the client has to send them as they are.
+      unhoistableHeaders: new Set(Object.keys(metadataHeaders)),
+    },
   );
 
-  const headers = mode === "create" ? { "If-None-Match": "*" } : {};
+  const headers =
+    mode === "create"
+      ? { ...metadataHeaders, "If-None-Match": "*" }
+      : metadataHeaders;
 
   return { request: { kind: "raw", method: "PUT", url, headers } };
 };
 
-// multipart.create
-const create = async ({ key, contentType }) => {
+// multipart.create: the metadata belongs to the upload, not to its parts.
+const create = async ({ key, contentType, custom }: S3UploadIntent) => {
   const { UploadId } = await client.send(
     new CreateMultipartUploadCommand({
       Bucket,
       Key: key,
       ContentType: contentType ?? undefined,
+      Metadata: custom,
     }),
   );
+
+  if (UploadId === undefined) {
+    throw new Error("S3 answered no upload id.");
+  }
 
   return { uploadId: UploadId };
 };
 
 // multipart.signPart
-const signPart = async ({ intent, uploadId, partNumber }) => {
+const signPart = async ({
+  intent,
+  uploadId,
+  partNumber,
+}: S3PartIntent): Promise<S3UploadPlan> => {
   const url = await getSignedUrl(
     client,
     new UploadPartCommand({
@@ -136,7 +177,11 @@ const signPart = async ({ intent, uploadId, partNumber }) => {
 };
 
 // multipart.complete: the object exists only once this succeeds.
-const complete = async ({ intent, uploadId, parts }) => {
+const complete = async ({
+  intent,
+  uploadId,
+  parts,
+}: S3MultipartReceipt): Promise<FileMetadata> => {
   await client.send(
     new CompleteMultipartUploadCommand({
       Bucket,
@@ -161,7 +206,7 @@ const complete = async ({ intent, uploadId, parts }) => {
 };
 
 // multipart.abort
-const abort = async ({ intent, uploadId }) => {
+const abort = async ({ intent, uploadId }: S3MultipartUpload) => {
   await client.send(
     new AbortMultipartUploadCommand({
       Bucket,
@@ -174,6 +219,8 @@ const abort = async ({ intent, uploadId }) => {
 
 Throw, or answer an error status your client turns into a `PorterError`, when the backend refuses: `ALREADY_EXISTS` for a failed `If-None-Match`, `UNAUTHORIZED` for a key the user may not write. An upload whose abort never arrived keeps its parts, so add a lifecycle rule with `AbortIncompleteMultipartUpload` to the bucket.
 
+Custom metadata travels as `x-amz-meta-*` headers, whose names S3 answers in lower case, so `Album` comes back as `album`. A name has to be an HTTP token and a value printable US-ASCII, as S3 documents for user metadata: encode anything else on your server before you sign it, and decode it where you answer `stat`.
+
 ### CORS
 
 A browser reads a response header only when the bucket's CORS rules expose it, and multipart needs every part's `ETag`. Allow the headers your plans sign as well:
@@ -183,14 +230,14 @@ A browser reads a response header only when the bucket's CORS rules expose it, a
   {
     "AllowedOrigins": ["https://app.example"],
     "AllowedMethods": ["PUT", "POST"],
-    "AllowedHeaders": ["content-type", "if-none-match"],
+    "AllowedHeaders": ["content-type", "if-none-match", "x-amz-meta-*"],
     "ExposeHeaders": ["ETag"],
     "MaxAgeSeconds": 3000
   }
 ]
 ```
 
-Without `ExposeHeaders: ["ETag"]` a part fails with `PROVIDER` and a message that names the missing rule.
+Without `ExposeHeaders: ["ETag"]` a part fails with `PROVIDER` and a message that names the missing rule. Without `x-amz-meta-*` a single upload with custom metadata fails its preflight, as `NETWORK`.
 
 ## Options
 
@@ -257,7 +304,7 @@ A message names only the status. S3's response body is read only for the `<Code>
 
 ## Tests
 
-Ran: the unit tests in `src/s3.test.ts` against an in-process transport that records every request with its byte range and answers scripted statuses and headers, covering status mapping, effects, retries, resuming, cancellation, abort on dispose and progress; the shared conformance suite from `@priemskiyyy/porter/testing`, once with single-request uploads and once with multipart; the typecheck-only contracts in `src/s3.contracts.ts`. The repository's integration suite runs it in Chromium against versitygw.
+Ran: the unit tests in `src/s3.test.ts` against an in-process transport that records every request with its byte range and answers scripted statuses and headers, covering status mapping, effects, retries, resuming, cancellation, abort on dispose and progress; the shared conformance suite from `@priemskiyyy/porter/testing`, once with single-request uploads and once with multipart; the typecheck-only contracts in `src/s3.contracts.ts`. The repository's integration suite runs it in Chromium against versitygw. The backend sketch and the CORS rules above ran by hand in Chromium 159 against versitygw 1.8.0: a create, a refused second create, an upsert and a multipart upload, and the custom metadata of each came back from `HeadObject`.
 
 Not run: no request reached AWS S3, R2 or MinIO, and no device test ran. The multipart protocol, CORS and conditional writes are taken from the providers' documentation.
 
