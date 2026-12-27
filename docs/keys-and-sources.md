@@ -47,4 +47,6 @@ const photo = source.uri(asset.uri, {
 
 Hints are declarations: Porter never inspects bytes to check a content type. A write's `metadata.contentType` overrides the source's own, and `validation.contentTypes` checks the effective one, so a file with no known type never passes an allow list, not even `*/*`. An empty type counts as none.
 
+The `size` of a `uri` source is a declaration too, and Porter trusts it. A size below the real one passes `validation.size.maximum`, and is not looked at again: only a source with no size is held to the maximum by the bytes its adapter reports. It is also the size your backend is asked to sign, and an S3 multipart upload and a Cloud Storage upload cut the file at it, so the end of the file is missing and the write succeeds. Pass the size the platform gives you for that file, and leave it out when you are not sure of it.
+
 A storage accepts only the kinds its adapter reads, and the type says which: handing a `uri` source to a browser-only storage is a type error.
