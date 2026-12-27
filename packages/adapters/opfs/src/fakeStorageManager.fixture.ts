@@ -71,6 +71,7 @@ export const createFakeStorageManager = ({
   let refused = refuse;
   let time = 1_000;
   let onRead: (() => void) | null = null;
+  let vanishing = false;
 
   const locate = (path: string[]) =>
     path.reduce<Entry | null>((entry, name) => {
@@ -114,6 +115,10 @@ export const createFakeStorageManager = ({
         entry.bytes = buffer;
         entry.modified = time;
         entry.version += 1;
+
+        if (vanishing) {
+          getDirectory(path.slice(0, -1)).children.delete(path.at(-1) ?? "");
+        }
       },
       abort: () => {
         calls.push(`abort:${path.join("/")}`);
@@ -322,6 +327,10 @@ export const createFakeStorageManager = ({
     /** Makes every later getDirectory() reject with this DOMException name. */
     refuse: (name: string) => {
       refused = name;
+    },
+    /** Removes every later file as soon as its write closed, as another tab may. */
+    removeOnClose: () => {
+      vanishing = true;
     },
     /** Runs when a File's bytes are about to be read, after its getFile() answered: the moment a write can commit in between. */
     beforeRead: (callback: () => void) => {
