@@ -1,3 +1,5 @@
+import { getChunkOffset } from "src/utils/getChunkOffset";
+import { throwIfCancelled } from "src/utils/throwIfCancelled";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
@@ -59,6 +61,8 @@ export const tus = <TSdk extends TusLike, TMode extends WriteMode>({
     const run = ({ signal, stage, progress, effect }: AttemptContext) =>
       new Promise<AdapterCommit>((resolve, reject) => {
         let total = request.source.size;
+        // The offset of this attempt's last chunk: each one starts later than the one before.
+        let sentFrom = -1;
 
         const uploadMetadata = metadata(request);
 
@@ -82,13 +86,29 @@ export const tus = <TSdk extends TusLike, TMode extends WriteMode>({
           storeFingerprintForResuming: false,
           // The SDK clears its own abort when a slow source finishes opening.
           onBeforeRequest: (tusRequest) => {
-            if (signal.aborted) {
-              throw new PorterError({ code: "CANCELLED" });
+            const offset = getChunkOffset(tusRequest);
+
+            // The SDK goes on for as long as the server answers, also when it keeps nothing.
+            if (offset !== null && offset <= sentFrom) {
+              const stuck = new PorterError({
+                code: "UNAVAILABLE",
+                message: "The tus server kept none of the chunk it was sent.",
+              });
+
+              signal.removeEventListener("abort", handleAbort);
+              reject(stuck);
+
+              throw stuck;
             }
+
+            sentFrom = offset ?? sentFrom;
 
             if (canCompleteUpload(tusRequest, chunk, total)) {
               effect("unknown");
             }
+
+            // Asked last: whoever heard of the effect may have cancelled, and the SDK cannot abort what has not left yet.
+            throwIfCancelled(signal);
           },
           onUploadUrlAvailable: () => {
             uploadUrl = upload.url;
