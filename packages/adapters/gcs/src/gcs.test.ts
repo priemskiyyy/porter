@@ -877,3 +877,107 @@ test("a chunkSize Cloud Storage would refuse throws INVALID_CONFIGURATION when t
     ).toBeNull();
   }
 });
+
+// The first attempt of an empty file is refused, so the second begins with the question how far it got.
+test.each<[number, number, "succeeded" | "failed", PorterErrorCode | null]>([
+  [429, 3, "succeeded", null],
+  [403, 2, "failed", "UNAUTHORIZED"],
+])(
+  "an empty create whose status query is refused with %i kept nothing, and says so",
+  async (status, attempt, ended, code) => {
+    const fake = createFakeGcs({
+      1: { kind: "answer", response: answer(429) },
+      2: { kind: "answer", response: answer(status) },
+    });
+
+    const outcome = await new Porter({
+      storages: {
+        videos: gcs({
+          transport: fake.transport,
+          modes: ["create"],
+          open: fake.open,
+        }),
+      },
+      retry: { attempts: 3, delay: { base: 0, maximum: 0 } },
+    })
+      .storage("videos")
+      .file("empty.txt")
+      .write(source.bytes(new Uint8Array()), { mode: "create" }).result;
+
+    expect(outcome).toMatchObject({
+      status: ended,
+      attempt,
+      effect: ended === "failed" ? "none" : "committed",
+      ...(code === null ? {} : { error: { code } }),
+    });
+  },
+);
+
+test("an empty create whose expired session cannot be opened again kept nothing, and says so", async () => {
+  const fake = createFakeGcs({
+    1: { kind: "answer", response: answer(429) },
+    2: { kind: "answer", response: answer(410) },
+  });
+
+  let opened = 0;
+
+  const outcome = await new Porter({
+    storages: {
+      videos: gcs({
+        transport: fake.transport,
+        modes: ["create"],
+        open: (intent) => {
+          opened += 1;
+
+          if (opened === 2) {
+            return Promise.reject(new Error("The backend refused."));
+          }
+
+          return fake.open(intent);
+        },
+      }),
+    },
+    retry: { attempts: 3, delay: { base: 0, maximum: 0 } },
+  })
+    .storage("videos")
+    .file("empty.txt")
+    .write(source.bytes(new Uint8Array()), { mode: "create" }).result;
+
+  expect(opened).toBe(2);
+  expect(outcome).toMatchObject({ status: "failed", effect: "none" });
+});
+
+test("an empty upsert whose first answer says nothing keeps the unknown effect through a refused query, and opens no second session", async () => {
+  const fake = createFakeGcs({
+    1: { kind: "answer", response: answer(503) },
+    2: { kind: "answer", response: answer(429) },
+    3: { kind: "answer", response: answer(410) },
+  });
+
+  let opened = 0;
+
+  const outcome = await new Porter({
+    storages: {
+      videos: gcs({
+        transport: fake.transport,
+        modes: ["upsert"],
+        open: (intent) => {
+          opened += 1;
+
+          return fake.open(intent);
+        },
+      }),
+    },
+    retry: { attempts: 3, delay: { base: 0, maximum: 0 } },
+  })
+    .storage("videos")
+    .file("empty.txt")
+    .write(source.bytes(new Uint8Array()), { mode: "upsert" }).result;
+
+  expect(outcome).toMatchObject({
+    status: "failed",
+    attempt: 3,
+    effect: "unknown",
+  });
+  expect(opened).toBe(1);
+});

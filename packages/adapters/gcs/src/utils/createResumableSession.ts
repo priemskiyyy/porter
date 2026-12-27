@@ -156,6 +156,12 @@ export const createResumableSession = <
       return { status: "incomplete", offset };
     }
 
+    // A 4xx refusal created nothing, so the effect goes back to what it was
+    // before the question. What an earlier attempt left unknown stays so.
+    if (untouched && answer.status >= 400 && answer.status < 500) {
+      report(context, "none");
+    }
+
     if (EXPIRED_STATUSES.includes(answer.status) && untouched) {
       return { status: "expired" };
     }
