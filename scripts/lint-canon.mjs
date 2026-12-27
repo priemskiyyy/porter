@@ -47,6 +47,8 @@ const eslint = new ESLint({
         "scripts/snippets.*.d.ts",
         // Wrong on purpose.
         "**/*.contracts.{ts,tsx}",
+        // Apps of their own, with their own aliases, as an agent finds them.
+        "evals/*/**",
       ],
     },
     ...base,
@@ -60,7 +62,7 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["scripts/**/*.mjs", "evals/run.mjs", "*.config.js"] }),
     formatting,
     {
       // They print what they found.

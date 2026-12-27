@@ -80,7 +80,9 @@ const listMarkdown = (directory) =>
 const files = [
   "README.md",
   ...listMarkdown("docs"),
-  ...listMarkdown("packages").filter((file) => file.endsWith("README.md")),
+  ...listMarkdown("packages").filter((file) =>
+    /(?:README|SKILL)\.md$/.test(file),
+  ),
   ...listMarkdown("examples"),
 ];
 

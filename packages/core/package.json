@@ -21,7 +21,8 @@
     "storage",
     "react-native",
     "expo",
-    "typescript"
+    "typescript",
+    "tanstack-intent"
   ],
   "publishConfig": {
     "access": "public"
@@ -30,7 +31,9 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/porter-transfers",
+    "skills/write-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

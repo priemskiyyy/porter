@@ -1,0 +1,85 @@
+library:
+  name: porter-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/porter
+  description: "Typed file transfers for the web and React Native: one API over the storage a backend already has, with one adapter for each provider or transport."
+  primary_framework: framework-agnostic
+domains:
+  - name: "Moving files"
+    slug: transfers
+    description: "The Porter and its storages, writes and their states, the effect, retries, stops, confirmations and reads."
+  - name: "Connecting providers"
+    slug: providers
+    description: "Storage adapters and HTTP transports for what Porter has no package for."
+skills:
+  - name: porter-transfers
+    slug: porter-transfers
+    domain: transfers
+    description: "Use when an app uploads, writes or reads files with @priemskiyyy/porter: creating the Porter and its storages, choosing create or upsert, showing progress and the outcome of a transfer, telling a user whether a file was saved after a failure or a cancel, retrying, confirming an upload with your backend, uploading a file URI from React Native, or testing any of it. Not for writing an adapter for a provider Porter has no package for (write-adapter)."
+    packages:
+      - "@priemskiyyy/porter"
+    tasks:
+      - "Create one Porter whose backend signs and confirms uploads"
+      - "Write a file, show its progress and say truthfully how it ended"
+      - "Upload a picked file from React Native"
+      - "Test the words for a lost answer and a cancel"
+    covers: []
+    failure_modes:
+      - mistake: 'Calling a cancelled or failed upload "not saved"'
+        mechanism: '`cancel()` recalls no bytes, and a lost answer is a failure too. With `effect: "unknown"` the file may be there.'
+        source: "docs/mental-model.md#the-effect-is-what-the-destination-may-have-seen"
+        priority: HIGH
+        status: active
+      - mistake: "Showing the file as soon as the bytes are there"
+        mechanism: 'The provider''s commit never implies that the backend knows the file. Only `completion: "application"` does.'
+        source: "docs/mental-model.md#three-facts"
+        priority: HIGH
+        status: active
+      - mistake: "A new Porter in a component"
+        mechanism: "Each one has its own queue and list, so the limit does not hold and a remount loses the uploads."
+        source: "docs/mental-model.md#a-porter-owns-storages"
+        priority: HIGH
+        status: active
+      - mistake: "Writing again from a listener that hears of a failure"
+        mechanism: "It sends the bytes for as long as the server is down, and a refusal without a provider loops within one turn."
+        source: "docs/retries-and-cancellation.md#writing-again-after-a-failure"
+        priority: HIGH
+        status: active
+      - mistake: "A key from the file's name"
+        mechanism: "`file()` throws `INVALID_KEY` for a separator or a control character, and names collide."
+        source: "docs/getting-started.md#write-a-file"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    description: "Use when connecting a storage provider, an upload API or an HTTP client that @priemskiyyy/porter has no package for: writing a storage adapter over an SDK or a backend, writing an HttpTransport, deciding what effect to report, which modes to list and what to retry, and proving it with the conformance suites. Not for using the shipped adapters (porter-transfers)."
+    packages:
+      - "@priemskiyyy/porter"
+    tasks:
+      - "Write a storage adapter over an SDK the application configured"
+      - "Report the effect of every way a request can end"
+      - "Prove the adapter with the conformance suites"
+    covers: []
+    failure_modes:
+      - mistake: '`effect("none")` for every error'
+        mechanism: "A lost answer is retried, so a stored `create` is sent again and refused by itself."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: HIGH
+        status: active
+      - mistake: "`create` from a check and a write"
+        mechanism: "Somebody else may store the file in between, and it is overwritten."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: HIGH
+        status: active
+      - mistake: "Trusting that the SDK reports every failure"
+        mechanism: "Some cut a file short on a full disk, or send an empty body for a file they could not open, and answer success."
+        source: "docs/adapters/expo.md, docs/adapters/react-native-blob-util.md"
+        priority: HIGH
+        status: active
+compositions: []
+tensions: []
+cross_references:
+  - from: porter-transfers
+    to: write-adapter
+    reason: "The effect a transfer shows is what its adapter reported."
