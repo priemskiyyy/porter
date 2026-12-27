@@ -33,4 +33,4 @@ Every read takes `signal` and `timeout`. Either ends it at once with `CANCELLED`
 
 ## Access
 
-`access` answers a URI an image or a player can load, and when it stops working. Call `release` when you are done: it revokes an object URL, and calling it twice is harmless. Releasing a signed URL does not revoke it on the server.
+`access` answers a URI an image or a player can load, and when it stops working. Call `release` when you are done: it revokes an object URL, and calling it twice is harmless. It never throws: when the adapter's own release fails, the error is rethrown in a microtask for your error reporting, as that of a [listener](diagnostics.md#events). Releasing a signed URL does not revoke it on the server.

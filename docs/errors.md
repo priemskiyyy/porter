@@ -4,7 +4,7 @@ description: "Every PorterError code: what it means, whether it is thrown or ans
 
 # Errors
 
-A `PorterError` has a `code`, a message of Porter's own, and the provider's error as `cause` when there was one. Only `INVALID_CONFIGURATION` and `INVALID_KEY` are ever thrown by Porter's methods; every other code arrives in a transfer's state or an operation's answer, and none of those methods rejects. A value an adapter throws that is not a `PorterError` becomes `PROVIDER`, and an `Error` is kept as its `cause`. One thing still reaches your host's error reporting: an error thrown by a listener you subscribed is rethrown in a microtask, after every other listener has run.
+A `PorterError` has a `code`, a message of Porter's own, and the provider's error as `cause` when there was one. Only `INVALID_CONFIGURATION` and `INVALID_KEY` are ever thrown by Porter's methods; every other code arrives in a transfer's state or an operation's answer, and none of those methods rejects. A value an adapter throws that is not a `PorterError` becomes `PROVIDER`, and an `Error` is kept as its `cause`. Two things still reach your host's error reporting, each rethrown in a microtask: an error thrown by a listener you subscribed, after every other listener has run, and the error of an adapter's `release` that throws or rejects.
 
 | Code                    | Means                                                                                                                    | Retried |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------- |

@@ -1,6 +1,7 @@
 import type { AccessResult } from "src/types/AccessResult";
 import type { AdapterAccess } from "src/types/AdapterAccess";
 import { MISSING_RESULT } from "src/utils/constants/results";
+import { releaseGrant } from "src/utils/internal/files/releaseGrant";
 
 // Releasing twice is harmless, whatever the adapter's own release does.
 const getRelease = (release: AdapterAccess["release"]) => {
@@ -12,7 +13,7 @@ const getRelease = (release: AdapterAccess["release"]) => {
     }
 
     released = true;
-    release?.();
+    releaseGrant(release);
   };
 };
 

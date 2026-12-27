@@ -5,6 +5,7 @@ import { createDeferred } from "src/utils/common/createDeferred";
 import { Porter } from "src/utils/Porter";
 import {
   bytes,
+  catchReported,
   createPorter,
   createSessionPorter,
   flush,
@@ -369,15 +370,18 @@ const createHeldAccess = () => {
       .storage("grants")
       .file("a.txt")
       .access({ signal: controller.signal }),
-    grant: (release: () => void = () => {}) => {
-      answer.resolve({
+    grant: (release: () => void | Promise<void> = () => {}) => {
+      const access = {
         uri: "blob:1",
         expires: null,
         release: () => {
           released += 1;
-          release();
+
+          return release();
         },
-      });
+      };
+
+      answer.resolve(access);
     },
     released: () => released,
   };
@@ -394,18 +398,60 @@ test("a grant that arrives after its operation ended is released, since nobody e
   expect(released()).toBe(1);
 });
 
-test("a grant that arrives late and cannot be released troubles nobody", async () => {
-  const { controller, pending, grant, released } = createHeldAccess();
+// How an adapter's release fails: at once, or later through a promise that its type lets pass.
+const FAILING_RELEASES = [
+  {
+    how: "throws",
+    release: () => {
+      throw new Error("The URL was revoked already.");
+    },
+  },
+  {
+    how: "rejects",
+    release: async () => {
+      throw new Error("The URL was revoked already.");
+    },
+  },
+];
 
-  controller.abort();
-  grant(() => {
-    throw new Error("The URL was revoked already.");
-  });
+test.each(FAILING_RELEASES)(
+  "a release that $how never reaches whoever called it, and its error is reported once",
+  async ({ release }) => {
+    const errors = catchReported();
+    const { pending, grant, released } = createHeldAccess();
 
-  expect(await pending).toMatchObject({ error: { code: "CANCELLED" } });
-  await flush();
-  expect(released()).toBe(1);
-});
+    grant(release);
+
+    const answer = await pending;
+
+    if (answer.status !== "granted") {
+      throw new Error(`The access answered ${answer.status}.`);
+    }
+
+    expect(answer.release()).toBeUndefined();
+    answer.release();
+    await flush();
+
+    expect(released()).toBe(1);
+    expect(errors).toEqual(["The URL was revoked already."]);
+  },
+);
+
+test.each(FAILING_RELEASES)(
+  "a grant that arrives late and whose release $how changes no answer, and its error is reported once",
+  async ({ release }) => {
+    const errors = catchReported();
+    const { controller, pending, grant, released } = createHeldAccess();
+
+    controller.abort();
+    grant(release);
+
+    expect(await pending).toMatchObject({ error: { code: "CANCELLED" } });
+    await flush();
+    expect(released()).toBe(1);
+    expect(errors).toEqual(["The URL was revoked already."]);
+  },
+);
 
 test("a grant that arrived in time stays, also when its signal aborts afterwards", async () => {
   const { controller, pending, grant, released } = createHeldAccess();

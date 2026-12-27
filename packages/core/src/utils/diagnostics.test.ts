@@ -4,9 +4,15 @@ import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
 import type { Transfer } from "src/types/Transfer";
 import { ENDED_STATUSES } from "src/utils/constants/states";
 import { Porter } from "src/utils/Porter";
-import { bytes, createPorter, flush, note } from "src/utils/porter.fixture";
+import {
+  bytes,
+  catchReported,
+  createPorter,
+  flush,
+  note,
+} from "src/utils/porter.fixture";
 import { source } from "src/utils/source";
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 
 test("the snapshot names storages and transfers, and never a key", async () => {
   const { porter, files, control } = createPorter();
@@ -87,20 +93,8 @@ test("events tell a write's story in order, with no key", async () => {
 
 test("a listener that throws stops no other, and its error surfaces later", async () => {
   const { porter, files } = createPorter();
-  const errors: string[] = [];
+  const errors = catchReported();
   const seen: string[] = [];
-  const queueMicrotask = globalThis.queueMicrotask;
-
-  // Catches the rethrow that would otherwise reach the host's error reporting.
-  vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) =>
-    queueMicrotask(() => {
-      try {
-        callback();
-      } catch (error) {
-        errors.push(error instanceof Error ? error.message : "not an error");
-      }
-    }),
-  );
 
   porter.diagnostics.events.subscribe(() => {
     throw new Error("listener failed");
@@ -508,19 +502,7 @@ test("no snapshot or event carries a key, a file name, a metadata value, a provi
 
 test("a state or snapshot subscriber that throws stops no other, and its error surfaces later", async () => {
   const { porter, files } = createPorter();
-  const errors: string[] = [];
-  const queueMicrotask = globalThis.queueMicrotask;
-
-  vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) =>
-    queueMicrotask(() => {
-      try {
-        callback();
-      } catch (error) {
-        errors.push(error instanceof Error ? error.message : "not an error");
-      }
-    }),
-  );
-
+  const errors = catchReported();
   const transfer = files.file("note.txt").write(note(), { mode: "create" });
   let states = 0;
   let snapshots = 0;

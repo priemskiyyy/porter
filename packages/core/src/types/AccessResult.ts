@@ -3,7 +3,7 @@ import type { PorterError } from "src/utils/PorterError";
 /**
  * What `access()` answers: a URI an image or a player can load, until it
  * expires. `release` frees what the URI holds, such as an object URL; calling
- * it twice is harmless. It never rejects.
+ * it twice is harmless, and it never throws. `access()` never rejects.
  *
  * @example
  * ```ts

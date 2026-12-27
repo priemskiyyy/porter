@@ -1712,6 +1712,24 @@ export const mutants = [
     describes: "a grant that came too late kept for ever",
   },
   {
+    file: "packages/core/src/utils/internal/files/getAccessResult.ts",
+    find: "    releaseGrant(release);",
+    replace: "    release?.();",
+    describes: "a release that failed reached whoever called it",
+  },
+  {
+    file: "packages/core/src/utils/internal/files/releaseGrant.ts",
+    find: "    Promise.resolve(release?.()).catch((error: Error) => {\n      isolate(() => {\n        throw error;\n      });\n    });",
+    replace: "    release?.();",
+    describes: "a release that rejected was not reported as one that throws",
+  },
+  {
+    file: "packages/core/src/utils/internal/files/releaseGrant.ts",
+    find: "        throw error;",
+    replace: "",
+    describes: "the error of a release that rejected was swallowed",
+  },
+  {
     file: "packages/core/src/mock/createTestClock.ts",
     find: "      elapsed = Math.max(elapsed, until);",
     replace: "      elapsed = until;",
