@@ -1,6 +1,6 @@
-import { getChunkOffset } from "src/utils/getChunkOffset";
 import type { TusRequestLike } from "src/types/TusRequestLike";
 import { CREATION_METHOD, UPLOAD_LENGTH_HEADER } from "src/utils/constants/tus";
+import { getChunkOffset } from "src/utils/getChunkOffset";
 
 // The file exists once its upload completes: the creation of an empty one, or the PATCH that reaches the end.
 export const canCompleteUpload = (

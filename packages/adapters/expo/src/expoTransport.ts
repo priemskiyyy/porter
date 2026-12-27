@@ -1,5 +1,3 @@
-import { copySource } from "src/utils/copySource";
-import { getSourceFile } from "src/utils/getSourceFile";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   HttpContext,
@@ -15,13 +13,15 @@ import type {
 } from "src/types/ExpoFileSystemLike";
 import type { ExpoTransportOptions } from "src/types/ExpoTransportOptions";
 import { FILE_SCHEME } from "src/utils/constants/expo";
+import { copySource } from "src/utils/copySource";
 import { discard } from "src/utils/discard";
-import { writeBytes } from "src/utils/writeBytes";
 import { getExpoError } from "src/utils/getExpoError";
+import { getSourceFile } from "src/utils/getSourceFile";
 import { getStagingDirectory } from "src/utils/getStagingDirectory";
 import { getStagingFile } from "src/utils/getStagingFile";
 import { isFileName } from "src/utils/isFileName";
 import { isFormPartName } from "src/utils/isFormPartName";
+import { writeBytes } from "src/utils/writeBytes";
 
 const hasHeader = (headers: Record<string, string>, name: string) =>
   Object.keys(headers).some((header) => header.toLowerCase() === name);

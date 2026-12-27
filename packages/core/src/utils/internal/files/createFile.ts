@@ -1,11 +1,11 @@
-import type { ReadResult } from "src/types/ReadResult";
-import { discardAccess } from "src/utils/internal/files/discardAccess";
 import type { FileOperations } from "src/types/internal/FileOperations";
 import type { FullFile } from "src/types/internal/FullFile";
 import type { StorageBinding } from "src/types/internal/StorageBinding";
 import type { ReadOptions } from "src/types/ReadOptions";
+import type { ReadResult } from "src/types/ReadResult";
 import type { StorageOperations } from "src/types/StorageOperations";
 import { UNSUPPORTED_OPERATIONS } from "src/utils/constants/operations";
+import { discardAccess } from "src/utils/internal/files/discardAccess";
 import { getAccessResult } from "src/utils/internal/files/getAccessResult";
 import { getOperationResult } from "src/utils/internal/files/getOperationResult";
 import { getReadResult } from "src/utils/internal/files/getReadResult";

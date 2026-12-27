@@ -1,11 +1,11 @@
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
+import { createTestClock } from "src/mock/createTestClock";
 import type { WriteSession } from "src/types/WriteSession";
 import { Porter } from "src/utils/Porter";
-import { PorterError } from "src/utils/PorterError";
 import { flush, METADATA, note } from "src/utils/porter.fixture";
+import { PorterError } from "src/utils/PorterError";
 import { expect, test } from "vitest";
-import { createTestClock } from "src/mock/createTestClock";
 
 setFlagsFromString("--expose-gc");
 

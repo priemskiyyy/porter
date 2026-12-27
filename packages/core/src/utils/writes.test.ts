@@ -1,7 +1,7 @@
-import type { TransferProgress } from "src/types/TransferProgress";
 import { createTestClock } from "src/mock/createTestClock";
 import type { AdapterCommit } from "src/types/AdapterCommit";
 import type { AttemptContext } from "src/types/AttemptContext";
+import type { TransferProgress } from "src/types/TransferProgress";
 import type { TransferState } from "src/types/TransferState";
 import { Porter } from "src/utils/Porter";
 import {

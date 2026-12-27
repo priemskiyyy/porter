@@ -1,9 +1,8 @@
-import { createTestClock } from "src/mock/createTestClock";
-import { Porter } from "src/utils/Porter";
-import { PorterError } from "src/utils/PorterError";
 import { getEventListeners } from "node:events";
+import { createTestClock } from "src/mock/createTestClock";
 import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
 import type { TransferState } from "src/types/TransferState";
+import { Porter } from "src/utils/Porter";
 import {
   METADATA,
   createPorter,
@@ -11,6 +10,7 @@ import {
   flush,
   note,
 } from "src/utils/porter.fixture";
+import { PorterError } from "src/utils/PorterError";
 import { expect, test } from "vitest";
 
 const record = (

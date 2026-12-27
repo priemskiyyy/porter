@@ -1,10 +1,9 @@
+import { createMockStorage } from "src/mock/createMockStorage";
+import { createTestClock } from "src/mock/createTestClock";
 import type { AttemptContext } from "src/types/AttemptContext";
 import type { FileMetadata } from "src/types/FileMetadata";
-import { createDeferred } from "src/utils/common/createDeferred";
-import { source } from "src/utils/source";
-import { createTestClock } from "src/mock/createTestClock";
-import { createMockStorage } from "src/mock/createMockStorage";
 import type { PorterClock } from "src/types/PorterClock";
+import { createDeferred } from "src/utils/common/createDeferred";
 import { Porter } from "src/utils/Porter";
 import {
   METADATA,
@@ -14,6 +13,7 @@ import {
   note,
 } from "src/utils/porter.fixture";
 import { PorterError } from "src/utils/PorterError";
+import { source } from "src/utils/source";
 import { expect, test } from "vitest";
 
 test("a retryable failure with no effect is retried after its backoff", async () => {

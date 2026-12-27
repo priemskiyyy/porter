@@ -1,5 +1,5 @@
-import { Porter } from "src/utils/Porter";
 import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
+import { Porter } from "src/utils/Porter";
 import { bytes, createPorter, flush, note } from "src/utils/porter.fixture";
 import { source } from "src/utils/source";
 import { expect, test, vi } from "vitest";

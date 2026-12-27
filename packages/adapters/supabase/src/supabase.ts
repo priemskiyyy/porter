@@ -1,4 +1,3 @@
-import { getDownloadError } from "src/utils/getDownloadError";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
@@ -10,6 +9,7 @@ import type { SupabaseOptions } from "src/types/SupabaseOptions";
 import type { SupabaseStorage } from "src/types/SupabaseStorage";
 import type { SupabaseStorageLike } from "src/types/SupabaseStorageLike";
 import { DEFAULT_CONTENT_TYPE } from "src/utils/constants/supabase";
+import { getDownloadError } from "src/utils/getDownloadError";
 import { getExpiresIn } from "src/utils/getExpiresIn";
 import { getInfoMetadata } from "src/utils/getInfoMetadata";
 import { getObjectPath } from "src/utils/getObjectPath";

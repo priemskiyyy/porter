@@ -1,5 +1,3 @@
-import { getChunkOffset } from "src/utils/getChunkOffset";
-import { throwIfCancelled } from "src/utils/throwIfCancelled";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
@@ -12,10 +10,12 @@ import type { TusOptions } from "src/types/TusOptions";
 import type { TusStorage } from "src/types/TusStorage";
 import { canCompleteUpload } from "src/utils/canCompleteUpload";
 import { METADATA_KEY } from "src/utils/constants/tus";
+import { getChunkOffset } from "src/utils/getChunkOffset";
 import { getDefaultMetadata } from "src/utils/getDefaultMetadata";
 import { getTusError } from "src/utils/getTusError";
 import { getUploadFile } from "src/utils/getUploadFile";
 import { isRefusal } from "src/utils/isRefusal";
+import { throwIfCancelled } from "src/utils/throwIfCancelled";
 
 /**
  * Resumable uploads to a tus server over the tus-js-client your app already

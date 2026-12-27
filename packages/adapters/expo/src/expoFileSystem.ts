@@ -1,4 +1,3 @@
-import { copySource } from "src/utils/copySource";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
@@ -14,11 +13,12 @@ import type {
 import type { ExpoFileSystemOptions } from "src/types/ExpoFileSystemOptions";
 import type { ExpoFileSystemStorage } from "src/types/ExpoFileSystemStorage";
 import { DEFAULT_DIRECTORY } from "src/utils/constants/expo";
+import { copySource } from "src/utils/copySource";
 import { discard } from "src/utils/discard";
-import { writeBytes } from "src/utils/writeBytes";
 import { getExpoError } from "src/utils/getExpoError";
 import { getStagingFile } from "src/utils/getStagingFile";
 import { isFolderPath } from "src/utils/isFolderPath";
+import { writeBytes } from "src/utils/writeBytes";
 
 // A file keeps no custom metadata, and its type comes from its extension.
 const getMetadata = (file: ExpoFileLike): FileMetadata => ({

@@ -1,4 +1,3 @@
-import { mayFollowCompletion } from "src/utils/mayFollowCompletion";
 import { PorterError } from "@priemskiyyy/porter";
 import type {
   AdapterCommit,
@@ -18,6 +17,7 @@ import { getPropertiesMetadata } from "src/utils/getPropertiesMetadata";
 import { getUnlessMissing } from "src/utils/getUnlessMissing";
 import { isHeaderMetadata } from "src/utils/isHeaderMetadata";
 import { isRefusal } from "src/utils/isRefusal";
+import { mayFollowCompletion } from "src/utils/mayFollowCompletion";
 import { waitForTask } from "src/utils/waitForTask";
 
 /**
