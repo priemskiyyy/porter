@@ -25,6 +25,8 @@ const stop = porter.diagnostics.events.subscribe((event) => {
 | `transfers` | Each listed transfer's id, storage, status, attempt, progress, effect, timestamps and error code |
 | `queue`     | Attempts `running` and writes `waiting`                                                          |
 
+The snapshot can be one step behind for whoever reads it inside of a listener. `porter.transfers` tells its listeners before the snapshot is renewed, so `diagnostics.get()` in one of them can lack the transfer that just joined, or still hold the one that just left, and so can whatever that listener sets off. And a transfer that a listener of the snapshot ends in the turn it was written keeps its old status in the snapshot until the next change. The transfer itself is never behind: read `transfer.state.get()` there.
+
 ## Events
 
 | Type                 | When                                                                 |
