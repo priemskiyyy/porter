@@ -12,6 +12,15 @@ const RAW: HttpRequest = {
   headers: { "x-signed": "1" },
 };
 
+const FORM: HttpRequest = {
+  kind: "form",
+  method: "POST",
+  url: "https://uploads.example/",
+  headers: {},
+  fields: { key: "cat.jpg" },
+  file: { field: "file", name: "cat.jpg" },
+};
+
 const createContext = (
   overrides: Partial<HttpContext<"uri">> = {},
 ): HttpContext<"uri"> => ({
@@ -462,4 +471,104 @@ test("a copy the full disk cannot make fails with PROVIDER before any request, w
     ),
   ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
   expect(fake.requests).toEqual([]);
+});
+
+test.each<"rejects" | "copies nothing">(["rejects", "copies nothing"])(
+  "a file that exists and cannot be opened is refused before any request, raw or in a form, since the SDK would send it empty, where a slice %s",
+  async (slice) => {
+    const fake = createFakeBlobUtil();
+
+    fake.seedLocked(
+      "/picker/cat.jpg",
+      new TextEncoder().encode("0123456789"),
+      slice,
+    );
+
+    for (const request of [RAW, FORM]) {
+      await expect(
+        blobUtilTransport({ sdk: fake.sdk }).send(request, createContext()),
+      ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
+    }
+
+    expect(fake.requests).toEqual([]);
+    expect(fake.paths()).toEqual(["/picker/cat.jpg"]);
+  },
+);
+
+test("a file that is empty is sent empty", async () => {
+  const fake = createFakeBlobUtil();
+
+  fake.seed("/picker/cat.jpg", new Uint8Array());
+
+  expect(
+    await blobUtilTransport({ sdk: fake.sdk }).send(RAW, createContext()),
+  ).toMatchObject({ status: 200 });
+  expect(fake.requests).toHaveLength(1);
+});
+
+test("a form's content URI that cannot be read is refused before any request, since the SDK would send the part empty", async () => {
+  const fake = createFakeBlobUtil();
+
+  await expect(
+    blobUtilTransport({ sdk: fake.sdk }).send(
+      FORM,
+      createContext({ source: source.uri("content://media/gone") }),
+    ),
+  ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
+  expect(fake.requests).toEqual([]);
+});
+
+test.each<"rejects" | "copies nothing">(["rejects", "copies nothing"])(
+  "a device with no room for one byte still sends a file that can be read, raw or in a form, where a slice %s",
+  async (slice) => {
+    const fake = createFakeBlobUtil();
+
+    fake.seed("/picker/cat.jpg", new TextEncoder().encode("0123456789"));
+    fake.seed("content://media/42", new TextEncoder().encode("0123456789"));
+    fake.fill(slice);
+
+    for (const [request, uri] of [
+      [RAW, "/picker/cat.jpg"],
+      [FORM, "/picker/cat.jpg"],
+      [FORM, "content://media/42"],
+    ] satisfies [HttpRequest, string][]) {
+      expect(
+        await blobUtilTransport({ sdk: fake.sdk }).send(
+          request,
+          createContext({ source: source.uri(uri) }),
+        ),
+      ).toMatchObject({ status: 200 });
+    }
+
+    expect(
+      fake.requests.map(({ bytes }) => new TextDecoder().decode(bytes)),
+    ).toEqual(["0123456789", "0123456789", "0123456789"]);
+    expect(fake.paths()).toEqual(["/picker/cat.jpg", "content://media/42"]);
+  },
+);
+
+test("a form's content URI of one byte is sent", async () => {
+  const fake = createFakeBlobUtil();
+
+  fake.seed("content://media/42", new Uint8Array([7]));
+  await blobUtilTransport({ sdk: fake.sdk }).send(
+    FORM,
+    createContext({ source: source.uri("content://media/42") }),
+  );
+
+  expect(fake.requests[0]?.bytes).toEqual(new Uint8Array([7]));
+});
+
+test("a form's content URI is sent from where it is, without a copy of the file, which would need the room twice", async () => {
+  const fake = createFakeBlobUtil();
+
+  fake.seed("content://media/42", new TextEncoder().encode("0123456789"));
+  await blobUtilTransport({ sdk: fake.sdk }).send(
+    FORM,
+    createContext({ source: source.uri("content://media/42") }),
+  );
+
+  expect(new TextDecoder().decode(fake.requests[0]?.bytes)).toBe("0123456789");
+  expect(fake.paths()).toEqual(["content://media/42"]);
+  expect(fake.calls.filter((call) => call.startsWith("cp:"))).toEqual([]);
 });

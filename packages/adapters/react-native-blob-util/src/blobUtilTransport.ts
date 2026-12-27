@@ -14,8 +14,10 @@ import { HTTP_URL, PLAIN_PATH } from "src/utils/constants/blobUtil";
 import { discard } from "src/utils/discard";
 import { getBlobUtilError } from "src/utils/getBlobUtilError";
 import { getSourcePath } from "src/utils/getSourcePath";
+import { getSourceSize } from "src/utils/getSourceSize";
 import { getStagingPath } from "src/utils/getStagingPath";
 import { isFormPartName } from "src/utils/isFormPartName";
+import { refuseUnreadable } from "src/utils/refuseUnreadable";
 
 const hasHeader = (headers: Record<string, string>, name: string) =>
   Object.keys(headers).some((header) => header.toLowerCase() === name);
@@ -198,17 +200,24 @@ export const blobUtilTransport = ({
       }
 
       const path = await getSourcePath(sdk, source.uri);
+      const staged = getStagingPath(sdk, clock.random);
 
       // A form part reads its path as it is; a raw body's path is re-parsed as a URL on iOS.
       if (
         range === null &&
         (request.kind === "form" || PLAIN_PATH.test(path))
       ) {
+        const size = await getSourceSize(sdk, path, source);
+
+        // An empty file is sent as it is.
+        if (size !== 0) {
+          await refuseUnreadable(sdk, path, staged);
+        }
+
         return sendFile(sdk, request, path, context);
       }
 
       // A request sends a whole file, so a range, and a path the SDK could read wrongly, go from a copy in the cache folder.
-      const staged = getStagingPath(sdk, clock.random);
 
       try {
         await stage(sdk, path, staged, range);
