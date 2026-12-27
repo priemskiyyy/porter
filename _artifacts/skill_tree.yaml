@@ -1,0 +1,39 @@
+library:
+  name: porter-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: porter-transfers
+    slug: porter-transfers
+    domain: transfers
+    package: packages/core
+    path: skills/porter-transfers/SKILL.md
+    description: "Use when an app uploads, writes or reads files with @priemskiyyy/porter: creating the Porter and its storages, choosing create or upsert, showing progress and the outcome of a transfer, telling a user whether a file was saved after a failure or a cancel, retrying, confirming an upload with your backend, uploading a file URI from React Native, or testing any of it. Not for writing an adapter for a provider Porter has no package for (write-adapter)."
+    sources:
+      - "src/utils/Porter.ts"
+      - "src/utils/internal/transfers/TransferExecution.ts"
+      - "src/types/TransferState.ts"
+      - "priemskiyyy/porter:docs/mental-model.md"
+      - "priemskiyyy/porter:docs/transfers.md"
+      - "priemskiyyy/porter:docs/retries-and-cancellation.md"
+      - "priemskiyyy/porter:docs/reads.md"
+      - "priemskiyyy/porter:docs/testing.md"
+    requires: []
+    purpose: "Teach how to keep the three facts of an upload apart, sent, stored and confirmed, so an app never says that a file is saved, or lost, when nobody knows."
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description: "Use when connecting a storage provider, an upload API or an HTTP client that @priemskiyyy/porter has no package for: writing a storage adapter over an SDK or a backend, writing an HttpTransport, deciding what effect to report, which modes to list and what to retry, and proving it with the conformance suites. Not for using the shipped adapters (porter-transfers)."
+    sources:
+      - "src/types/StorageAdapter.ts"
+      - "src/types/WriteOperation.ts"
+      - "src/types/AttemptContext.ts"
+      - "src/testing/testStorageAdapter.ts"
+      - "priemskiyyy/porter:docs/writing-an-adapter.md"
+      - "priemskiyyy/porter:docs/testing.md"
+    requires:
+      - porter-transfers
+    purpose: "Teach the rules that keep an adapter honest: effects reported before the bytes leave, no mode the provider does not enforce, no commit without an answer, and conformance suites that prove it."

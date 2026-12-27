@@ -19,6 +19,7 @@
 - Progress keeps a known total, never reports more sent than the total, and nothing that arrives after the commit changes it. A state keeps its identity until something changes, and a transfer that the application's clock ends stays ended.
 - A grant that arrives after its `access` ended is released, a read that Porter refused for its size is reported to the diagnostics, and a text longer than a string can be answers `failed`.
 - `clock.random` is called on the clock, `createTestClock` never goes back, and `testHttpTransport` judges the progress it saw after the send, so a transport that swallows an error of `progress` no longer passes.
+- Ships two [Intent](https://tanstack.com/intent) skills for coding agents: `porter-transfers` and `write-adapter`.
 
 ## @priemskiyyy/porter-react 0.1.0 - Unreleased
 

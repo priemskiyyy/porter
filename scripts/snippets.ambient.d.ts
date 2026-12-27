@@ -8,6 +8,7 @@ import type {
   Porter,
   StorageAdapter,
   StorageOperations,
+  TerminalTransferState,
   Transfer,
   WriteMode,
 } from "@priemskiyyy/porter";
@@ -88,6 +89,16 @@ declare global {
   }>;
   /** A transfer a write returned. */
   const transfer: Transfer;
+  /** How a transfer ended. */
+  const outcome: TerminalTransferState;
+  /** Ids of the application's own, which make safe keys. */
+  const albumId: string;
+  const photoId: string;
+  /** The SDK and the adapter that a skill writes, and the fake it is tested with. */
+  type BucketLike = object;
+  const bucket: (
+    sdk: BucketLike,
+  ) => StorageAdapter<object | null, StorageOperations>;
   /** The adapter a page is writing. */
   const notes: () => StorageAdapter<object | null, StorageOperations>;
   /** The signed-in session, with its bearer token. */

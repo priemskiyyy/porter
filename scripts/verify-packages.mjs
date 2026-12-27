@@ -189,6 +189,11 @@ const getTarballProblems = ({ manifest }, files) => {
   const packed = new Set(files);
   const notices = manifest.files?.includes(NOTICE) ? [NOTICE] : [];
 
+  // Named one by one in `files`, so nothing else of the folder travels along.
+  const skills = (manifest.files ?? [])
+    .filter((entry) => entry.startsWith("skills/"))
+    .map((entry) => `${entry}/SKILL.md`);
+
   const targets = Object.values(manifest.exports ?? {}).flatMap((target) =>
     Object.values(target).map((file) => file.replace(/^\.\//, "")),
   );
@@ -199,6 +204,7 @@ const getTarballProblems = ({ manifest }, files) => {
       NOTICE_PACKAGES.includes(manifest.name) && !packed.has(NOTICE),
       `packs no ${NOTICE}, though its bundle carries third-party code`,
     ],
+    ...skills.map((file) => [!packed.has(file), `packs no ${file}`]),
     ...targets.map((target) => [
       !packed.has(target),
       `packs no ${target}, which its exports point at`,
@@ -206,6 +212,7 @@ const getTarballProblems = ({ manifest }, files) => {
     ...files.map((file) => [
       !PACKED.includes(file) &&
         !notices.includes(file) &&
+        !skills.includes(file) &&
         !file.startsWith("dist/"),
       `packs ${file}, which is for this repository only`,
     ]),

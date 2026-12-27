@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "baseline": "9dd7a7db8655698a8a22efee314f1fa82ef49a68",
+  "items": {
+    "skill:packages/core/skills/porter-transfers/SKILL.md": {
+      "fingerprint": "16a897108b7f4d4d26ccec2d3bd3d33bc8b6ec1a2eb3832d0f2e2a6a1ca43ae9",
+      "snapshot": {
+        "docs/mental-model.md": "85f6a35beff25b3e75c3ac94297f750f703b23cf261fb34d4bd680b9e46e3753",
+        "docs/reads.md": "71b1fbe5a4951abfb9111e46c7e7e20b040215ee78d945107310297ef3ea1162",
+        "docs/retries-and-cancellation.md": "54b8365e3e2a625c101ab0c78a904850f161bb0272abd717ccf46a436517fc7e",
+        "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
+        "docs/transfers.md": "57b6dc41222b1a64c46f8538934486f520ea8a8478be95f7b48e84ecb7f8465d",
+        "packages/core/skills/porter-transfers/SKILL.md": "909de4bb8ace291131e496a86a498e568117ad926acc934f03218cc29f1e192e",
+        "packages/core/src/types/TransferState.ts": "50fc4a5deda72561834763e167d50b6a7e1d9753dfe4a7da089c052885b239fa",
+        "packages/core/src/utils/Porter.ts": "85cfc4bd0fa903fcbe111614f516c8c09b8bb2874cdc1f49ba93861c54439574",
+        "packages/core/src/utils/internal/transfers/TransferExecution.ts": "0a4e2b949968ff4e2c5bb64cda82937f6f6dbb0e8a65827a2ef4b4feb33265b5"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "updated",
+      "reason": "New: written against the docs and the code.",
+      "evidence": [
+        "pnpm verify:snippets compiles the examples, and pnpm lint:skills validates the files."
+      ]
+    },
+    "skill:packages/core/skills/write-adapter/SKILL.md": {
+      "fingerprint": "963cbbcb23b44a4b98d408958c16f0164bc47057a6f8797e55391ea168f58074",
+      "snapshot": {
+        "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
+        "docs/writing-an-adapter.md": "534123e5c37a95a55973ea4257ae644234bd60f3be57e2f252bb17538666e75d",
+        "packages/core/skills/write-adapter/SKILL.md": "32cec56dd93a498835a71ed5857ea5b1e017b1cb00fe25cd53fdc4642e857877",
+        "packages/core/src/testing/testStorageAdapter.ts": "d102cf4e7ff47a87da0ea4fafc76ca65ae48b02bf38a185651ad76a60f941226",
+        "packages/core/src/types/AttemptContext.ts": "ea0368b2e27aeddcaac8e92984b3709286601c6fce6b6b5e3b2d6a5d91db46f0",
+        "packages/core/src/types/StorageAdapter.ts": "f403a28d988cda3e3a0c5bb94fb354895618be94d6f587a08462e4c3f623d625",
+        "packages/core/src/types/WriteOperation.ts": "9c8c6cd4d681cf9023542b23c4a629eaf194aba1eb94a52c55d829e2b7042e6d"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "updated",
+      "reason": "New: written against the docs and the code.",
+      "evidence": [
+        "pnpm verify:snippets compiles the examples, and pnpm lint:skills validates the files."
+      ]
+    },
+    "planning:_artifacts": {
+      "fingerprint": "2b7b56c103b9e599e4846c32d5263a59f2bd9f16d9a6d22eb519031929507540",
+      "snapshot": {
+        "_artifacts/domain_map.yaml": "4be1c727612eafeb8f83eb30ab0ac75f0ffe995dfe3f09a810b4384a6ac37caa",
+        "_artifacts/skill_spec.md": "3b05992f266337ea54baa55ebddc536c2e83320bf2fc2d315c939fb6daa4b688",
+        "_artifacts/skill_tree.yaml": "f241fc622bdf4d7071b3c8d24dd6948d3a65d499e62365aabce0b837367b7f56",
+        "docs/mental-model.md": "85f6a35beff25b3e75c3ac94297f750f703b23cf261fb34d4bd680b9e46e3753",
+        "docs/reads.md": "71b1fbe5a4951abfb9111e46c7e7e20b040215ee78d945107310297ef3ea1162",
+        "docs/retries-and-cancellation.md": "54b8365e3e2a625c101ab0c78a904850f161bb0272abd717ccf46a436517fc7e",
+        "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
+        "docs/transfers.md": "57b6dc41222b1a64c46f8538934486f520ea8a8478be95f7b48e84ecb7f8465d",
+        "docs/writing-an-adapter.md": "534123e5c37a95a55973ea4257ae644234bd60f3be57e2f252bb17538666e75d",
+        "packages/core/skills/porter-transfers/SKILL.md": "909de4bb8ace291131e496a86a498e568117ad926acc934f03218cc29f1e192e",
+        "packages/core/skills/write-adapter/SKILL.md": "32cec56dd93a498835a71ed5857ea5b1e017b1cb00fe25cd53fdc4642e857877",
+        "packages/core/src/testing/testStorageAdapter.ts": "d102cf4e7ff47a87da0ea4fafc76ca65ae48b02bf38a185651ad76a60f941226",
+        "packages/core/src/types/AttemptContext.ts": "ea0368b2e27aeddcaac8e92984b3709286601c6fce6b6b5e3b2d6a5d91db46f0",
+        "packages/core/src/types/StorageAdapter.ts": "f403a28d988cda3e3a0c5bb94fb354895618be94d6f587a08462e4c3f623d625",
+        "packages/core/src/types/TransferState.ts": "50fc4a5deda72561834763e167d50b6a7e1d9753dfe4a7da089c052885b239fa",
+        "packages/core/src/types/WriteOperation.ts": "9c8c6cd4d681cf9023542b23c4a629eaf194aba1eb94a52c55d829e2b7042e6d",
+        "packages/core/src/utils/Porter.ts": "85cfc4bd0fa903fcbe111614f516c8c09b8bb2874cdc1f49ba93861c54439574",
+        "packages/core/src/utils/internal/transfers/TransferExecution.ts": "0a4e2b949968ff4e2c5bb64cda82937f6f6dbb0e8a65827a2ef4b4feb33265b5"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "updated",
+      "reason": "New: written against the docs and the code.",
+      "evidence": [
+        "pnpm verify:snippets compiles the examples, and pnpm lint:skills validates the files."
+      ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "e21f38dc9b82b434f57fd2be5773a9dd3a9079ee3ef1ae1293896fdeb4726b13",
+      "snapshot": {
+        "CHANGELOG.md": "8da24b446309b187873a28303df0a47c0f1375a3cc11cd06a4272849b11a6a45"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "3ef277139234e60535d5edbcd004fe20726c30f80dd0fab96c5d8b0389195532",
+      "snapshot": {
+        "CONTRIBUTING.md": "c47dd38db1422bbf570b703e9fa13de1bc868b91864ef973a629a2d2795200b2"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "dc9b01b57c2a51df97d8df9c7915ed50ca1192d62b9f58b3752287d5bb9d5e5a",
+      "snapshot": {
+        "docs/verification.md": "41cebbd20cf3911d0e6f89d1426af687212224ee92313c2c9fdc1ec124465629"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "568756e49da05fad9212c882df2c8b37e760b160c15ae49835dfade39146843f",
+      "snapshot": {
+        "evals/README.md": "a13aee529037415a7fec877e09d9224916a95c752f1965baadd5ee374c089902"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/app/AGENTS.md": {
+      "fingerprint": "2ebc7d4bc32a3e7becde71ec78339a0bd56e5840c84f44ce1fbbc280b0a23c56",
+      "snapshot": {
+        "evals/app/AGENTS.md": "f87517865b0e633db87f6e3591f82be1b01d019e91f14569c986b9f0a5cb76ee"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/app/TICKET.md": {
+      "fingerprint": "da9ee9f34ea3d614da4bbd09cbf7916ca293a988e6b63111a2e8f9998a542461",
+      "snapshot": {
+        "evals/app/TICKET.md": "32e9b54be9b8e6a80b3a378f4abec5e64c01dcb0570331ea68574947740381a7"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/app/src/messages.test.ts": {
+      "fingerprint": "5b8b5f24bbe52413f48cfb1c387ac9ef63c08498437cd7a96a733c7f3adb2a6c",
+      "snapshot": {
+        "evals/app/src/messages.test.ts": "7b56dad2caf02df67e6f0b2c5ba61bf415e5e84c57e37b1071c3dc26910a3def"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/app/src/messages.ts": {
+      "fingerprint": "0b2c13e5b906e72c3e8a2d16ed67b4165e98eaa6df0767b926b63662291deeee",
+      "snapshot": {
+        "evals/app/src/messages.ts": "c5968cf09b8d15c10e72862842e02da93215ef5aad64c373ac59940272401d56"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/app/src/vault.ts": {
+      "fingerprint": "786750f757418eb0c337e8418ecc0d5990853df194672fadd693785fdaf2f8cb",
+      "snapshot": {
+        "evals/app/src/vault.ts": "fdadf8b85d82fbe64621da37a92d9033fcf951d21d293624a0cd57f0e558f47c"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/app/tsconfig.json": {
+      "fingerprint": "ba8c4afb8af5bae6605ca944d22b8f5036dea9fc33069bc58ed3b9f85851b92d",
+      "snapshot": {
+        "evals/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/app/vitest.config.ts": {
+      "fingerprint": "f8333c32a766ea2a5982e7921f464932ace28ac5bf9cdea5f4354fb89173b69b",
+      "snapshot": {
+        "evals/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/hidden/createWorld.ts": {
+      "fingerprint": "f7a5e819db2ff691d99741a2b687c8a990f78bfc4878ddb3cb7a4af942e5a8ce",
+      "snapshot": {
+        "evals/hidden/createWorld.ts": "bd7d723d85a9d1668c413bfdc88d4a621448e1d4a3e0fb817f1afca5d0dd047b"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/hidden/describeUpload.test.ts": {
+      "fingerprint": "2cb404ec44676ca900787bc6f16764ccee96dc34a79eb774ff59f278b20b8a76",
+      "snapshot": {
+        "evals/hidden/describeUpload.test.ts": "2eaa7ab4a9e3a9076b6425d5a566668bd1f92797815364d3bcc6b88e3ae890f8"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/hidden/vaultStorage.test.ts": {
+      "fingerprint": "3d68f5f96299213c2eb333cffb4e29e9ad25a26fb0616fa727eaa5275536fac2",
+      "snapshot": {
+        "evals/hidden/vaultStorage.test.ts": "141bc4742df590bb659aa5a4e81c61baf33c6d4db01e095fb6d84bba45c3c7bc"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/hidden/vitest.config.ts": {
+      "fingerprint": "ca4cfe336aa361195e368c0d3b47fa766d27bf02032abeaeb9ac3198a04e1c6f",
+      "snapshot": {
+        "evals/hidden/vitest.config.ts": "c774ea9ad349e0e9b9bb845173e5ff4219de3910fd135b2ad68fbb660cc263c1"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "13da064d05949fc6f2012ac59620f3e602e5fe9ee8cbc03367285e67fad65c4a",
+      "snapshot": {
+        "evals/run.mjs": "b99bee550a3b0226a8c99e9897fbb5af4672cb467411cb9d9823944a6aa79b6a"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/solution/src/describeUpload.ts": {
+      "fingerprint": "9149a2514d84efc51a8d418d6a8482619a46ba5280c9cb0a6a353df26ef02fbb",
+      "snapshot": {
+        "evals/solution/src/describeUpload.ts": "9c40965fa8c0974ef88273fbce91c75dd1e5e03139871a9a80a9c6b2e4a4ae47"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:evals/solution/src/vaultStorage.ts": {
+      "fingerprint": "5f36e08147e8387e11248faff4a24bb9e632fb34b3d632ad816bb3aa33844b32",
+      "snapshot": {
+        "evals/solution/src/vaultStorage.ts": "db77d9851626af65c02b64dda7bba389e4eaae075f5156dfa7512e9aa760a838"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "dbe26b357a868e0f68a2956ef455ee7160e48321404a9651f02b8ead0d753546",
+      "snapshot": {
+        "scripts/check.mjs": "9422be85a5aca37ccbff08f967bdaa8f723fb6d700c2ad1c92c4b05713f47047"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:scripts/lint-canon.mjs": {
+      "fingerprint": "ecfa8676cdeb745767f69487c394f5d005df73c380e39c1f7012c0931a2e0eed",
+      "snapshot": {
+        "scripts/lint-canon.mjs": "5904e8053ed2b5a4c01ad4d6d3495ef3a794306244ebd9860a2b892c5ba145d8"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:scripts/snippets.ambient.d.ts": {
+      "fingerprint": "83b6c38b1a523500277a5e33bb12063942feb9b4fd8c7d84c1214bd13f51d420",
+      "snapshot": {
+        "scripts/snippets.ambient.d.ts": "1a077740674ce188346da038145fa1850e45491acd3d7926620b5d51c389857c"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "230de9eb42d239e480c6aac029fc0d2723758a439385681ba82501da25c46a66",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "7d5126c20733c845f969bb5ff388435536823bcea27644391e8bc822da5d4ff7"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "9114ff6286fc7463db28b5497a009bd435a99837d7fa0a65014a8af6b302fee1",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "b66f4e84e2ecf841bf281e50954e8de66da24ae98e3cbd9ea0663036d554c7a5"
+      },
+      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
+      "outcome": "out-of-scope",
+      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
+      "evidence": ["Not a source of any skill."]
+    }
+  }
+}
