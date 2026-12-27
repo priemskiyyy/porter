@@ -947,3 +947,41 @@ test.each<[string, number, DestinationEffect]>([
     expect(outcome).toMatchObject({ status: "failed", effect });
   },
 );
+
+test("a multipart upload that reported its parts and fails before the last one stored nothing, whatever its error is named", async () => {
+  const { photos } = createPorter({
+    answers: [{ error: createStorageError("403", 403), after: 1 }],
+  });
+
+  expect(
+    await photos
+      .file("big.bin")
+      .write(source.bytes(new Uint8Array(30 * MIB)), { mode: "create" }).result,
+  ).toMatchObject({ status: "failed", effect: "none" });
+});
+
+test("a single PutObject without progress events that is refused stored nothing, whatever its error is named", async () => {
+  const fake = createFakeAmplifyStorage({
+    answers: [{ error: createStorageError("403", 403) }],
+  });
+
+  const outcome = await new Porter({
+    storages: {
+      photos: amplify({
+        sdk: {
+          ...fake.sdk,
+          uploadData: (input) =>
+            fake.sdk.uploadData({
+              ...input,
+              options: { ...input.options, onProgress: () => {} },
+            }),
+        },
+      }),
+    },
+  })
+    .storage("photos")
+    .file("cat.jpg")
+    .write(photo(), { mode: "create" }).result;
+
+  expect(outcome).toMatchObject({ status: "failed", effect: "none" });
+});

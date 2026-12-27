@@ -990,3 +990,22 @@ test("errors that were on screen are not new when the panel is mounted again, wh
   expect(getLauncherName()).toBe("Open Porter devtools");
   devtools.unmount();
 });
+
+test("errors that came while the panel was closed are still new after it is taken away and mounted again", async () => {
+  const { porter, control } = createPorter();
+  const { devtools, view, host } = mountDevtools({ porter });
+
+  control.script({ outcome: "fail", code: "UNAUTHORIZED" });
+  await porter
+    .storage("uploads")
+    .file("cat.jpg")
+    .write(photo(), { mode: "upsert" }).result;
+  await flush();
+  devtools.unmount();
+  devtools.mount(host);
+
+  expect(
+    view().getByRole("button", { name: "Open Porter devtools, 2 new errors" }),
+  ).toBeTruthy();
+  devtools.unmount();
+});

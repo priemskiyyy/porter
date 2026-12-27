@@ -15,13 +15,12 @@ export const useObservableValue = <TValue>(
     watch(
       observable,
       (current) => {
-        snapshot.value = current.get();
         onWatcherCleanup(
           current.subscribe(() => {
             snapshot.value = current.get();
           }),
         );
-        // Showing the value may have changed it, before anybody listened.
+        // Read once somebody listens: showing the value may change it.
         snapshot.value = current.get();
       },
       { immediate: true, flush: "sync" },

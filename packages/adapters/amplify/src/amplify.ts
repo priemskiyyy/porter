@@ -140,8 +140,8 @@ export const amplify = <TSdk extends AmplifyStorageLike>({
       // Parts leave no object behind, and once they are all sent an error
       // may come from CompleteMultipartUpload or the HEAD after it. The SDK's
       // fetch handler reports no progress, so there only the error can tell.
-      const isAfterParts =
-        sent || (multipart && !started && mayFollowCompletion(thrown));
+      // Where the first part was reported, the effect is `none` already.
+      const isAfterParts = sent || (multipart && mayFollowCompletion(thrown));
 
       if (!isAfterParts && isRefusal(thrown, error)) {
         effect("none");
