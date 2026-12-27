@@ -12,5 +12,6 @@ import type { PorterClock } from "src/types/PorterClock";
  */
 export type OperationContext = {
   signal: AbortSignal;
+  /** The Porter's clock. Each method works without it, and it is another object than the one passed to `new Porter`. */
   clock: PorterClock;
 };

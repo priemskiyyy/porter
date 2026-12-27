@@ -1594,22 +1594,10 @@ export const mutants = [
     describes: "an ended transfer kept the file its confirmation closed over",
   },
   {
-    file: "packages/adapters/expo/src/expoFileSystem.ts",
-    find: "() => clock.random()",
-    replace: "clock.random",
-    describes: "an Expo write called the clock's random without its clock",
-  },
-  {
     file: "packages/adapters/expo/src/expoTransport.ts",
     find: "() => clock.random()",
     replace: "clock.random",
     describes: "an Expo upload called the clock's random without its clock",
-  },
-  {
-    file: "packages/adapters/react-native-blob-util/src/blobUtilFileSystem.ts",
-    find: "() => clock.random()",
-    replace: "clock.random",
-    describes: "a blob-util write called the clock's random without its clock",
   },
   {
     file: "packages/adapters/react-native-blob-util/src/blobUtilTransport.ts",
@@ -1618,10 +1606,34 @@ export const mutants = [
     describes: "a blob-util upload called the clock's random without its clock",
   },
   {
-    file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",
-    find: "() => clock.random()",
-    replace: "clock.random",
-    describes: "the clock's random called without its clock",
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "now: () => clock.now(),",
+    replace: "now: clock.now,",
+    describes: "an adapter got the clock's now without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "monotonic: () => clock.monotonic(),",
+    replace: "monotonic: clock.monotonic,",
+    describes: "an adapter got the clock's monotonic without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "setTimer: (callback: () => void, delay: number) =>\n      clock.setTimer(callback, delay),",
+    replace: "setTimer: clock.setTimer,",
+    describes: "an adapter got the clock's setTimer without its clock",
+  },
+  {
+    file: "packages/core/src/utils/internal/clock/bindClock.ts",
+    find: "random: () => clock.random(),",
+    replace: "random: clock.random,",
+    describes: "an adapter got the clock's random without its clock",
+  },
+  {
+    file: "packages/core/src/utils/Porter.ts",
+    find: "bindClock(clock)",
+    replace: "clock",
+    describes: "an adapter got the application's own clock",
   },
   {
     file: "packages/core/src/utils/internal/transfers/TransferExecution.ts",

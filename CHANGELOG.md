@@ -18,7 +18,7 @@
 - A write gives its slot back in the same turn that tells how it ended, so a listener that writes again is no longer refused with `QUEUE_FULL`. A transfer that ended drops its source also when it had a confirmation.
 - Progress keeps a known total, never reports more sent than the total, and nothing that arrives after the commit changes it. A state keeps its identity until something changes, and a transfer that the application's clock ends stays ended.
 - A grant that arrives after its `access` ended is released, a read that Porter refused for its size is reported to the diagnostics, and a text longer than a string can be answers `failed`.
-- `clock.random` is called on the clock, `createTestClock` never goes back, and `testHttpTransport` judges the progress it saw after the send, so a transport that swallows an error of `progress` no longer passes.
+- The clock can be a class, and an adapter can call each method of `context.clock` without its object. `context.clock` is therefore another object than the one passed in. `createTestClock` never goes back, and `testHttpTransport` judges the progress it saw after the send, so a transport that swallows an error of `progress` no longer passes.
 - Ships two [Intent](https://tanstack.com/intent) skills for coding agents: `porter-transfers` and `write-adapter`.
 
 ## @priemskiyyy/porter-react 0.1.0 - Unreleased
