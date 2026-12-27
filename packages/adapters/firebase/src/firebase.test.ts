@@ -488,3 +488,39 @@ test("constructing the storage calls nothing on the SDK", () => {
 
   expect(fake.calls).toEqual([]);
 });
+
+test.each<[string, number, number, DestinationEffect]>([
+  ["at once", 256 * 1024, 0, "none"],
+  ["before the SDK sends anything again", 256 * 1024, 1_999, "none"],
+  ["when the SDK may have sent it twice", 256 * 1024, 2_000, "unknown"],
+  ["late, for a file that goes in chunks", 256 * 1024 + 1, 2_000, "none"],
+])(
+  "a refusal of a small file that comes %s keeps the effect true",
+  async (_when, size, waited, effect) => {
+    const fake = createFakeFirebaseStorage({
+      answers: [{ code: "storage/unauthorized" }],
+    });
+
+    const clock = createTestClock();
+
+    const transfer = new Porter({
+      storages: { photos: firebase({ sdk: fake.sdk, storage: fake.storage }) },
+      clock,
+    })
+      .storage("photos")
+      .file("cat.jpg")
+      .write(source.bytes(new Uint8Array(size)), { mode: "upsert" });
+
+    transfer.state.subscribe(() => {
+      if (transfer.state.get().effect === "unknown") {
+        clock.advance(waited - clock.monotonic());
+      }
+    });
+
+    expect(await transfer.result).toMatchObject({
+      status: "failed",
+      effect,
+      error: { code: "UNAUTHORIZED" },
+    });
+  },
+);

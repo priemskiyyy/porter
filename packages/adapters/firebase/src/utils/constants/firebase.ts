@@ -37,3 +37,9 @@ export const REFUSED_ERRORS = Object.freeze([
   "storage/quota-exceeded",
   "storage/invalid-argument",
 ]);
+
+/** The most bytes the SDK sends in one request; a larger file goes in chunks, after a request that stores nothing. */
+export const ONE_REQUEST_SIZE = 262_144;
+
+/** The least milliseconds the SDK waits before it sends a request again: its backoff starts at two seconds in every version the peer range admits so far, 12.0.0 to 12.19.0. */
+export const MINIMUM_RESEND_WAIT = 2_000;
