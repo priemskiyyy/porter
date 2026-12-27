@@ -38,6 +38,8 @@ differ, `CONTRIBUTING.md` wins.
 - Watch a new test fail before you trust it. When the implementation came
   first, break it on purpose. A mistake worth remembering goes into
   `scripts/mutants.mjs`.
+- `packages/core/src/laws` plays the promises of the docs against a server that
+  keeps its own truth. Run `pnpm attack orders` after a change of the core.
 - Before you call something a fix, ask what it takes away: while the server
   stays broken, when a listener writes again at every failure, and with two
   writes at once. Count the requests and the bytes.

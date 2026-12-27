@@ -79,3 +79,27 @@ jobs:
       # where a wrong answer is silent are mutated instead.
       - name: Mutation tests
         run: pnpm test:mutation
+
+  # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    name: packages-attack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # Tear runs under Bun, which the runner does not have.
+      - name: Install Bun
+        run: npm install --global bun@1.4.5
+
+      - name: Attack Porter
+        run: pnpm attack orders stories races
+        env:
+          PORTER_DEPTH: "2"
+          PORTER_RUNS: "1000"
+          ORACLE_RUNS_MULTIPLIER: "5"

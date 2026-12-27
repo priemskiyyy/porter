@@ -72,6 +72,10 @@ Its `package.json` has no `dependencies`: the core is a peer at `>=0.1.0-0 <0.2.
 
 A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red, or add a mistake to `scripts/mutants.mjs`. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so it sits on the line where the error is reported, and a negative case counts only when the whole file compiles. Never assert through a call that returns `any` (`Reflect.apply`, `JSON.parse`); call directly with `@ts-expect-error <reason>`. A fake that does not implement the behavior under test makes that test vacuous. Device tests are separate evidence and are never replaced by a fake.
 
+`packages/core/src/laws` holds the promises of the docs as laws, each with its page, over a server that keeps its own truth. `orders.test.ts` plays every short order against them, also with one thing more inside of each callback; `races.tear.ts` plays long random ones and shortens what fails, and needs [Bun](https://bun.sh); `retries.oracle.property.test.ts` compares one write with the page about retries, written as one loop. A law comes from the docs and never from the code, and it has to fail on a planted mistake before it counts. When a law breaks, play the shortest story by hand first: the world may be wrong, and not Porter.
+
+`pnpm attack` runs all of it at length together with the mutation tests, and `nightly.yml` runs the same command every night. `pnpm attack orders` runs one part, and a race that broke prints the seed that plays it again.
+
 ## Documentation
 
 Every page on the VitePress site has a frontmatter `description`, one `h1`, relative links and snippets that compile. No em dashes, no agent names and no generated-by footers anywhere in the repository, including commit messages and changelog entries.

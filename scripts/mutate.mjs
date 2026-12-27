@@ -104,8 +104,9 @@ const run = (project, number, patience) =>
         "--outputFile",
         report,
         // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
+        // And the laws play thousands of stories, so a fixed test of its own is quicker and says more.
         "--exclude",
-        "**/*.oracle.property.test.ts",
+        "**/laws/**",
         // One red test has noticed it.
         "--bail",
         "1",
