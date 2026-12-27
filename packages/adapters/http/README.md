@@ -86,7 +86,23 @@ export const photos = {
 | no response                                                                     | `NETWORK`                 | `unknown` |
 | the transport failed before sending, with any code but `NETWORK` or `CANCELLED` | its code                  | `none`    |
 
-A failed `complete` after the provider kept the file retries only the confirmation.
+When `complete` fails, the provider has kept the file: the effect stays `committed`, and only the confirmation is retried, never the upload. Porter retries it when it throws a `PorterError` with `NETWORK`, `RATE_LIMITED` or `UNAVAILABLE`. Any other error, also the `TypeError` of a `fetch` without a connection, fails as `PROVIDER` at once. Map what a later attempt can get past:
+
+```ts
+import { PorterError } from "@priemskiyyy/porter";
+import type { HttpUploadReceipt } from "@priemskiyyy/porter-http";
+
+export const complete = async (
+  receipt: HttpUploadReceipt,
+  { signal }: { signal: AbortSignal },
+) => {
+  try {
+    return await api.uploads.confirm(receipt, { signal });
+  } catch {
+    throw new PorterError({ code: "UNAVAILABLE" });
+  }
+};
+```
 
 ## What Porter does not normalize
 

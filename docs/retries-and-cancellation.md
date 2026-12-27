@@ -18,7 +18,7 @@ The wait is full-jitter exponential backoff: anywhere from zero up to a step tha
 
 ## An attempt after a commit
 
-Once the provider committed the file, Porter never asks the adapter to send it again: a failed confirmation by your backend is retried on its own, as an attempt that only confirms.
+Once the provider committed the file, Porter never asks the adapter to send it again: a failed confirmation by your backend is retried on its own, as an attempt that only confirms. The first two rules above hold for it too: the confirmation has to throw a `PorterError` with `NETWORK`, `RATE_LIMITED` or `UNAVAILABLE`. Any other error, a plain `Error` of your API client included, is a `PROVIDER` failure and ends the transfer `failed` with effect `committed`.
 
 ## Cancelling
 
