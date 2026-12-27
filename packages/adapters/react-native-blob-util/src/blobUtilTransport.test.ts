@@ -632,3 +632,25 @@ test("a form's progress for a content URI ends at the size its source states, an
     [310, 310],
   ]);
 });
+
+test("an answer that comes before the SDK knows its headers is answered by its status, never NETWORK", async () => {
+  const fake = createSeededFake({
+    answer: () => ({ status: 201, headers: { ETag: "v1" }, body: "stored" }),
+  });
+
+  fake.answerEarly("iOS");
+
+  expect(
+    await blobUtilTransport({ sdk: fake.sdk }).send(RAW, createContext()),
+  ).toEqual({ status: 201, headers: {}, body: "stored" });
+});
+
+test("an answer that comes before the SDK knows even its status is no answer", async () => {
+  const fake = createSeededFake();
+
+  fake.answerEarly("Android");
+
+  await expect(
+    blobUtilTransport({ sdk: fake.sdk }).send(RAW, createContext()),
+  ).rejects.toMatchObject({ code: "NETWORK" });
+});

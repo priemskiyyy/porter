@@ -106,6 +106,22 @@ const stage = async (
   }
 };
 
+// On iOS the SDK may answer before its own event with the headers came, and
+// then knows only the status. The server has answered all the same.
+const getAnswerInfo = ({
+  status,
+  headers,
+}: {
+  status: number;
+  headers?: Record<string, string>;
+}) => {
+  if (typeof status !== "number") {
+    throw new PorterError({ code: "NETWORK" });
+  }
+
+  return { status, headers: headers ?? {} };
+};
+
 const sendFile = async (
   sdk: BlobUtilLike,
   request: HttpRequest,
@@ -141,7 +157,7 @@ const sendFile = async (
 
   try {
     const answer = await task;
-    const { status, headers } = answer.info();
+    const { status, headers } = getAnswerInfo(answer.info());
     const body = await answer.text();
 
     return Object.freeze({
