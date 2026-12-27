@@ -95,6 +95,8 @@ const stage = async (
     if (range !== null && size !== range.length) {
       throw new PorterError({ code: "SOURCE_UNREADABLE" });
     }
+
+    return size;
   } catch (error) {
     // A path that was checked to hold a file fails to copy for the store's reasons, such as a full disk.
     throw getBlobUtilError(
@@ -107,7 +109,7 @@ const stage = async (
 const sendFile = async (
   sdk: BlobUtilLike,
   request: HttpRequest,
-  path: string,
+  { path, size }: { path: string; size: number | null },
   { contentType, signal, progress, response }: HttpContext<"uri">,
 ): Promise<HttpResponse> => {
   if (signal.aborted) {
@@ -125,7 +127,16 @@ const sendFile = async (
     task.cancel();
   };
 
-  task.uploadProgress(progress);
+  task.uploadProgress((sent, total) => {
+    // A form's native samples count its framing, so the file part is the total where its size is known.
+    if (request.kind === "form" && size !== null) {
+      progress(Math.min(sent, size), size);
+
+      return;
+    }
+
+    progress(sent, total);
+  });
   signal.addEventListener("abort", handleAbort, { once: true });
 
   try {
@@ -214,15 +225,15 @@ export const blobUtilTransport = ({
           await refuseUnreadable(sdk, path, staged);
         }
 
-        return sendFile(sdk, request, path, context);
+        return sendFile(sdk, request, { path, size }, context);
       }
 
       // A request sends a whole file, so a range, and a path the SDK could read wrongly, go from a copy in the cache folder.
 
       try {
-        await stage(sdk, path, staged, range);
+        const size = await stage(sdk, path, staged, range);
 
-        return await sendFile(sdk, request, staged, context);
+        return await sendFile(sdk, request, { path: staged, size }, context);
       } finally {
         await discard(sdk, staged);
       }

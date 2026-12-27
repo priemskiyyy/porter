@@ -572,3 +572,63 @@ test("a form's content URI is sent from where it is, without a copy of the file,
   expect(fake.paths()).toEqual(["content://media/42"]);
   expect(fake.calls.filter((call) => call.startsWith("cp:"))).toEqual([]);
 });
+
+test("a form's progress is the native count clamped to the file, which the framing would push past", async () => {
+  const reports: [number, number | null][] = [];
+
+  const fake = createSeededFake({
+    answer: (request) => {
+      request.progress(150, 310);
+      request.progress(310, 310);
+
+      return { status: 201, headers: {}, body: "" };
+    },
+  });
+
+  fake.seed("/picker/cat.jpg", new Uint8Array(200));
+
+  await blobUtilTransport({ sdk: fake.sdk }).send(
+    FORM,
+    createContext({
+      progress: (sent, total) => {
+        reports.push([sent, total]);
+      },
+    }),
+  );
+
+  expect(reports).toEqual([
+    [150, 200],
+    [200, 200],
+  ]);
+});
+
+test("a form's progress for a content URI ends at the size its source states, and is the native count where it states none", async () => {
+  const reports: [number, number | null][] = [];
+
+  const fake = createFakeBlobUtil({
+    answer: (request) => {
+      request.progress(310, 310);
+
+      return { status: 201, headers: {}, body: "" };
+    },
+  });
+
+  fake.seed("content://media/42", new Uint8Array(200));
+
+  for (const options of [{ size: 200 }, {}]) {
+    await blobUtilTransport({ sdk: fake.sdk }).send(
+      FORM,
+      createContext({
+        source: source.uri("content://media/42", options),
+        progress: (sent, total) => {
+          reports.push([sent, total]);
+        },
+      }),
+    );
+  }
+
+  expect(reports).toEqual([
+    [200, 200],
+    [310, 310],
+  ]);
+});
