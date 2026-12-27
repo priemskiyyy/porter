@@ -1,11 +1,10 @@
 import { fireEvent, screen, within } from "@testing-library/dom";
+import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 import { render } from "solid-js/web";
+import { Application } from "src/Application";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
-import { Application } from "src/Application";
-
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 
 // The bucket, the server and Porter's clock run on the host's timers, so the
 // tests move time instead of waiting for it.

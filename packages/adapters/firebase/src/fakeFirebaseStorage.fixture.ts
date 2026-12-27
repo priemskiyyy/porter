@@ -130,7 +130,7 @@ export const createFakeFirebaseStorage = ({
     { bytes: Uint8Array; metadata: FirebaseMetadataLike }
   >();
 
-  const tasks: Array<Set<Observer>> = [];
+  const tasks: Set<Observer>[] = [];
   const uploads: FakeUpload[] = [];
   const calls: string[] = [];
   let time = Date.UTC(2026, 8, 29);

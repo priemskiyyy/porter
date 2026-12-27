@@ -19,7 +19,7 @@ type PendingOperationOptions<TValue> = {
 export class PendingOperation<TValue> {
   #controller = new AbortController();
   #deferred = createDeferred<OperationAnswer<TValue>>();
-  #cleanups: Array<() => void> = [];
+  #cleanups: (() => void)[] = [];
   #options: PendingOperationOptions<TValue>;
 
   constructor(options: PendingOperationOptions<TValue>) {

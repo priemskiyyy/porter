@@ -1,9 +1,8 @@
 import { request as openRequest } from "node:http";
 import type { IncomingMessage } from "node:http";
+import { createUploadServer } from "src/createUploadServer";
 import { expect, test } from "vitest";
 import { z } from "zod";
-
-import { createUploadServer } from "src/createUploadServer";
 
 const START = 1_760_000_000_000;
 

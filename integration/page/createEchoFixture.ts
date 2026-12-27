@@ -1,6 +1,5 @@
 import type { HttpTransport, SourceKind } from "@priemskiyyy/porter";
 import type { HttpTransportFixture } from "@priemskiyyy/porter/testing";
-
 import { requestBackend } from "porter-integration/page/requestBackend";
 import { EMPTY_SCHEMA, RECEIVED_SCHEMA } from "porter-integration/page/schemas";
 import { ECHO_URL } from "porter-integration/shared/endpoints";

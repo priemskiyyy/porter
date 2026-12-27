@@ -1,8 +1,7 @@
 import { render } from "svelte/server";
 import { expect, test } from "vitest";
-
-import { createPorter, photo, tick } from "../utilities/porter.fixture.js";
 import DiagnosticsHarness from "../utilities/DiagnosticsHarness.fixture.svelte";
+import { createPorter, photo, tick } from "../utilities/porter.fixture.js";
 import StatusHarness from "../utilities/StatusHarness.fixture.svelte";
 
 test("a server render reads no transfers, whatever the Porter holds", async () => {

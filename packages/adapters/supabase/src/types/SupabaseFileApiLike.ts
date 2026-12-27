@@ -39,7 +39,7 @@ export type SupabaseFileApiLike = {
     parameters: { signal: AbortSignal; cache: "no-cache" },
   ): PromiseLike<Answer<Blob>>;
   info(path: string): Promise<Answer<ObjectInfo>>;
-  remove(paths: string[]): Promise<Answer<Array<{ name: string }>>>;
+  remove(paths: string[]): Promise<Answer<{ name: string }[]>>;
   createSignedUrl(
     path: string,
     expiresIn: number,

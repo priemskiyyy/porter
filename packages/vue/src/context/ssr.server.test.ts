@@ -1,12 +1,11 @@
-import { expect, test } from "vitest";
-import { createSSRApp, defineComponent, h } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import { createPorter, photo } from "src/composables/porter.fixture";
 import { useDiagnostics } from "src/composables/useDiagnostics";
 import { useTransfer } from "src/composables/useTransfer";
 import { useTransfers } from "src/composables/useTransfers";
 import { PorterProvider } from "src/context/PorterProvider";
+import { expect, test } from "vitest";
+import { createSSRApp, defineComponent, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 // Observing starts on mount, which a server render never reaches.
 test("a server render reads no transfers, whatever the Porter holds", async () => {

@@ -1,6 +1,5 @@
 import type { Source } from "@priemskiyyy/porter";
 import { xhrTransport } from "@priemskiyyy/porter-xhr";
-
 import { createEchoFixture } from "porter-integration/page/createEchoFixture";
 
 type Hints = { name: string; contentType: string };

@@ -1,5 +1,4 @@
 import type { TransferState } from "@priemskiyyy/porter";
-
 import {
   STAGE_WORDS,
   STATUS_WORDS,

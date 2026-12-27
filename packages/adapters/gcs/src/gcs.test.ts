@@ -10,13 +10,12 @@ import type {
 } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
 import type { TestClock } from "@priemskiyyy/porter/mock";
-import { expect, test } from "vitest";
-
 import type { FakeFault } from "src/fakeGcs.fixture";
 import { createFakeGcs } from "src/fakeGcs.fixture";
 import { gcs } from "src/gcs";
 import type { GcsOptions } from "src/types/GcsOptions";
 import type { GcsUploadReceipt } from "src/types/GcsUploadReceipt";
+import { expect, test } from "vitest";
 
 const KIB_256 = 262_144;
 
@@ -112,7 +111,7 @@ const createLoggedSession = (
 ) => {
   const fake = createFakeGcs(setup.faults);
   const calls: string[] = [];
-  const progress: Array<[number, number | null]> = [];
+  const progress: [number, number | null][] = [];
 
   const transport: HttpTransport<"bytes" | "uri"> = {
     sources: fake.transport.sources,
@@ -530,7 +529,7 @@ test("cancelling aborts the chunk in flight and claims no rollback: none before 
   for (const [held, effect] of [
     [2, "none"],
     [3, "unknown"],
-  ] satisfies Array<[number, string]>) {
+  ] satisfies [number, string][]) {
     const fake = createFakeGcs({ [held]: { kind: "hold" } });
     const signals: AbortSignal[] = [];
     let transfer: Transfer | null = null;
@@ -670,7 +669,7 @@ test("without complete, the bucket's 200 completes the write with what the appli
   });
 });
 
-const REFUSALS: Array<[number, PorterErrorCode]> = [
+const REFUSALS: [number, PorterErrorCode][] = [
   [401, "UNAUTHORIZED"],
   [403, "UNAUTHORIZED"],
   [404, "NOT_FOUND"],
@@ -709,7 +708,7 @@ test("a refused last chunk resets the effect to none; a server error to it leave
   for (const [status, effect] of [
     [403, "none"],
     [503, "unknown"],
-  ] satisfies Array<[number, string]>) {
+  ] satisfies [number, string][]) {
     const { videos } = createPorter({
       faults: { 3: { kind: "answer", response: answer(status) } },
     });
@@ -724,7 +723,7 @@ test("Retry-After in seconds or as a date sets when the retry runs", async () =>
   for (const [header, delay] of [
     ["2", 2_000],
     [new Date(5_000).toUTCString(), 5_000],
-  ] satisfies Array<[string, number]>) {
+  ] satisfies [string, number][]) {
     const { videos, clock } = createPorter({
       faults: {
         1: {

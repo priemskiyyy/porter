@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import {
   METADATA,
   createPorter,
@@ -8,6 +6,7 @@ import {
   note,
 } from "src/utils/porter.fixture";
 import { PorterError } from "src/utils/PorterError";
+import { expect, test } from "vitest";
 
 test("cancelling a queued write ends it at once with no effect and no provider call", async () => {
   const { files, control } = createPorter();
@@ -191,9 +190,9 @@ test("an answer that arrives after the transfer ended changes nothing", async ()
 });
 
 test("a callback from an earlier attempt cannot move a later one", async () => {
-  const contexts: Array<{
+  const contexts: {
     progress: (sent: number, total: number | null) => void;
-  }> = [];
+  }[] = [];
 
   const { custom, clock } = createSessionPorter(async (context) => {
     contexts.push(context);

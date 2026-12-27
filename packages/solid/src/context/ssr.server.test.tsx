@@ -1,11 +1,10 @@
 import { renderToString } from "solid-js/web";
-import { expect, test } from "vitest";
-
 import { PorterProvider } from "src/context/PorterProvider";
 import { createPorter, photo } from "src/primitives/porter.fixture";
 import { useDiagnostics } from "src/primitives/useDiagnostics";
 import { useTransfer } from "src/primitives/useTransfer";
 import { useTransfers } from "src/primitives/useTransfers";
+import { expect, test } from "vitest";
 
 test("a server render reads no transfers, whatever the Porter holds", async () => {
   const { porter } = createPorter();

@@ -1,6 +1,5 @@
 import { useTransfer, useTransfers } from "@priemskiyyy/porter-react";
 import type React from "react";
-
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { TransferSummary } from "src/components/TransferSummary/TransferSummary";

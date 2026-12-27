@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { PorterErrorCode } from "src/types/PorterErrorCode";
 import { RETRYABLE_ERRORS } from "src/utils/constants/errors";
 import { createPorter, flush, note } from "src/utils/porter.fixture";
+import { expect, test } from "vitest";
 
 test("three writes run at once by default, and the rest wait", async () => {
   const { files, control } = createPorter();

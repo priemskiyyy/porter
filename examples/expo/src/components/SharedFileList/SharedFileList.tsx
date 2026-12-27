@@ -1,7 +1,6 @@
+import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import type React from "react";
 import { StyleSheet, View } from "react-native";
-
-import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { Button } from "src/components/Button/Button";
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

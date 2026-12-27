@@ -1,8 +1,8 @@
+import type { FakeHttpAnswer } from "src/testing/types/FakeHttpAnswer";
+import type { ReceivedHttpRequest } from "src/testing/types/ReceivedHttpRequest";
 import type { HttpTransport } from "src/types/HttpTransport";
 import type { Source } from "src/types/Source";
 import type { SourceKind } from "src/types/SourceKind";
-import type { FakeHttpAnswer } from "src/testing/types/FakeHttpAnswer";
-import type { ReceivedHttpRequest } from "src/testing/types/ReceivedHttpRequest";
 
 /**
  * One transport over its own fake server, for one conformance check. The

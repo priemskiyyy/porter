@@ -1,8 +1,7 @@
 import { PorterError } from "@priemskiyyy/porter";
-import type { ZodType } from "zod";
-
 import { PARCEL_URL } from "src/utils/constants/parcelUrl";
 import { REQUEST_TIMEOUT } from "src/utils/constants/requestTimeout";
+import type { ZodType } from "zod";
 
 type ParcelRequest = { body: object | null; signal: AbortSignal | null };
 

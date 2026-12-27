@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockStorage } from "src/mock/createMockStorage";
 import { createTestClock } from "src/mock/createTestClock";
 import { Porter } from "src/utils/Porter";
@@ -9,6 +7,7 @@ import {
   createSessionPorter,
   flush,
 } from "src/utils/porter.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

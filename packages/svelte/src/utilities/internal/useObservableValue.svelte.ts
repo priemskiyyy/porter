@@ -1,5 +1,4 @@
 import type { ObservableValue } from "@priemskiyyy/porter";
-
 import type { ReadableValue } from "../../types/ReadableValue.js";
 
 type Latest<TValue> = { observable: ObservableValue<TValue>; value: TValue };

@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import type { PorterErrorCode } from "@priemskiyyy/porter";
-
 import type { SupabaseErrorLike } from "src/types/SupabaseErrorLike";
 import {
   DUPLICATE_CODE,

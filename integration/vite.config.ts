@@ -1,6 +1,5 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-
 import { PORTS } from "porter-integration/shared/endpoints";
 
 const getPath = (path: string) => fileURLToPath(new URL(path, import.meta.url));

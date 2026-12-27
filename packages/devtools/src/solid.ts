@@ -1,9 +1,8 @@
-import { PorterDevtools as Devtools } from "@priemskiyyy/porter-devtools";
 import { usePorter } from "@priemskiyyy/porter-solid";
 import { createEffect, onCleanup, onMount } from "solid-js";
-
 import type { PorterDevtoolsProps } from "src/types/internal/PorterDevtoolsProps";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/limits";
+import { PorterDevtools as Devtools } from "@priemskiyyy/porter-devtools";
 
 /**
  * Mounts the panel for the nearest `PorterProvider` in its own element on

@@ -6,7 +6,6 @@ import type {
   ReadContext,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type {
   ExpoFileLike,
   ExpoFileSystemLike,

@@ -1,7 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { afterEach, expect, test } from "vitest";
-
 import Orphan from "./Orphan.fixture.svelte";
 import {
   countSubscriptions,

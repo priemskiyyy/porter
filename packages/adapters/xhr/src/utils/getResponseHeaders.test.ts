@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getResponseHeaders } from "src/utils/getResponseHeaders";
+import { expect, test } from "vitest";
 
 test("names are lowercased and repeated headers join with a comma", () => {
   expect(

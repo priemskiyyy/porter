@@ -1,5 +1,4 @@
 import type React from "react";
-
 import { DEFAULT_FILE_ICON, FILE_ICONS } from "src/utils/constants/icons";
 
 type FileKindIconProps = { contentType: string | null; size: number };

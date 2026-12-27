@@ -1,5 +1,4 @@
 import type { Snippet } from "svelte";
-
 import type { RegisteredPorter } from "./Register.js";
 
 /**

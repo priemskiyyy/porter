@@ -1,9 +1,8 @@
 import { cleanup, render } from "@testing-library/svelte";
-import { tick } from "svelte";
-import { afterEach, expect, test } from "vitest";
-
 import { createPorter, flush, photo } from "src/porter.fixture";
 import Fixture from "src/svelte.fixture.svelte";
+import { tick } from "svelte";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

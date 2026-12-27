@@ -1,5 +1,4 @@
 import type { HttpRequest } from "@priemskiyyy/porter";
-
 import { DEFAULT_CONTENT_TYPE } from "src/utils/constants/headers";
 import { isReactNative } from "src/utils/isReactNative";
 

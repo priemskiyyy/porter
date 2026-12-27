@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import { DEFAULT_EXPIRES_IN } from "src/utils/constants/supabase";
 
 // Supabase signs for whole seconds, at least one.

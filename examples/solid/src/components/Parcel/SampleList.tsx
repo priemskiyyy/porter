@@ -1,9 +1,8 @@
 import type { WriteMode } from "@priemskiyyy/porter";
-import { For } from "solid-js";
-import type { Component } from "solid-js";
-
 import { MODE_WORDS } from "example-shared/formatting/constants/modeWords";
 import { SAMPLE_FILES } from "example-shared/parcel/constants/samples";
+import { For } from "solid-js";
+import type { Component } from "solid-js";
 import { SampleRow } from "src/components/Parcel/SampleRow";
 
 type SampleListProps = { mode: WriteMode };

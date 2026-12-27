@@ -1,9 +1,7 @@
-import { act, cleanup, renderHook } from "@testing-library/react";
 import type { Transfer } from "@priemskiyyy/porter";
+import { act, cleanup, renderHook } from "@testing-library/react";
 import type { PropsWithChildren } from "react";
 import { hydrateRoot } from "react-dom/client";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { PorterProvider } from "src/context/PorterProvider";
 import {
   countSubscriptions,
@@ -15,6 +13,7 @@ import { useDiagnostics } from "src/hooks/useDiagnostics";
 import { usePorter } from "src/hooks/usePorter";
 import { useTransfer } from "src/hooks/useTransfer";
 import { useTransfers } from "src/hooks/useTransfers";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

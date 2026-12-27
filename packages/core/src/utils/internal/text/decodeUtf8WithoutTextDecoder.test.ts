@@ -1,7 +1,6 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { decodeUtf8WithoutTextDecoder } from "src/utils/internal/text/decodeUtf8WithoutTextDecoder";
+import { expect, test } from "vitest";
 
 test("decoding without TextDecoder answers exactly what TextDecoder answers, for any bytes", () => {
   const decoder = new TextDecoder();

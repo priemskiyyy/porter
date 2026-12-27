@@ -1,7 +1,6 @@
 import clsx from "clsx";
-import type React from "react";
-
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type React from "react";
 
 export const Footer: React.FunctionComponent = () => (
   <footer className="border-t border-zinc-200/70 dark:border-zinc-800">

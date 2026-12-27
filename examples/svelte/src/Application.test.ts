@@ -1,9 +1,8 @@
 import { fireEvent, within } from "@testing-library/dom";
-import { flushSync, mount, unmount } from "svelte";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 import Application from "src/Application.svelte";
+import { flushSync, mount, unmount } from "svelte";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 const disposals: (() => Promise<void>)[] = [];
 

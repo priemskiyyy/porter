@@ -1,10 +1,9 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseStorage } from "src/fakeFirebaseStorage.fixture";
 import type { FakeUploadAnswer } from "src/fakeFirebaseStorage.fixture";
 import { firebase } from "src/firebase";
+import { expect, test } from "vitest";
 
 test("firebase passes the adapter conformance suite", async () => {
   let latest = createFakeFirebaseStorage();

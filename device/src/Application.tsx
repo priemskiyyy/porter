@@ -1,7 +1,6 @@
 import type React from "react";
 import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
-
 import { runChecks } from "src/checks/runChecks";
 import type { CheckReport } from "src/types/CheckReport";
 import { deliverReports } from "src/utils/deliverReports";

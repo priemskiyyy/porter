@@ -1,9 +1,8 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { expoFileSystem } from "src/expoFileSystem";
 import { createFakeExpoFileSystem } from "src/fakeExpoFileSystem.fixture";
+import { expect, test } from "vitest";
 
 test("expo-file-system passes the adapter conformance suite", async () => {
   let latest = createFakeExpoFileSystem();

@@ -1,9 +1,8 @@
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { ParcelServer } from "example-shared/backend/types/ParcelServer";
 import { formatBytes } from "example-shared/formatting/formatBytes";
 import { STATUS_ICONS } from "example-shared/ui/constants/icons";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { useExternalStore } from "src/primitives/useExternalStore";
 

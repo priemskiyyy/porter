@@ -1,5 +1,4 @@
 import type { TransferState } from "@priemskiyyy/porter";
-
 import type { FactAnswer } from "example-shared/types/FactAnswer";
 import { isTransferEnded } from "example-shared/utils/isTransferEnded";
 

@@ -1,8 +1,8 @@
+import type { FileReference } from "src/types/FileReference";
 import type { FileMethods } from "src/types/internal/FileMethods";
 import type { ModeOf } from "src/types/internal/ModeOf";
 import type { SourceOf } from "src/types/internal/SourceOf";
 import type { StorageBinding } from "src/types/internal/StorageBinding";
-import type { FileReference } from "src/types/FileReference";
 import type { StorageOperations } from "src/types/StorageOperations";
 import { createFile } from "src/utils/internal/files/createFile";
 

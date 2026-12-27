@@ -11,14 +11,13 @@ import type {
   WriteMode,
 } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-import { expect, test } from "vitest";
-
 import { createFakeTransport } from "src/fakeTransport.fixture";
 import { s3 } from "src/s3";
 import type { S3MultipartOptions } from "src/types/S3MultipartOptions";
 import type { S3MultipartReceipt } from "src/types/S3MultipartReceipt";
 import type { S3Options } from "src/types/S3Options";
 import type { S3UploadIntent } from "src/types/S3UploadIntent";
+import { expect, test } from "vitest";
 
 const MIB = 1_048_576;
 
@@ -159,7 +158,7 @@ const startSession = (
   input: Source<SourceKind>,
   context: Partial<AttemptContext> = {},
 ) => {
-  const progress: Array<[number, number | null]> = [];
+  const progress: [number, number | null][] = [];
 
   const session = storage.operations.write.createSession({
     key: "cat.mp4",
@@ -279,7 +278,7 @@ test("with a completion step, the backend confirms a single upload by S3's answe
   expect(stages).toEqual(["preparing", "transferring", "finalizing"]);
 });
 
-const REFUSALS: Array<[number, PorterErrorCode]> = [
+const REFUSALS: [number, PorterErrorCode][] = [
   [401, "UNAUTHORIZED"],
   [403, "UNAUTHORIZED"],
   [404, "NOT_FOUND"],
@@ -318,7 +317,7 @@ test("a 400 is read by the S3 code in its body: a timeout is retried, a size is 
     ["EntityTooLarge", "SIZE_LIMIT"],
     ["EntityTooSmall", "SIZE_LIMIT"],
     ["InvalidArgument", "PROVIDER"],
-  ] satisfies Array<[string, PorterErrorCode]>) {
+  ] satisfies [string, PorterErrorCode][]) {
     const { uploads, sent } = createPorter({
       script: { 1: answer(400, {}, errorBody(code)) },
       attempts: 1,
@@ -456,7 +455,7 @@ test("Retry-After in seconds or as a date sets when the retry runs", async () =>
   for (const [header, delay] of [
     ["2", 2_000],
     [new Date(5_000).toUTCString(), 5_000],
-  ] satisfies Array<[string, number]>) {
+  ] satisfies [string, number][]) {
     const { uploads, clock } = createPorter({
       script: { 1: answer(429, { "retry-after": header }) },
     });
@@ -604,7 +603,7 @@ test("only a source of known size at or above the threshold goes up in parts", a
     [claimed(10 * MIB), "create"],
     [claimed(10 * MIB - 1), "sign"],
     [source.uri("file:///cat.mp4"), "sign"],
-  ] satisfies Array<[Source<SourceKind>, string]>) {
+  ] satisfies [Source<SourceKind>, string][]) {
     const { transport } = createFakeTransport();
     const backend = createStorage(transport);
 
@@ -625,7 +624,7 @@ test("by default a source from 100 MiB goes up in 8 MiB parts", async () => {
   for (const [size, count] of [
     [100 * MIB, 13],
     [100 * MIB - 1, 1],
-  ] satisfies Array<[number, number]>) {
+  ] satisfies [number, number][]) {
     const { transport, sent } = createFakeTransport();
 
     const backend = createStorage(
@@ -707,7 +706,7 @@ test("a part that fails with NETWORK or a server error is sent again alone, in t
     "NETWORK",
     answer(500),
     answer(400, {}, errorBody("RequestTimeout")),
-  ] satisfies Array<HttpResponse | "NETWORK">) {
+  ] satisfies (HttpResponse | "NETWORK")[]) {
     const { uploads, sent, calls, receipts, clock } = createPorter({
       script: { 2: failure },
     });

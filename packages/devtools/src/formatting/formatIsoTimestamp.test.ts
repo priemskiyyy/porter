@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatIsoTimestamp } from "src/formatting/formatIsoTimestamp";
+import { expect, test } from "vitest";
 
 test("a timestamp is shown as an ISO 8601 date in UTC", () => {
   expect(formatIsoTimestamp(1_760_000_000_000)).toBe(

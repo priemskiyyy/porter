@@ -1,7 +1,7 @@
-import type { PorterError } from "src/utils/PorterError";
 import type { TerminalTransferState } from "src/types/TerminalTransferState";
 import type { TransferBase } from "src/types/TransferBase";
 import type { TransferStage } from "src/types/TransferStage";
+import type { PorterError } from "src/utils/PorterError";
 
 /**
  * One frozen snapshot of a transfer. It keeps its identity until something

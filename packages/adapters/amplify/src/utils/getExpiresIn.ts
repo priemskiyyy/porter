@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import {
   DEFAULT_EXPIRES_IN,
   MAXIMUM_EXPIRES_IN,

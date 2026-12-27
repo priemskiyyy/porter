@@ -1,10 +1,9 @@
-import type React from "react";
-
 import { EVENT_WORDS } from "example-shared/formatting/constants/eventWords";
 import { describeEvent } from "example-shared/formatting/describeEvent";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { EVENT_TONES } from "example-shared/ui/constants/tones";
 import { tagStyles } from "example-shared/ui/styles/tagStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import type { TimelineEntry } from "src/types/TimelineEntry";
 

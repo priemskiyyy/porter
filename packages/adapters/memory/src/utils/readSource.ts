@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import type { Source } from "@priemskiyyy/porter";
-
 import { readBlob } from "src/utils/readBlob";
 
 export const readSource = async (source: Source<"bytes" | "blob">) => {

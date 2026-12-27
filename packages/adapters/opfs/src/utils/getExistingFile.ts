@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import type { FileSystemDirectoryHandleLike } from "src/types/FileSystemDirectoryHandleLike";
 
 // Asked before anything is created, so a key that names a folder changes nothing.

@@ -1,12 +1,11 @@
 import { useDiagnostics } from "@priemskiyyy/porter-solid";
-import type { Component } from "solid-js";
-
 import { PORTER_STATE_WORDS } from "example-shared/formatting/constants/porterStateWords";
 import { ICONS } from "example-shared/ui/constants/icons";
 import { PORTER_STATE_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { dotStyles } from "example-shared/ui/styles/dotStyles";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { IconTile } from "src/components/IconTile/IconTile";

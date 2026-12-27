@@ -1,5 +1,4 @@
 import type { HttpResponse, WriteMode } from "@priemskiyyy/porter";
-
 import type { S3UploadIntent } from "src/types/S3UploadIntent";
 
 /**

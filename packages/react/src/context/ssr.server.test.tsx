@@ -1,10 +1,9 @@
 import { renderToString } from "react-dom/server";
-import { expect, test } from "vitest";
-
 import { PorterProvider } from "src/context/PorterProvider";
 import { createPorter, photo } from "src/hooks/porter.fixture";
 import { useDiagnostics } from "src/hooks/useDiagnostics";
 import { useTransfers } from "src/hooks/useTransfers";
+import { expect, test } from "vitest";
 
 test("a server render reads an empty transfer list, whatever the Porter holds, with no window", async () => {
   const { porter } = createPorter();

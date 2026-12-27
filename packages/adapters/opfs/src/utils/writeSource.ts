@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import type { AttemptContext, Source } from "@priemskiyyy/porter";
-
 import type { FileSystemWritableFileStreamLike } from "src/types/FileSystemWritableFileStreamLike";
 import { getChunk } from "src/utils/getChunk";
 import { throwIfCancelled } from "src/utils/throwIfCancelled";

@@ -1,8 +1,7 @@
 import { createRoot } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { useStoredValue } from "src/hooks/useStoredValue";
 import type { StoredValue } from "src/types/internal/StoredValue";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   localStorage.clear();

@@ -1,7 +1,6 @@
-import { mount } from "svelte";
-
 import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 import Application from "src/Application.svelte";
+import { mount } from "svelte";
 import "src/style.css";
 
 const target = document.getElementById("root");

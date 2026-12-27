@@ -5,7 +5,6 @@ import type {
   HttpResponse,
   HttpTransport,
 } from "@priemskiyyy/porter";
-
 import type {
   ExpoDirectoryLike,
   ExpoFileLike,
@@ -14,10 +13,10 @@ import type {
 } from "src/types/ExpoFileSystemLike";
 import type { ExpoTransportOptions } from "src/types/ExpoTransportOptions";
 import { FILE_SCHEME } from "src/utils/constants/expo";
+import { discard } from "src/utils/discard";
 import { getExpoError } from "src/utils/getExpoError";
 import { getStagingDirectory } from "src/utils/getStagingDirectory";
 import { getStagingFile } from "src/utils/getStagingFile";
-import { discard } from "src/utils/discard";
 import { isFileName } from "src/utils/isFileName";
 import { isFormPartName } from "src/utils/isFormPartName";
 

@@ -1,5 +1,4 @@
 import type { PorterDiagnosticEvent } from "@priemskiyyy/porter";
-
 import { formatEventSummary } from "src/formatting/formatEventSummary";
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import type { RecordedEventKind } from "src/types/internal/RecordedEventKind";

@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import type { AmplifyTaskLike } from "src/types/AmplifyTaskLike";
 
 // Settles once: with the task's result, or with CANCELLED as soon as the

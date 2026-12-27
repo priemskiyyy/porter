@@ -2,10 +2,9 @@ import { PorterProvider } from "@priemskiyyy/porter-react";
 import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, createElement, useState } from "react";
 import { renderToString } from "react-dom/server";
-import { afterEach, expect, test } from "vitest";
-
 import { countSubscriptions, createPorter } from "src/porter.fixture";
 import { PorterDevtools } from "src/react";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

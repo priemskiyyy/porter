@@ -1,5 +1,4 @@
 import type { PorterSnapshot } from "@priemskiyyy/porter";
-
 import { PanelHeader } from "src/components/Panel/PanelHeader";
 import { ResizeHandle } from "src/components/Panel/ResizeHandle";
 import { StorageList } from "src/components/Storages/StorageList";

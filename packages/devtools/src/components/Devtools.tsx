@@ -8,14 +8,13 @@ import {
   untrack,
 } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
 import { useObservableValue } from "src/hooks/useObservableValue";
 import { useStoredValue } from "src/hooks/useStoredValue";
 import { styles } from "src/styles";
-import type { ObservedPorter } from "src/types/ObservedPorter";
 import type { DevtoolsAction } from "src/types/internal/DevtoolsAction";
+import type { ObservedPorter } from "src/types/ObservedPorter";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { DEFAULT_PANEL_SIZE, PREFERENCES_KEY } from "src/utils/constants/panel";
 import { devtoolsReducer } from "src/utils/devtoolsReducer";

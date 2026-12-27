@@ -1,6 +1,5 @@
-import { render } from "solid-js/web";
-
 import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
 import "src/style.css";
 

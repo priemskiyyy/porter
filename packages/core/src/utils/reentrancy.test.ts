@@ -1,6 +1,4 @@
 import { getEventListeners } from "node:events";
-import { expect, test } from "vitest";
-
 import type { PorterDiagnosticEvent } from "src/types/PorterDiagnosticEvent";
 import type { TransferState } from "src/types/TransferState";
 import {
@@ -10,6 +8,7 @@ import {
   flush,
   note,
 } from "src/utils/porter.fixture";
+import { expect, test } from "vitest";
 
 const record = (
   subscribe: (listener: (event: PorterDiagnosticEvent) => void) => () => void,

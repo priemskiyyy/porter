@@ -1,7 +1,6 @@
 import { PorterError } from "@priemskiyyy/porter";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { PorterContext } from "src/context/PorterContext";
 import type { RegisteredPorter } from "src/types/Register";
 

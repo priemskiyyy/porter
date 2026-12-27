@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-
 import { createXhrFixture } from "porter-integration/page/createXhrFixture";
 import { ECHO_UPLOAD_URL } from "porter-integration/shared/endpoints";
 import type { CheckReport } from "src/types/CheckReport";

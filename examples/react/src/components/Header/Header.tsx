@@ -1,9 +1,8 @@
 import { ArrowCounterClockwiseIcon, PackageIcon } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type React from "react";
 import { PorterStateBadge } from "src/components/Badge/PorterStateBadge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { SectionNav } from "src/components/Section/SectionNav";

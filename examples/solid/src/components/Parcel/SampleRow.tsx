@@ -1,8 +1,6 @@
 import { source } from "@priemskiyyy/porter";
 import type { WriteMode } from "@priemskiyyy/porter";
 import { usePorter } from "@priemskiyyy/porter-solid";
-import type { Component } from "solid-js";
-
 import { formatBytes } from "example-shared/formatting/formatBytes";
 import {
   ACCEPTED_CONTENT_TYPES,
@@ -12,6 +10,7 @@ import { createSampleFile } from "example-shared/parcel/createSampleFile";
 import type { SampleFile } from "example-shared/parcel/types/SampleFile";
 import { ICONS } from "example-shared/ui/constants/icons";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type SampleRowProps = { sample: SampleFile; mode: WriteMode };

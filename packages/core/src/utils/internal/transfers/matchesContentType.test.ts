@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { matchesContentType } from "src/utils/internal/transfers/matchesContentType";
+import { expect, test } from "vitest";
 
 test("an exact type matches whatever its case and parameters, on either side", () => {
   expect(matchesContentType("Text/Plain; charset=UTF-8", "text/plain")).toBe(

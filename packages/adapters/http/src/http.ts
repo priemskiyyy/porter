@@ -8,7 +8,6 @@ import type {
   WriteMode,
   WriteRequest,
 } from "@priemskiyyy/porter";
-
 import type { HttpStorage } from "src/types/HttpStorage";
 import type { HttpStorageOptions } from "src/types/HttpStorageOptions";
 import type { HttpUploadIntent } from "src/types/HttpUploadIntent";

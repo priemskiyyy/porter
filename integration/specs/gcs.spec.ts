@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-
 import {
   COMMITTED,
   CREATE_UPSERT_CHECKS,

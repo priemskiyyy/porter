@@ -1,7 +1,6 @@
 import { source } from "@priemskiyyy/porter";
 import { Directory, File, Paths } from "expo-file-system";
 import { Platform } from "react-native";
-
 import type { LocalFile } from "src/types/LocalFile";
 import { DRAFTS_DIRECTORY } from "src/utils/constants/drafts";
 

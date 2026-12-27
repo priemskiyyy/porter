@@ -1,6 +1,5 @@
 import { NotePencilIcon, TrayIcon } from "@phosphor-icons/react";
 import type { StorageSummary } from "@priemskiyyy/porter";
-
 import type { StorageGuide } from "src/types/StorageGuide";
 
 /** Parcel's two storages, by the names its Porter gives them. */

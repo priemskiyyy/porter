@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import { FIREBASE_ERRORS } from "src/utils/constants/firebase";
 
 // A StorageError's message names the object path and carries the server's

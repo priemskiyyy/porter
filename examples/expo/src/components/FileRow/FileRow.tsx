@@ -1,8 +1,7 @@
+import { formatBytes } from "example-shared/formatting/formatBytes";
 import type React from "react";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import { formatBytes } from "example-shared/formatting/formatBytes";
 import { COLORS } from "src/utils/constants/colors";
 
 type FileRowProps = {

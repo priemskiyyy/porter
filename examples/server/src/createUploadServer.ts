@@ -1,8 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import type { z } from "zod";
-
 import { getSignedHeaders } from "example-shared/backend/getSignedHeaders";
 import type { BucketObject } from "example-shared/backend/types/BucketObject";
 import { formatFileName } from "example-shared/formatting/formatFileName";
@@ -17,6 +15,7 @@ import {
   uploadConfirmation,
   uploadIntent,
 } from "src/requests";
+import type { z } from "zod";
 
 type UploadServerOptions = {
   now?: (() => number) | undefined;

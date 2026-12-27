@@ -1,6 +1,6 @@
-import type { PorterError } from "src/utils/PorterError";
 import type { TransferBase } from "src/types/TransferBase";
 import type { WriteResult } from "src/types/WriteResult";
+import type { PorterError } from "src/utils/PorterError";
 
 /**
  * How a transfer ended. It ends exactly once, and `transfer.result` resolves

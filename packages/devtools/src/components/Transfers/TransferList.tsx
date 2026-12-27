@@ -1,6 +1,5 @@
 import type { TransferSummary } from "@priemskiyyy/porter";
 import { Index, Show } from "solid-js";
-
 import { formatByteProgress } from "src/formatting/formatByteProgress";
 import { formatTransferId } from "src/formatting/formatTransferId";
 import { MAX_TRANSFER_ROWS } from "src/utils/constants/limits";

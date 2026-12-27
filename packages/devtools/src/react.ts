@@ -1,9 +1,8 @@
-import { PorterDevtools as Devtools } from "@priemskiyyy/porter-devtools";
 import { usePorter } from "@priemskiyyy/porter-react";
 import { createElement, useCallback, useEffect, useState } from "react";
-
 import type { PorterDevtoolsProps } from "src/types/internal/PorterDevtoolsProps";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/limits";
+import { PorterDevtools as Devtools } from "@priemskiyyy/porter-devtools";
 
 /**
  * Mounts the panel for the nearest `PorterProvider`. Renders an empty host

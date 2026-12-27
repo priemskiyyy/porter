@@ -1,7 +1,6 @@
 import { useTransfers } from "@priemskiyyy/porter-solid";
 import { For, Show } from "solid-js";
 import type { Component } from "solid-js";
-
 import { TransferRow } from "src/components/Parcel/TransferRow";
 
 export const TransferList: Component = () => {

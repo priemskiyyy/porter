@@ -1,11 +1,10 @@
 import { PorterDevtools } from "@priemskiyyy/porter-devtools/react";
 import { PorterProvider } from "@priemskiyyy/porter-react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { ParcelRuntime } from "example-shared/runtime/types/ParcelRuntime";
 import { SHOW_DEVTOOLS } from "example-shared/ui/constants/devtools";
 import { PAGE_CLASS_NAME } from "example-shared/ui/styles/pageStyles";
+import type React from "react";
 import { Footer } from "src/components/Footer/Footer";
 import { Header } from "src/components/Header/Header";
 import { Hero } from "src/components/Hero/Hero";

@@ -3,7 +3,6 @@ import { getDocumentAsync } from "expo-document-picker";
 import type React from "react";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-
 import { Button } from "src/components/Button/Button";
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

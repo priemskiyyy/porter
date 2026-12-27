@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { devtoolsReducer } from "src/utils/devtoolsReducer";
 import { getInitialDevtoolsState } from "src/utils/getInitialDevtoolsState";
+import { expect, test } from "vitest";
 
 test("opening and closing move focus, and closing remembers the newest event on screen", () => {
   const opened = devtoolsReducer(getInitialDevtoolsState(false), {

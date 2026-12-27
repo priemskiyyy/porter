@@ -1,12 +1,11 @@
 import type { TransferProgress } from "@priemskiyyy/porter";
-import type React from "react";
-
 import { getProgressShare } from "example-shared/formatting/getProgressShare";
 import type { Tone } from "example-shared/types/Tone";
 import {
   PROGRESS_TRACK_CLASS_NAME,
   progressStyles,
 } from "example-shared/ui/styles/progressStyles";
+import type React from "react";
 
 type ProgressBarProps = {
   label: string;

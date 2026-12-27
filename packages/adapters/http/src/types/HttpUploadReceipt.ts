@@ -1,5 +1,4 @@
 import type { HttpResponse, WriteMode } from "@priemskiyyy/porter";
-
 import type { HttpUploadIntent } from "src/types/HttpUploadIntent";
 
 /**

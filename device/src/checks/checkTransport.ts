@@ -1,8 +1,7 @@
 import { source } from "@priemskiyyy/porter";
-import { expoTransport } from "@priemskiyyy/porter-expo";
 import { testHttpTransport } from "@priemskiyyy/porter/testing";
 import type { HttpTransportFixture } from "@priemskiyyy/porter/testing";
-
+import { expoTransport } from "@priemskiyyy/porter-expo";
 import { createEchoFixture } from "porter-integration/page/createEchoFixture";
 import { ECHO_UPLOAD_URL } from "porter-integration/shared/endpoints";
 import { createCountingSdk } from "src/utils/createCountingSdk";

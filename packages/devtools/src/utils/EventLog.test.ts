@@ -1,7 +1,6 @@
 import type { PorterDiagnosticEvent } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
 import { EventLog } from "src/utils/EventLog";
+import { expect, test } from "vitest";
 
 const queued = (id: string): PorterDiagnosticEvent => ({
   type: "transfer-queued",

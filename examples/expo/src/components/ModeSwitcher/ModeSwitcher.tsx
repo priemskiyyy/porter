@@ -1,7 +1,6 @@
 import type { WriteMode } from "@priemskiyyy/porter";
 import type React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-
 import { COLORS } from "src/utils/constants/colors";
 
 type ModeSwitcherProps = {

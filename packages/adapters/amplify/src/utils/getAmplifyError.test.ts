@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getAmplifyError } from "src/utils/getAmplifyError";
+import { expect, test } from "vitest";
 
 test("an error named after an inherited property maps to PROVIDER and never to a function", () => {
   for (const name of [

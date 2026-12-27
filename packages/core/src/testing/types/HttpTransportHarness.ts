@@ -1,5 +1,5 @@
-import type { SourceKind } from "src/types/SourceKind";
 import type { HttpTransportFixture } from "src/testing/types/HttpTransportFixture";
+import type { SourceKind } from "src/types/SourceKind";
 
 /**
  * What `testHttpTransport` needs of one transport: its name, and a fresh

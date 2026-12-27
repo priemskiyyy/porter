@@ -1,7 +1,5 @@
 import { BroadcastIcon } from "@phosphor-icons/react";
 import { useTransfer, useTransfers } from "@priemskiyyy/porter-react";
-import type React from "react";
-
 import { EFFECT_WORDS } from "example-shared/formatting/constants/effectWords";
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
@@ -9,6 +7,7 @@ import { formatFileName } from "example-shared/formatting/formatFileName";
 import { formatTransferStatus } from "example-shared/formatting/formatTransferStatus";
 import { STATUS_TONES } from "example-shared/ui/constants/tones";
 import { tagStyles } from "example-shared/ui/styles/tagStyles";
+import type React from "react";
 import { EffectBadge } from "src/components/Badge/EffectBadge";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

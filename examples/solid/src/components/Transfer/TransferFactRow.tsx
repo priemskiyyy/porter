@@ -1,6 +1,4 @@
 import type { TransferState } from "@priemskiyyy/porter";
-import type { Component } from "solid-js";
-
 import {
   ANSWER_WORDS,
   FACT_WORDS,
@@ -8,6 +6,7 @@ import {
 import { getTransferFacts } from "example-shared/formatting/getTransferFacts";
 import { ANSWER_ICONS, ICONS } from "example-shared/ui/constants/icons";
 import { ANSWER_TONES } from "example-shared/ui/constants/tones";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 

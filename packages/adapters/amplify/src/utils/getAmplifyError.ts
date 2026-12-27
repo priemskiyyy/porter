@@ -1,5 +1,4 @@
 import { PorterError } from "@priemskiyyy/porter";
-
 import { NAMED_ERRORS, STATUS_ERRORS } from "src/utils/constants/amplify";
 import { getAmplifyStatus } from "src/utils/getAmplifyStatus";
 

@@ -1,12 +1,11 @@
 import { PorterProvider } from "@priemskiyyy/porter-vue";
 import { mount } from "@vue/test-utils";
+import { countSubscriptions, createPorter } from "src/porter.fixture";
+import { PorterDevtools } from "src/vue";
 import { afterEach, expect, test } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
 import type { ShallowRef } from "vue";
 import { renderToString } from "vue/server-renderer";
-
-import { countSubscriptions, createPorter } from "src/porter.fixture";
-import { PorterDevtools } from "src/vue";
 
 afterEach(() => {
   localStorage.clear();

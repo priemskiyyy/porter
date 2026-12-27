@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatByteProgress } from "src/formatting/formatByteProgress";
+import { expect, test } from "vitest";
 
 test("progress counts exact bytes, of a total only when one is known", () => {
   expect(formatByteProgress({ transferred: 1_048_575, total: 1_048_576 })).toBe(

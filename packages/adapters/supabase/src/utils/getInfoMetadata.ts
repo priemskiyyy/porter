@@ -1,5 +1,4 @@
 import type { FileMetadata } from "@priemskiyyy/porter";
-
 import type { SupabaseFileApiLike } from "src/types/SupabaseFileApiLike";
 
 type ObjectInfo = NonNullable<

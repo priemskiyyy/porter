@@ -1,7 +1,6 @@
 import type { TransferState } from "@priemskiyyy/porter";
 import clsx from "clsx";
 import type React from "react";
-
 import { STATUS_ICONS } from "src/utils/constants/icons";
 
 type StatusIconProps = { status: TransferState["status"] };

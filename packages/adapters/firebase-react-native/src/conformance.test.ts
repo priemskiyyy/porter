@@ -1,9 +1,8 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseStorageModule } from "src/fakeFirebaseStorageModule.fixture";
 import { firebaseReactNative } from "src/firebaseReactNative";
+import { expect, test } from "vitest";
 
 test("React Native Firebase Storage passes the adapter conformance suite", async () => {
   let latest = createFakeFirebaseStorageModule();

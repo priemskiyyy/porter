@@ -1,5 +1,4 @@
 import type { Source } from "@priemskiyyy/porter";
-
 import { getMetadataHeader } from "src/utils/getMetadataHeader";
 
 // A Blob's metadata travels as a UTF-8 form field; bytes get the header built here, which storage-js lets override its own.

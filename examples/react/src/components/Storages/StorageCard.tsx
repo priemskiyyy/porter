@@ -1,10 +1,9 @@
 import { HardDrivesIcon } from "@phosphor-icons/react";
 import type { StorageSummary } from "@priemskiyyy/porter";
 import clsx from "clsx";
-import type React from "react";
-
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { tagStyles } from "example-shared/ui/styles/tagStyles";
+import type React from "react";
 import { IconTile } from "src/components/IconTile/IconTile";
 import {
   OPERATION_METHODS,

@@ -1,5 +1,4 @@
 import type { PorterDiagnosticEvent } from "@priemskiyyy/porter";
-
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import {
   DEFAULT_MAX_EVENTS,

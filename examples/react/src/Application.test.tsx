@@ -6,11 +6,10 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 import type { ParcelRuntime } from "example-shared/runtime/types/ParcelRuntime";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

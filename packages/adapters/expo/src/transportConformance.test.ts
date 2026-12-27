@@ -5,11 +5,10 @@ import type {
   HttpTransportFixture,
   ReceivedHttpRequest,
 } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { expoTransport } from "src/expoTransport";
 import { createFakeExpoFileSystem } from "src/fakeExpoFileSystem.fixture";
 import type { FakeUpload } from "src/fakeExpoFileSystem.fixture";
+import { expect, test } from "vitest";
 
 // Named unlike the request's file, as a picked file is.
 const PICKED = "file:///picker/7F3A91C2.bin";
@@ -98,7 +97,7 @@ const createFixture = (
 };
 
 test("expoTransport passes the transport conformance suite for file URIs and for bytes", async () => {
-  const kinds: Array<"uri" | "bytes"> = ["uri", "bytes"];
+  const kinds: ("uri" | "bytes")[] = ["uri", "bytes"];
 
   for (const kind of kinds) {
     const { passed } = await testHttpTransport({

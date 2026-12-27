@@ -1,8 +1,7 @@
 import type { ReadResult } from "@priemskiyyy/porter";
-import type React from "react";
-
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import { noticeStyles } from "example-shared/ui/styles/noticeStyles";
+import type React from "react";
 
 type NoteAnswerProps = { answer: ReadResult<string> | null };
 

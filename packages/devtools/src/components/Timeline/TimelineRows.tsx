@@ -1,6 +1,5 @@
 import { For, Show } from "solid-js";
 import type { JSX } from "solid-js";
-
 import { EventRow } from "src/components/Timeline/EventRow";
 import { useTimeline } from "src/components/Timeline/useTimeline";
 import { MAX_EVENT_ROWS } from "src/utils/constants/limits";

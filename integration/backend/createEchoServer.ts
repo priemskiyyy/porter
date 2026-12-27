@@ -5,7 +5,6 @@ import type {
   ServerResponse,
 } from "node:http";
 import type { z } from "zod";
-
 import { readBody } from "porter-integration/backend/readBody";
 import { echoAnswer, readJson } from "porter-integration/backend/requests";
 
@@ -46,15 +45,13 @@ const EMPTY_FILE: RecordedFile = { field: "", name: "", type: null, bytes: [] };
 
 const getHeaders = (headers: IncomingHttpHeaders) =>
   Object.fromEntries(
-    Object.entries(headers).flatMap(
-      ([name, value]): Array<[string, string]> => {
-        if (value === undefined) {
-          return [];
-        }
+    Object.entries(headers).flatMap(([name, value]): [string, string][] => {
+      if (value === undefined) {
+        return [];
+      }
 
-        return [[name, Array.isArray(value) ? value.join(", ") : value]];
-      },
-    ),
+      return [[name, Array.isArray(value) ? value.join(", ") : value]];
+    }),
   );
 
 const getBody = async (

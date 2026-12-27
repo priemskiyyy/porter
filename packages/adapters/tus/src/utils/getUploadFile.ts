@@ -1,5 +1,4 @@
 import type { WriteMode, WriteRequest } from "@priemskiyyy/porter";
-
 import { getFileName } from "src/utils/getFileName";
 
 // The browser reader of tus-js-client slices a Blob; its React Native branch

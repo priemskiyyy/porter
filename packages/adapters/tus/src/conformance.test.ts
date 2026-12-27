@@ -1,9 +1,8 @@
 import { source } from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
-import { expect, test } from "vitest";
-
 import { createFakeTus } from "src/fakeTus.fixture";
 import { tus } from "src/tus";
+import { expect, test } from "vitest";
 
 test("tus passes the adapter conformance suite", async () => {
   let latest = createFakeTus();

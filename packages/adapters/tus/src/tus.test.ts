@@ -7,13 +7,12 @@ import type {
   WriteMode,
   WriteRequest,
 } from "@priemskiyyy/porter";
-import { expect, test } from "vitest";
-
 import { createFakeTus } from "src/fakeTus.fixture";
 import type { FakeFailure } from "src/fakeTus.fixture";
 import { tus } from "src/tus";
 import type { TusLike } from "src/types/TusLike";
 import type { TusOptions } from "src/types/TusOptions";
+import { expect, test } from "vitest";
 
 const ENDPOINT = "https://tus.example/files/";
 const FIRST = `${ENDPOINT}1`;
@@ -287,7 +286,7 @@ test("a cancel while the last chunk is on the wire ends unknown, and while an ea
     [4, 4],
     [5, 5],
     [5, 0],
-  ] satisfies Array<[number, number]>) {
+  ] satisfies [number, number][]) {
     const { fake, write } = createPorter({ chunkSize });
     const held = fake.hold("PATCH", offset);
     const transfer = write();
@@ -363,8 +362,7 @@ test("a URI of unstated size that is not empty is retried in create when its cre
 });
 
 test("a metadata key that is empty, has a space or a comma, or is not ASCII fails UNSUPPORTED before any request", async () => {
-  const answers: Array<{ code: PorterErrorCode; effect: DestinationEffect }> =
-    [];
+  const answers: { code: PorterErrorCode; effect: DestinationEffect }[] = [];
 
   for (const key of ["", "object name", "a,b", "objectNamé"]) {
     const { fake, write } = createPorter(
@@ -449,7 +447,7 @@ test("a chunkSize that is not a positive integer throws INVALID_CONFIGURATION", 
 });
 
 test("the metadata and headers functions receive the request, and what they answer is sent", async () => {
-  const seen: Array<WriteRequest<"blob" | "bytes" | "uri", WriteMode>> = [];
+  const seen: WriteRequest<"blob" | "bytes" | "uri", WriteMode>[] = [];
 
   const { fake, porter } = createPorter({
     metadata: (request) => {
@@ -588,7 +586,7 @@ test("a URI the SDK cannot open fails SOURCE_UNREADABLE before any request", asy
 });
 
 test("each failing status maps to its code, with the SDK's error as cause and not in the message", async () => {
-  const cases: Array<[FakeFailure, PorterErrorCode]> = [
+  const cases: [FakeFailure, PorterErrorCode][] = [
     [{ method: "POST", status: 401 }, "UNAUTHORIZED"],
     [{ method: "POST", status: 403 }, "UNAUTHORIZED"],
     [{ method: "POST", status: 404 }, "NOT_FOUND"],
@@ -606,7 +604,7 @@ test("each failing status maps to its code, with the SDK's error as cause and no
     [{ method: "PATCH", status: null }, "NETWORK"],
   ];
 
-  const answers: Array<{ code: PorterErrorCode; message: string } | null> = [];
+  const answers: ({ code: PorterErrorCode; message: string } | null)[] = [];
 
   for (const [failure] of cases) {
     const { fake, write } = createPorter({}, 1);

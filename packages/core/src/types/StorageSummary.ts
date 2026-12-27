@@ -13,6 +13,6 @@ import type { WriteMode } from "src/types/WriteMode";
 export type StorageSummary = {
   name: string;
   adapter: string;
-  operations: Array<"write" | "stat" | "read" | "remove" | "access">;
+  operations: ("write" | "stat" | "read" | "remove" | "access")[];
   write: { sources: SourceKind[]; modes: WriteMode[] } | null;
 };

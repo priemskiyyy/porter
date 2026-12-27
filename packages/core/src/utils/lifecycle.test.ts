@@ -1,6 +1,4 @@
 import { getEventListeners } from "node:events";
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
 import type { AdapterCommit } from "src/types/AdapterCommit";
 import type { AttemptContext } from "src/types/AttemptContext";
@@ -9,10 +7,11 @@ import type { Transfer } from "src/types/Transfer";
 import type { TransferState } from "src/types/TransferState";
 import type { WriteMode } from "src/types/WriteMode";
 import type { WriteOperation } from "src/types/WriteOperation";
-import { METADATA } from "src/utils/porter.fixture";
 import { Porter } from "src/utils/Porter";
+import { METADATA } from "src/utils/porter.fixture";
 import { PorterError } from "src/utils/PorterError";
 import { source } from "src/utils/source";
+import { expect, test } from "vitest";
 
 const SEEDS = 1500;
 const STEPS = 60;

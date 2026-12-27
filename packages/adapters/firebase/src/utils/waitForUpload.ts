@@ -1,6 +1,5 @@
 import { PorterError } from "@priemskiyyy/porter";
 import type { AttemptContext } from "@priemskiyyy/porter";
-
 import type { FirebaseMetadataLike } from "src/types/FirebaseMetadataLike";
 import type { FirebaseUploadTaskLike } from "src/types/FirebaseUploadTaskLike";
 import { REFUSED_ERRORS } from "src/utils/constants/firebase";

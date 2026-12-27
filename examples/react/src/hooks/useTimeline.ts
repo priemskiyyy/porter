@@ -1,6 +1,5 @@
 import { usePorter } from "@priemskiyyy/porter-react";
 import { useEffect, useRef, useState } from "react";
-
 import type { TimelineEntry } from "src/types/TimelineEntry";
 import { TIMELINE_LENGTH } from "src/utils/constants/timeline";
 

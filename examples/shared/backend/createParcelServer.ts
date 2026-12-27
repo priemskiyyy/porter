@@ -5,7 +5,6 @@ import type {
   HttpUploadPlan,
   HttpUploadReceipt,
 } from "@priemskiyyy/porter-http";
-
 import { BUCKET_ORIGIN } from "example-shared/backend/constants/bucket";
 import { getSignedHeaders } from "example-shared/backend/getSignedHeaders";
 import type { Grants } from "example-shared/backend/types/Grants";

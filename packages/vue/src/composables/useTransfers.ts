@@ -1,8 +1,7 @@
 import type { Transfer } from "@priemskiyyy/porter";
-import type { ComputedRef } from "vue";
-
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { usePorter } from "src/composables/usePorter";
+import type { ComputedRef } from "vue";
 
 // Interned, so every server render reads one reference, and frozen like
 // every list Porter publishes.

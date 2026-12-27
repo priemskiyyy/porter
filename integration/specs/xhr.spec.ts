@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-
 import { TRANSPORT_CHECKS } from "porter-integration/specs/expectations";
 
 test.beforeEach(async ({ page }) => {

@@ -1,13 +1,12 @@
 import type { Transfer } from "@priemskiyyy/porter";
 import { useTransfer } from "@priemskiyyy/porter-solid";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { formatFileName } from "example-shared/formatting/formatFileName";
 import { formatProgress } from "example-shared/formatting/formatProgress";
 import { ICONS } from "example-shared/ui/constants/icons";
-import { isTransferEnded } from "example-shared/utils/isTransferEnded";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import { isTransferEnded } from "example-shared/utils/isTransferEnded";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { TransferProgressBar } from "src/components/Transfer/TransferProgressBar";
 import { TransferStatusBadge } from "src/components/Transfer/TransferStatusBadge";

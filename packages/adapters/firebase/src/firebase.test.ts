@@ -5,11 +5,10 @@ import type {
   Source,
 } from "@priemskiyyy/porter";
 import { createTestClock } from "@priemskiyyy/porter/mock";
-import { expect, test } from "vitest";
-
 import { createFakeFirebaseStorage } from "src/fakeFirebaseStorage.fixture";
 import type { FakeUploadAnswer } from "src/fakeFirebaseStorage.fixture";
 import { firebase } from "src/firebase";
+import { expect, test } from "vitest";
 
 const encoder = new TextEncoder();
 
@@ -160,7 +159,7 @@ test("a transfer cancelled mid-upload ends cancelled with an unknown effect", as
   ]);
 });
 
-const FAILURES: Array<[string, PorterErrorCode, DestinationEffect]> = [
+const FAILURES: [string, PorterErrorCode, DestinationEffect][] = [
   ["storage/unauthorized", "UNAUTHORIZED", "none"],
   ["storage/unauthenticated", "UNAUTHORIZED", "none"],
   ["storage/unauthorized-app", "UNAUTHORIZED", "none"],

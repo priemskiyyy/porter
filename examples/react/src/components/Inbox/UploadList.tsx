@@ -1,7 +1,6 @@
 import { TrayIcon } from "@phosphor-icons/react";
 import { useTransfers } from "@priemskiyyy/porter-react";
 import type React from "react";
-
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { UploadRow } from "src/components/Inbox/UploadRow";
 

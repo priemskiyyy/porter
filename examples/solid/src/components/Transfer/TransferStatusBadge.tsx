@@ -1,9 +1,8 @@
 import type { TransferState } from "@priemskiyyy/porter";
-import type { Component } from "solid-js";
-
 import { formatTransferStatus } from "example-shared/formatting/formatTransferStatus";
 import { STATUS_ICONS } from "example-shared/ui/constants/icons";
 import { STATUS_TONES } from "example-shared/ui/constants/tones";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 

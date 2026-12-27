@@ -1,7 +1,6 @@
+import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import { createParcelRuntime } from "example-shared/runtime/createParcelRuntime";
 import { Application } from "src/Application";
 import "src/styles.css";
 

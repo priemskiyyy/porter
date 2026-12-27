@@ -3,9 +3,6 @@ import { PorterError, source } from "@priemskiyyy/porter";
 import type { WriteMode } from "@priemskiyyy/porter";
 import { usePorter } from "@priemskiyyy/porter-react";
 import clsx from "clsx";
-import type React from "react";
-import { useState } from "react";
-
 import type { ParcelServer } from "example-shared/backend/types/ParcelServer";
 import { ERROR_WORDS } from "example-shared/formatting/constants/errorWords";
 import {
@@ -14,6 +11,8 @@ import {
 } from "example-shared/parcel/constants/limits";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { noticeStyles } from "example-shared/ui/styles/noticeStyles";
+import { useState } from "react";
+import type React from "react";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { FilePicker } from "src/components/Inbox/FilePicker";
 import { NoteEditor } from "src/components/Inbox/NoteEditor";

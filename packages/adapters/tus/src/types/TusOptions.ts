@@ -1,5 +1,4 @@
 import type { WriteMode, WriteRequest } from "@priemskiyyy/porter";
-
 import type { TusLike } from "src/types/TusLike";
 
 /**
