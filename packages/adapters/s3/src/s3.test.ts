@@ -862,6 +862,54 @@ test("cancelling a multipart upload aborts it once its attempt settled", async (
   ]);
 });
 
+test.each<{ act: "cancel" | "dispose"; at: "stage" | "effect" }>([
+  { act: "cancel", at: "stage" },
+  { act: "dispose", at: "stage" },
+  { act: "cancel", at: "effect" },
+])(
+  "a listener that calls $act at the $at of the end stops the upload before your backend completes it",
+  async ({ act, at }) => {
+    const { porter, uploads, calls } = createPorter();
+
+    const transfer = uploads
+      .file("cat.mp4")
+      .write(video(12 * MIB), { mode: "create" });
+
+    transfer.state.subscribe(() => {
+      const state = transfer.state.get();
+
+      if (
+        state.status !== "running" ||
+        state.stage !== "finalizing" ||
+        state.effect !== (at === "stage" ? "none" : "unknown")
+      ) {
+        return;
+      }
+
+      if (act === "cancel") {
+        transfer.cancel();
+      } else {
+        porter.dispose();
+      }
+    });
+
+    expect(await transfer.result).toMatchObject({
+      status: "cancelled",
+      effect: at === "stage" ? "none" : "unknown",
+    });
+
+    await flush();
+
+    expect(calls).toEqual([
+      "create",
+      "sign part 1",
+      "sign part 2",
+      "sign part 3",
+      "abort upload-1",
+    ]);
+  },
+);
+
 test("a signal aborted while a part uploads stops before the next part is signed", async () => {
   const { transport, sent } = createFakeTransport();
   const backend = createStorage(transport);

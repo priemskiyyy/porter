@@ -162,6 +162,13 @@ export const mutants = [
     describes: "a completed S3 multipart upload aborted by its cleanup",
   },
   {
+    file: "packages/adapters/s3/src/utils/createMultipartSession.ts",
+    find: "    throwIfCancelled(signal);\n\n    const metadata",
+    replace: "    const metadata",
+    describes:
+      "an S3 multipart upload stopped as its last stage was told completed anyway",
+  },
+  {
     file: "packages/adapters/supabase/src/supabase.ts",
     find: "      if (status !== null && status < 500) {",
     replace: "      if (true) {",
@@ -581,9 +588,15 @@ export const mutants = [
   },
   {
     file: "packages/core/src/testing/testStorageAdapter.ts",
-    find: "      assert(\n        cancelled,",
-    replace: "      assert(\n        true,",
+    find: "        await cancelAfter(subject, 0),",
+    replace: "        true,",
     describes: "the cancel check passed an adapter it never managed to cancel",
+  },
+  {
+    file: "packages/core/src/testing/testStorageAdapter.ts",
+    find: "      while (await cancelAfter(subject, told)) {",
+    replace: "      while (false) {",
+    describes: "the cancel check stopped a write only as it began to transfer",
   },
   {
     file: "packages/core/src/utils/internal/runtime/Runtime.ts",
