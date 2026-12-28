@@ -1,5 +1,9 @@
 import { PorterError, source } from "@priemskiyyy/porter";
-import type { HttpRequest, HttpResponse } from "@priemskiyyy/porter";
+import type {
+  FileMetadata,
+  HttpRequest,
+  HttpResponse,
+} from "@priemskiyyy/porter";
 import { testStorageAdapter } from "@priemskiyyy/porter/testing";
 import { createFakeTransport } from "src/fakeTransport.fixture";
 import { s3 } from "src/s3";
@@ -30,12 +34,58 @@ const MULTIPART: S3MultipartOptions<"upsert"> = {
   abort: async () => {},
 };
 
+// A bucket of its own for each adapter, and a backend that knows what it completed.
+const createMultipartStorage = (
+  transport: ReturnType<typeof createFakeTransport>["transport"],
+  complete: typeof MULTIPART.complete,
+) => {
+  const objects = new Map<string, FileMetadata>();
+
+  const storage = s3({
+    transport,
+    modes: ["upsert"],
+    sign: async () => ({ request: PUT }),
+    multipart: {
+      ...MULTIPART,
+      complete: async (receipt, options) => {
+        const metadata = await complete(receipt, options);
+
+        objects.set(receipt.intent.key, metadata);
+
+        return metadata;
+      },
+    },
+  });
+
+  return Object.freeze({
+    ...storage,
+    operations: {
+      ...storage.operations,
+      stat: async (key: string) => objects.get(key) ?? null,
+    },
+  });
+};
+
 // Write only, so the stat, read, remove and access checks do not apply.
 const WRITE_ONLY_CHECKS = [
   "constructing the adapter calls the provider nothing",
   "a write succeeds with a committed effect and progress within its total",
   "a write the provider refuses ends with no effect",
   "a write whose answer was lost ends unknown, never none",
+];
+
+// The backend answers a stat as well, so what a stopped upload left behind is looked at.
+const STAT_CHECKS = [
+  "constructing the adapter calls the provider nothing",
+  "a write succeeds with a committed effect and progress within its total",
+  "a written file stats with its size and content type",
+  "an empty file writes and reads back",
+  "a key inside a scope nests there and never collides with a flat key",
+  "upsert replaces an existing file",
+  "a write cancelled once it began to transfer stored nothing unless it says so",
+  "a write the provider refuses ends with no effect",
+  "a write whose answer was lost ends unknown, never none",
+  "a missing file stats as missing",
 ];
 
 test("s3 passes the adapter conformance suite with single-request uploads", async () => {
@@ -82,21 +132,16 @@ test("s3 passes the adapter conformance suite with multipart uploads", async () 
       lost = false;
       latest = createFakeTransport(script);
 
-      return s3({
-        transport: latest.transport,
-        modes: ["upsert"],
-        sign: async () => ({ request: PUT }),
-        multipart: {
-          ...MULTIPART,
-          complete: async (receipt, options) => {
-            if (lost) {
-              throw new PorterError({ code: "NETWORK" });
-            }
+      return createMultipartStorage(
+        latest.transport,
+        async (receipt, options) => {
+          if (lost) {
+            throw new PorterError({ code: "NETWORK" });
+          }
 
-            return MULTIPART.complete(receipt, options);
-          },
+          return MULTIPART.complete(receipt, options);
         },
-      });
+      );
     },
     source: (bytes, hints) => source.bytes(bytes, hints),
     calls: () => latest.sent.length,
@@ -112,5 +157,5 @@ test("s3 passes the adapter conformance suite with multipart uploads", async () 
     },
   });
 
-  expect(passed).toEqual(WRITE_ONLY_CHECKS);
+  expect(passed).toEqual(STAT_CHECKS);
 });

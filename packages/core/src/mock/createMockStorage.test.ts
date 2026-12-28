@@ -4,6 +4,7 @@ import { testStorageAdapter } from "src/testing/testStorageAdapter";
 import type { WriteRequest } from "src/types/WriteRequest";
 import { Porter } from "src/utils/Porter";
 import { flush, note } from "src/utils/porter.fixture";
+import { PorterError } from "src/utils/PorterError";
 import { source } from "src/utils/source";
 import { expect, test } from "vitest";
 
@@ -100,6 +101,54 @@ test("a suite run against an adapter that writes despite an abort names the chec
 
   await expect(run).rejects.toThrow(
     'careless failed "a write cancelled once it began to transfer stored nothing unless it says so".',
+  );
+});
+
+test("a suite run against an adapter that looks at the signal too early names the check it failed", async () => {
+  const early = createMockStorage();
+
+  const run = testStorageAdapter({
+    name: "early",
+    create: () => {
+      const { storage } = createMockStorage();
+      const write = storage.operations.write;
+
+      return {
+        ...storage,
+        operations: {
+          ...storage.operations,
+          write: {
+            ...write,
+            createSession: (request: WriteRequest<"bytes" | "blob">) => {
+              const session = write.createSession(request);
+
+              return {
+                run: async (context) => {
+                  context.stage("transferring");
+
+                  if (context.signal.aborted) {
+                    throw new PorterError({ code: "CANCELLED" });
+                  }
+
+                  context.stage("finalizing");
+
+                  return session.run({
+                    ...context,
+                    signal: new AbortController().signal,
+                  });
+                },
+              };
+            },
+          },
+        },
+      };
+    },
+    source: (bytes, hints) => source.bytes(bytes, hints),
+    calls: () => early.control.calls().length,
+  });
+
+  await expect(run).rejects.toThrow(
+    'early failed "a write cancelled once it began to transfer stored nothing unless it says so".',
   );
 });
 

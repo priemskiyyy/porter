@@ -2,6 +2,7 @@ import type { ConformanceReport } from "src/testing/types/ConformanceReport";
 import type { StorageAdapterHarness } from "src/testing/types/StorageAdapterHarness";
 import type { FullFile } from "src/types/internal/FullFile";
 import type { StorageOperations } from "src/types/StorageOperations";
+import type { TransferState } from "src/types/TransferState";
 import type { WriteMode } from "src/types/WriteMode";
 import { freezeList } from "src/utils/common/freezeList";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
@@ -107,6 +108,54 @@ const waitForIdle = (runtime: Runtime) =>
 
     check();
   });
+
+const hasBegun = (state: TransferState) =>
+  state.status === "running" &&
+  (state.stage !== "preparing" ||
+    state.effect !== "none" ||
+    state.progress.transferred > 0);
+
+// Cancels a write from inside of the listener that hears its next state, once
+// it told this many since it began to transfer. Answers whether it got so far.
+const cancelAfter = async (
+  { file, write, operations, runtime }: Subject,
+  count: number,
+) => {
+  const target = file(`interrupted-${count}.txt`);
+  const transfer = write(target, FIRST, getMode(operations));
+  let told = 0;
+  let cancelled = false;
+
+  const stop = transfer.state.subscribe(() => {
+    if (cancelled || !hasBegun(transfer.state.get())) {
+      return;
+    }
+
+    if (told === count) {
+      cancelled = true;
+      transfer.cancel();
+
+      return;
+    }
+
+    told += 1;
+  });
+
+  const outcome = await transfer.result;
+
+  stop();
+  await waitForIdle(runtime);
+
+  // An effect of unknown owns up to a write that got past the cancel.
+  if (outcome.status === "cancelled" && outcome.effect === "none") {
+    assert(
+      await isMissing(target, operations),
+      "A write that ended cancelled with no effect still stored the file.",
+    );
+  }
+
+  return cancelled;
+};
 
 // Each check runs against its own adapter and Porter runtime, so no check can
 // pass on what another one left behind.
@@ -276,45 +325,17 @@ const CHECKS: Check[] = [
   {
     name: "a write cancelled once it began to transfer stored nothing unless it says so",
     applies: (operations) => hasWrite(operations) && canInspect(operations),
-    run: async ({ file, write, operations, runtime }) => {
-      const target = file("interrupted.txt");
-      const transfer = write(target, FIRST, getMode(operations));
-      let cancelled = false;
-
-      const stop = transfer.state.subscribe(() => {
-        const state = transfer.state.get();
-
-        if (
-          !cancelled &&
-          state.status === "running" &&
-          (state.stage !== "preparing" ||
-            state.effect !== "none" ||
-            state.progress.transferred > 0)
-        ) {
-          cancelled = true;
-          transfer.cancel();
-        }
-      });
-
-      const outcome = await transfer.result;
-
-      stop();
-      await waitForIdle(runtime);
-
+    run: async (subject) => {
       assert(
-        cancelled,
+        await cancelAfter(subject, 0),
         "The write reported no stage, progress or effect, so it never began to transfer and the cancel was never tried.",
       );
 
-      // An effect of unknown owns up to a write that got past the cancel.
-      if (outcome.status !== "cancelled" || outcome.effect !== "none") {
-        return;
-      }
+      let told = 1;
 
-      assert(
-        await isMissing(target, operations),
-        "A write that ended cancelled with no effect still stored the file.",
-      );
+      while (await cancelAfter(subject, told)) {
+        told += 1;
+      }
     },
   },
   {

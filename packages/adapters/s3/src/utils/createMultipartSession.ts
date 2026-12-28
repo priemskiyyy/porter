@@ -112,9 +112,10 @@ export const createMultipartSession = <
 
     // The object does not exist before CompleteMultipartUpload, so until
     // now nothing could have changed the key.
-    throwIfCancelled(signal);
     stage("finalizing");
     effect("unknown");
+    // Asked last: whoever heard of the stage may have cancelled, and your backend need not look at the signal.
+    throwIfCancelled(signal);
 
     const metadata = await multipart.complete(
       { intent, uploadId: upload, parts: [...parts] },

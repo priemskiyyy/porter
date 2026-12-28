@@ -23,25 +23,25 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "4deecb20e4f59eba13788fceabb00a42953f6389069eeba69da36f5393d9dbbb",
+      "fingerprint": "f1a8c29f2e74e683aef0379d8e19cd66278e3808d6672b73323c127c7fe53f08",
       "snapshot": {
         "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
-        "docs/writing-an-adapter.md": "a9861f95edc6f9a8b4bcbfb150c0d26fcf93bfe5547d0a40cbe481e5c36657a8",
+        "docs/writing-an-adapter.md": "c8abe415eac8d6282f48b188024a26afe96100bbfba3aab5904f5a115d66afb3",
         "packages/core/skills/write-adapter/SKILL.md": "90104d1974059987bc6a60214c44b835bf3611932128a5580399d5b5ff38497d",
-        "packages/core/src/testing/testStorageAdapter.ts": "d102cf4e7ff47a87da0ea4fafc76ca65ae48b02bf38a185651ad76a60f941226",
+        "packages/core/src/testing/testStorageAdapter.ts": "bc07b6e10595516c2e4e92cdbf6bb755e46ccf1654921ac9d50898de6ddf1b12",
         "packages/core/src/types/AttemptContext.ts": "ea0368b2e27aeddcaac8e92984b3709286601c6fce6b6b5e3b2d6a5d91db46f0",
         "packages/core/src/types/StorageAdapter.ts": "f403a28d988cda3e3a0c5bb94fb354895618be94d6f587a08462e4c3f623d625",
         "packages/core/src/types/WriteOperation.ts": "9c8c6cd4d681cf9023542b23c4a629eaf194aba1eb94a52c55d829e2b7042e6d"
       },
-      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
-      "outcome": "updated",
-      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "head": "1109d24399218b67e121396a4b4060735531f528",
+      "outcome": "no-change",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at be8947918749abf8544854a3ceb36308bda08ba1"
+        "Changed: docs/writing-an-adapter.md, packages/core/src/testing/testStorageAdapter.ts at 1109d24399218b67e121396a4b4060735531f528"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2a5139c9020f709e76f4bad92e0e3542dac7a280af0de5038e90ebc49bc8542b",
+      "fingerprint": "2909dd0193afc5b0c9e6fb8115889d9561182758f1793df35232a4ccde495afd",
       "snapshot": {
         "_artifacts/domain_map.yaml": "4be1c727612eafeb8f83eb30ab0ac75f0ffe995dfe3f09a810b4384a6ac37caa",
         "_artifacts/skill_spec.md": "3b05992f266337ea54baa55ebddc536c2e83320bf2fc2d315c939fb6daa4b688",
@@ -51,10 +51,10 @@
         "docs/retries-and-cancellation.md": "fb769f7a9e4385b9bbdd7d0728a5a162e3d68ee6eedf02e96dfd966868445d16",
         "docs/testing.md": "7e332ff474cd901697ffccbf0efe9f317537037aa018b6c632d3934043090bee",
         "docs/transfers.md": "57b6dc41222b1a64c46f8538934486f520ea8a8478be95f7b48e84ecb7f8465d",
-        "docs/writing-an-adapter.md": "a9861f95edc6f9a8b4bcbfb150c0d26fcf93bfe5547d0a40cbe481e5c36657a8",
+        "docs/writing-an-adapter.md": "c8abe415eac8d6282f48b188024a26afe96100bbfba3aab5904f5a115d66afb3",
         "packages/core/skills/porter-transfers/SKILL.md": "925801c704d89b2d5f6e3b0069d94543d7a5efff27d3ae43ae85932fb8cd40cd",
         "packages/core/skills/write-adapter/SKILL.md": "90104d1974059987bc6a60214c44b835bf3611932128a5580399d5b5ff38497d",
-        "packages/core/src/testing/testStorageAdapter.ts": "d102cf4e7ff47a87da0ea4fafc76ca65ae48b02bf38a185651ad76a60f941226",
+        "packages/core/src/testing/testStorageAdapter.ts": "bc07b6e10595516c2e4e92cdbf6bb755e46ccf1654921ac9d50898de6ddf1b12",
         "packages/core/src/types/AttemptContext.ts": "ea0368b2e27aeddcaac8e92984b3709286601c6fce6b6b5e3b2d6a5d91db46f0",
         "packages/core/src/types/StorageAdapter.ts": "f403a28d988cda3e3a0c5bb94fb354895618be94d6f587a08462e4c3f623d625",
         "packages/core/src/types/TransferState.ts": "50fc4a5deda72561834763e167d50b6a7e1d9753dfe4a7da089c052885b239fa",
@@ -62,23 +62,23 @@
         "packages/core/src/utils/Porter.ts": "e52a3b0bb651e8ef8d5623c3e0cafe4a9cc2611a26d03fe7bec8d8fbaee39bb3",
         "packages/core/src/utils/internal/transfers/TransferExecution.ts": "d0debc0ed00b49ab424c7b518f3d859d117b1b7e3f6e289a9772737e98fb041b"
       },
-      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
-      "outcome": "updated",
-      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
+      "head": "1109d24399218b67e121396a4b4060735531f528",
+      "outcome": "no-change",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
       "evidence": [
-        "Changed: docs/reads.md, docs/retries-and-cancellation.md, docs/writing-an-adapter.md, packages/core/skills/porter-transfers/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/utils/Porter.ts, packages/core/src/utils/internal/transfers/TransferExecution.ts at be8947918749abf8544854a3ceb36308bda08ba1"
+        "Changed: docs/writing-an-adapter.md, packages/core/src/testing/testStorageAdapter.ts at 1109d24399218b67e121396a4b4060735531f528"
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "6c45bd09ad988b3d61ff17ffdd6739fc6db69ba7d667f1fe7ba987a7c2b853b2",
+      "fingerprint": "a626ba614f6df50df92c70019337aba4ada8481d98e5bf58b622e0dcff2467db",
       "snapshot": {
-        "CHANGELOG.md": "a17d5320425639089f46a7cd22d953cc6d311d5650eb63d6af5e173fba32e48c"
+        "CHANGELOG.md": "4553e2e27f62257ba769c0d884e7221ff232e70afc36bcba13be24d65d311904"
       },
-      "head": "99a65bd7c19a67250f367a4f2ea84340021a84d4",
+      "head": "1109d24399218b67e121396a4b4060735531f528",
       "outcome": "no-change",
-      "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
       "evidence": [
-        "Changed: CHANGELOG.md at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
+        "Changed: CHANGELOG.md at 1109d24399218b67e121396a4b4060735531f528"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -878,15 +878,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "fb17f35f496a5328b1d4575fc57355855096090d154624d8badd96f3f9a1b958",
+      "fingerprint": "91f141921092072bdf5515782bf3e4f0468369095b7027d28a01f9976617cf7e",
       "snapshot": {
-        "scripts/mutants.mjs": "0120124ed3f91857854a5b1df9036ecf5cdfe368e02395fe7620192c9e5dc5df"
+        "scripts/mutants.mjs": "9d07f113061d6d1426f77b1784808f298d84c2e0718ff0ffe5aff15e0c38d118"
       },
-      "head": "99a65bd7c19a67250f367a4f2ea84340021a84d4",
+      "head": "1109d24399218b67e121396a4b4060735531f528",
       "outcome": "no-change",
-      "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
+        "Changed: scripts/mutants.mjs at 1109d24399218b67e121396a4b4060735531f528"
       ]
     },
     "source:packages/core/src/utils/internal/transfers/TransferRegistry.ts": {
@@ -911,6 +911,54 @@
       "reason": "The skills say nothing about a snapshot that is read inside of a listener. For the repository and the diagnostics page only.",
       "evidence": [
         "Changed: packages/core/src/utils/reentrancy.test.ts at 99a65bd7c19a67250f367a4f2ea84340021a84d4"
+      ]
+    },
+    "source:packages/adapters/s3/src/conformance.test.ts": {
+      "fingerprint": "cb313ac96293753580b9f1af2d0207fadf3c03e4be2a29503404c776e5f2c9cf",
+      "snapshot": {
+        "packages/adapters/s3/src/conformance.test.ts": "0e5c8906e5559075866779955febc6999476c611351c7c0f76429765c4b767ad"
+      },
+      "head": "1109d24399218b67e121396a4b4060735531f528",
+      "outcome": "no-change",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
+      "evidence": [
+        "Changed: packages/adapters/s3/src/conformance.test.ts at 1109d24399218b67e121396a4b4060735531f528"
+      ]
+    },
+    "source:packages/adapters/s3/src/s3.test.ts": {
+      "fingerprint": "68ffd555fc664163b61e8c9d6fca48927ca37c541ab74612feebfcaa557973b5",
+      "snapshot": {
+        "packages/adapters/s3/src/s3.test.ts": "39ccabbe53e4afff048e4e0898fe2d7c7085ea739184fd77c719f50121213eac"
+      },
+      "head": "1109d24399218b67e121396a4b4060735531f528",
+      "outcome": "no-change",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
+      "evidence": [
+        "Changed: packages/adapters/s3/src/s3.test.ts at 1109d24399218b67e121396a4b4060735531f528"
+      ]
+    },
+    "source:packages/adapters/s3/src/utils/createMultipartSession.ts": {
+      "fingerprint": "a440b011f82f3377654bdf09f197c2b12cc046b39f3c731dd3aa999742ae28a8",
+      "snapshot": {
+        "packages/adapters/s3/src/utils/createMultipartSession.ts": "9ec1b6a213398651599c80cd467b2d724c62eb9636983213aa484dc8874e6388"
+      },
+      "head": "1109d24399218b67e121396a4b4060735531f528",
+      "outcome": "no-change",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
+      "evidence": [
+        "Changed: packages/adapters/s3/src/utils/createMultipartSession.ts at 1109d24399218b67e121396a4b4060735531f528"
+      ]
+    },
+    "source:packages/core/src/mock/createMockStorage.test.ts": {
+      "fingerprint": "9092122df34a39325691bbe71258a18224a0de46133b5d4ea78e77ce005b44f7",
+      "snapshot": {
+        "packages/core/src/mock/createMockStorage.test.ts": "2a6d9e3d183946eeefa4a2808002e1a6a2e1c6f4b68023afdec1cd935b876f35"
+      },
+      "head": "1109d24399218b67e121396a4b4060735531f528",
+      "outcome": "no-change",
+      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
+      "evidence": [
+        "Changed: packages/core/src/mock/createMockStorage.test.ts at 1109d24399218b67e121396a4b4060735531f528"
       ]
     }
   }
