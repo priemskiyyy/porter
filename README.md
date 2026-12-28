@@ -85,7 +85,7 @@ Every package is ESM only, side-effect free and typed. The core has no dependenc
 
 ## Status
 
-Nothing is published yet, and the API may still change before the first release.
+The API may still change between minor versions.
 
 The adapters are tested against fakes modelled on named SDK versions and typechecked against the real SDKs. S3, Cloud Storage, tus and HTTP also run against real open-source servers in Docker, Cloud Storage with files of one chunk only, and the Expo adapter runs on the iOS simulator; none has run against a provider's hosted backend. The [verification matrix](docs/verification.md) says exactly what has been exercised and what has not.
 

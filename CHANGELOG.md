@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/porter 0.1.0 - Unreleased
+## @priemskiyyy/porter 0.1.0 - 2026-12-28
 
 - First release. `new Porter({ storages, limits, retry, clock })` over named storages, and `porter.storage(name).scope(...segments).file(name)` for a typed file reference whose methods, sources and modes follow its adapter.
 - `write(source, { mode, metadata, validation, signal, timeout })` returns a `Transfer` at once and starts on a later turn. Its state is `queued`, `running`, `retrying`, `succeeded`, `failed` or `cancelled`, and every snapshot carries the attempt, the progress and the effect: `none`, `unknown` or `committed`. `transfer.result` settles once and never rejects.
@@ -22,33 +22,33 @@
 - The clock can be a class, and an adapter can call each method of `context.clock` without its object. `context.clock` is therefore another object than the one passed in. `createTestClock` never goes back, and `testHttpTransport` judges the progress it saw after the send, so a transport that swallows an error of `progress` no longer passes.
 - Ships two [Intent](https://tanstack.com/intent) skills for coding agents: `porter-transfers` and `write-adapter`.
 
-## @priemskiyyy/porter-react 0.1.0 - Unreleased
+## @priemskiyyy/porter-react 0.1.0 - 2026-12-28
 
 - First release. `PorterProvider`, `usePorter`, `useTransfer`, `useTransfers` and `useDiagnostics`, typed from one `Register` augmentation.
 - The provider owns no lifetime: it never disposes the Porter. The hooks only observe, and read a stable snapshot on the server.
 - Requires `@priemskiyyy/porter` 0.1 and React 19.2.
 - `useDiagnostics` reads an empty snapshot on the server and while hydrating, so a server render never carries another request's transfers and hydration matches.
 
-## @priemskiyyy/porter-vue 0.1.0 - Unreleased
+## @priemskiyyy/porter-vue 0.1.0 - 2026-12-28
 
 - First release. `PorterProvider` and the `usePorter`, `useTransfer`, `useTransfers` and `useDiagnostics` composables, observing from mount, typed from `Register`.
 - Requires `@priemskiyyy/porter` 0.1 and Vue 3.5.
 - `useDiagnostics` starts from an empty snapshot, so a server render and the hydrating pass hold nothing of the server's Porter.
 - The composables read once more after they subscribed, so a change between setup and mount is no longer missed.
 
-## @priemskiyyy/porter-solid 0.1.0 - Unreleased
+## @priemskiyyy/porter-solid 0.1.0 - 2026-12-28
 
 - First release. `PorterProvider` and the `usePorter`, `useTransfer`, `useTransfers` and `useDiagnostics` primitives as tear-free accessors, typed from `Register`.
 - Requires `@priemskiyyy/porter` 0.1 and Solid 1.9.
 - `useDiagnostics` starts from an empty snapshot. A primitive re-reads once after it subscribes, so an effect that ran earlier in the same flush can no longer leave it stale.
 
-## @priemskiyyy/porter-svelte 0.1.0 - Unreleased
+## @priemskiyyy/porter-svelte 0.1.0 - 2026-12-28
 
 - First release. `PorterProvider` and the `usePorter`, `useTransfer`, `useTransfers` and `useDiagnostics` utilities, read through `current`, typed from `Register`.
 - Requires `@priemskiyyy/porter` 0.1 and Svelte 5.29.
 - `useDiagnostics` starts from an empty snapshot. The README states that the utilities are called during component initialization.
 
-## @priemskiyyy/porter-devtools 0.1.0 - Unreleased
+## @priemskiyyy/porter-devtools 0.1.0 - 2026-12-28
 
 - First release. `PorterDevtools`, an in-page inspector in a shadow root that reads only `porter.diagnostics`: the transfers, the storages and what each can do, the queue, and a timeline of events.
 - Wrappers for React, Vue and Solid, and a Svelte attachment, each reading the Porter from its binding's provider.
@@ -59,7 +59,7 @@
 - Ships `THIRD-PARTY-NOTICES.md` with the solid-js licence.
 - The launcher counts every error until somebody looked, also when the timeline dropped its event, and the search matches the time a row shows.
 
-## @priemskiyyy/porter-http 0.1.0 - Unreleased
+## @priemskiyyy/porter-http 0.1.0 - 2026-12-28
 
 - First release. `http({ transport, modes, prepare, complete, response })`: your backend signs a raw or multipart request for every attempt, a transport sends it, and `complete` confirms the file before the write succeeds.
 - A refusal, including `507`, resets the effect to `none`; any other server error may have kept the file, so a `create` is not replayed.
@@ -67,7 +67,7 @@
 - `Retry-After` dates must end in GMT, so a zone-less date is no longer read in the device's time zone.
 - `complete` is retried only when it throws a `PorterError` with `NETWORK`, `RATE_LIMITED` or `UNAVAILABLE`, and the README says how to map a plain error.
 
-## @priemskiyyy/porter-xhr 0.1.0 - Unreleased
+## @priemskiyyy/porter-xhr 0.1.0 - 2026-12-28
 
 - First release. `xhrTransport()`: bytes and Blobs, whole or one byte range, as a raw body or a multipart form, with upload progress, in browsers, and raw bodies in React Native. A form in React Native is refused with `UNSUPPORTED` before any request, since React Native's `FormData` sends a file part built in JavaScript empty.
 - A request the platform cannot make, such as a header value above U+00FF, is refused `UNSUPPORTED` before anything is sent.
@@ -75,21 +75,21 @@
 - The method-override headers are refused only for CONNECT, TRACE and TRACK. `XMLHttpRequestLike.getAllResponseHeaders` is typed `string | null`.
 - A request that could not be made is refused before it was sent, with the effect `none`.
 
-## @priemskiyyy/porter-s3 0.1.0 - Unreleased
+## @priemskiyyy/porter-s3 0.1.0 - 2026-12-28
 
 - First release. `s3({ transport, modes, sign, multipart, complete })` for S3, R2, MinIO and other S3-compatible stores through presigned requests: one PUT or POST policy form below the threshold, parts above it, and a retry that picks up after the last part S3 acknowledged.
 - The effect is `none` for a request the transport never sent and for any 4xx. A 408 and S3's 409 `ConditionalRequestConflict` are retried.
 - A 400 is read by its `<Code>` (`RequestTimeout` is retried; `EntityTooLarge` and `EntityTooSmall` are `SIZE_LIMIT`), and a 501 is `PROVIDER` with effect `none`. `Retry-After` dates must end in GMT.
 - A multipart upload that a listener cancels as its last stage is told is not completed, and its parts are freed. It was reported as `cancelled` with the effect `none` while your backend was still asked to complete it.
 
-## @priemskiyyy/porter-gcs 0.1.0 - Unreleased
+## @priemskiyyy/porter-gcs 0.1.0 - 2026-12-28
 
 - First release. `gcs({ transport, modes, open, complete, chunkSize })` for resumable uploads to Google Cloud Storage: your backend opens the session and hands the client only its URI, the file goes up in chunks of a multiple of 256 KiB, and every retry asks the bucket for its offset and sends only the rest.
 - The effect is `none` for a request the transport never sent and for any 4xx. An answer of 404 or 410 to a chunk fails `NOT_FOUND` without a retry.
 - An empty object is finalized with `Content-Range: bytes */0`, and three consecutive 308s that each keep under half of their chunk fail `UNAVAILABLE`. `Retry-After` dates must end in GMT.
 - A refused status query says that nothing was kept, unless an earlier attempt may have stored the file.
 
-## @priemskiyyy/porter-supabase 0.1.0 - Unreleased
+## @priemskiyyy/porter-supabase 0.1.0 - 2026-12-28
 
 - First release. `supabase({ sdk, bucket, access })` over supabase-js storage: `create` and `upsert` enforced by Supabase, stats, reads, removals and signed URLs.
 - Keys with `#`, `?` or `%` are percent-encoded in every URL, a `remove` that a delete policy refused fails `UNAUTHORIZED` instead of answering `missing`, and an upload the client cannot encode fails `PROVIDER` with no effect.
@@ -98,19 +98,19 @@
 - Requires supabase-js 2.95 or later, the first release whose `download` takes a signal.
 - A missing file reads as `missing` with supabase-js 2.95 to 2.98 too.
 
-## @priemskiyyy/porter-firebase 0.1.0 - Unreleased
+## @priemskiyyy/porter-firebase 0.1.0 - 2026-12-28
 
 - First release. `firebase({ sdk, storage })` over the `firebase/storage` functions: resumable uploads with progress, stats, reads, removals and download URLs. Upsert only, because the client SDK always overwrites.
 - A refusal reports the effect `none` only while no byte was sent, since a final chunk the server stored can be followed by a refused metadata lookup. `read` treats a 416 as an empty file.
 - A Blob from another realm fails `UNSUPPORTED` instead of uploading the text "undefined". `storage/no-download-url` maps to `UNSUPPORTED`, and `auth/network-request-failed` to `NETWORK`.
 - A refusal of a file of at most 256 KiB that comes 2 seconds or more after the start leaves the effect `unknown`: the SDK may have sent the file before, and it was stored.
 
-## @priemskiyyy/porter-firebase-react-native 0.1.0 - Unreleased
+## @priemskiyyy/porter-firebase-react-native 0.1.0 - 2026-12-28
 
 - First release. `firebaseReactNative({ sdk, storage })` over React Native Firebase: a file URI uploaded natively by `putFile`, never loaded into JavaScript, with stats, removals and download URLs.
 - An empty object on iOS reports size 0, and an Android `content://` URI reaches native unchanged. A key the SDK would read as a URL fails `UNSUPPORTED` before any call, and a cancel the SDK dropped is sent again until the native task registers.
 
-## @priemskiyyy/porter-amplify 0.1.0 - Unreleased
+## @priemskiyyy/porter-amplify 0.1.0 - 2026-12-28
 
 - First release. `amplify({ sdk, bucket, prefix, access })` over the aws-amplify/storage functions: uploads with progress, `create` enforced by S3 with `If-None-Match`, stats, reads and signed URLs. No remove, because Amplify's remove deletes a whole folder when the key is also a prefix.
 - A multipart upload is `unknown` until its first part is under way, since `@aws-amplify/storage` 6.17.0 loses a cancel that comes earlier and completes the upload. `RequestTimeout` is retried, `ExpiredToken` and `InvalidToken` are `UNAUTHORIZED`, and a 409 conflict is retried.
@@ -118,7 +118,7 @@
 - Custom metadata that cannot be an HTTP header fails `UNSUPPORTED` with effect `none` before any request. `NetworkError` maps to `NETWORK`, SDK validation errors leave the effect `none`, `NotImplemented` maps to `UNSUPPORTED`, and `EntityTooLarge` to `SIZE_LIMIT`. The per-write resumable-cache token comes from the Porter clock.
 - A multipart upload whose runtime reports no progress is `unknown` when it fails, and so is one whose error names no refusal S3 gives.
 
-## @priemskiyyy/porter-tus 0.1.0 - Unreleased
+## @priemskiyyy/porter-tus 0.1.0 - 2026-12-28
 
 - First release. `tus({ sdk, endpoint, modes, metadata, headers, chunkSize })` over tus-js-client, whose own retries are turned off: every Porter retry resumes the same upload from the server's offset.
 - A 408 is retried. A `NOT_FOUND` is not, so the session no longer resets its upload URL for a retry Porter never makes.
@@ -128,7 +128,7 @@
 - `chunkSize` must be a positive integer. A metadata key that is empty, non-ASCII, or has a space or comma fails `UNSUPPORTED` before any request. New type export `TusRequestLike`.
 - No chunk is sent after a cancel, and none for ever when the server answers without moving its offset.
 
-## @priemskiyyy/porter-expo 0.1.0 - Unreleased
+## @priemskiyyy/porter-expo 0.1.0 - 2026-12-28
 
 - First release. `expoFileSystem({ sdk, directory })`, a storage over the app's own files, and `expoTransport({ sdk })`, which streams a file URI from disk as a raw or multipart upload. A form's file part carries the name your backend signed, and a missing file URI is refused before anything is sent. Uploads run in a foreground session, because iOS resends a request in a background session once its connection closes unanswered.
 - A staging failure, such as a full disk, removes what it staged and fails `PROVIDER` without a request.
@@ -137,7 +137,7 @@
 - A file that Android cut short while it was copied is neither stored nor uploaded, and an empty copy of a file that is not empty is refused.
 - `random` is called on the Porter's clock, so a clock written as a class works.
 
-## @priemskiyyy/porter-react-native-blob-util 0.1.0 - Unreleased
+## @priemskiyyy/porter-react-native-blob-util 0.1.0 - 2026-12-28
 
 - First release. `blobUtilFileSystem({ sdk, directory })` and `blobUtilTransport({ sdk })` over react-native-blob-util, the counterpart of the Expo adapter for bare React Native apps.
 - A picked, percent-encoded file URI is decoded, `access` encodes the URI it returns, and a failed cleanup never replaces a response.
@@ -145,14 +145,14 @@
 - A file that cannot be read is refused instead of sent as an empty one, and so is an asset that was copied to nothing. A form reports its progress in bytes of the file, and an answer whose headers the SDK does not know yet is taken.
 - `random` is called on the Porter's clock, so a clock written as a class works.
 
-## @priemskiyyy/porter-opfs 0.1.0 - Unreleased
+## @priemskiyyy/porter-opfs 0.1.0 - 2026-12-28
 
 - First release. `opfs({ sdk, directory })`, a durable browser storage over the origin private file system: every operation, with bytes or Blobs streamed chunk by chunk through `createWritable()`, so a crash or a cancel leaves the old file. Upsert only, because the file system cannot refuse an existing file atomically.
 - A browser without `createWritable` takes back the empty file it made at a new key and leaves the effect `none`.
 - A rejection of `getDirectory()`, or no storage manager, answers `UNSUPPORTED` with the cause kept. WebKit's `InvalidStateError` from `createWritable()` is `UNAVAILABLE`. A read whose file a write replaced is retried once, and so are a `stat` and an `access` that find no file. `directory` must be one folder name.
 - A write that closed is `committed`, also when its file was gone right after.
 
-## @priemskiyyy/porter-memory 0.1.0 - Unreleased
+## @priemskiyyy/porter-memory 0.1.0 - 2026-12-28
 
 - First release. `memory({ quota })`, a bounded in-memory storage with every operation and both write modes, for drafts, demos and tests.
 - `access` answers `UNSUPPORTED` on a platform that cannot build a Blob from bytes, such as React Native.
