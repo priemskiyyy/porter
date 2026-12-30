@@ -7,6 +7,7 @@ const PACKAGES = [
   ["@priemskiyyy/porter-gcs", "packages/adapters/gcs"],
   ["@priemskiyyy/porter-http", "packages/adapters/http"],
   ["@priemskiyyy/porter-s3", "packages/adapters/s3"],
+  ["@priemskiyyy/porter-supabase", "packages/adapters/supabase"],
   ["@priemskiyyy/porter-tus", "packages/adapters/tus"],
   ["@priemskiyyy/porter-xhr", "packages/adapters/xhr"],
 ];

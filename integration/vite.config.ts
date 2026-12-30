@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import { PORTS } from "porter-integration/shared/endpoints";
+import { PORTS, SERVERS } from "porter-integration/shared/endpoints";
 
 const getPath = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -18,6 +18,17 @@ export default defineConfig(({ isSsrBuild }) => {
   return {
     root: getPath("./page"),
     build: { outDir: getPath("./dist/page"), emptyOutDir: true },
-    preview: { host: "127.0.0.1", port: PORTS.page, strictPort: true },
+    preview: {
+      host: "127.0.0.1",
+      port: PORTS.page,
+      strictPort: true,
+      // Supabase Storage answers no CORS by itself. The gateway of a project does.
+      proxy: {
+        "/supabase": {
+          target: SERVERS.supabase,
+          rewrite: (path) => path.replace("/supabase", ""),
+        },
+      },
+    },
   };
 });

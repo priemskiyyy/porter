@@ -47,5 +47,34 @@ services:
       interval: 1s
       retries: 30
 
+  postgres:
+    image: postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636
+    environment:
+      POSTGRES_PASSWORD: porter
+    healthcheck:
+      # Over TCP, which only the final server listens on.
+      test: pg_isready -h 127.0.0.1 -U postgres
+      interval: 1s
+      retries: 60
+
+  supabase:
+    image: supabase/storage-api:v1.112.51@sha256:85841924ee6ee7cfc10f3e4b8b27ee4eae00b3bea6ec4032e54668d1781ab66d
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      # The page signs its own logins with it: see page/supabase.ts.
+      PGRST_JWT_SECRET: porter-integration-secret-porter-integration
+      DATABASE_URL: postgres://postgres:porter@postgres:5432/postgres
+      DB_INSTALL_ROLES: "true"
+      FILE_SIZE_LIMIT: "52428800"
+      STORAGE_BACKEND: file
+      STORAGE_FILE_BACKEND_PATH: /var/lib/storage
+      GLOBAL_S3_BUCKET: porter
+    ports: ["127.0.0.1:5400:5000"]
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:5000/status
+      interval: 1s
+      retries: 60
+
 volumes:
   s3:
