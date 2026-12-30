@@ -1,0 +1,10 @@
+// The same contracts, over the module of Expo SDK 58.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "src/*": ["./src/*"],
+      "expo-file-system": ["../../../node_modules/expo-file-system-58"]
+    }
+  }
+}

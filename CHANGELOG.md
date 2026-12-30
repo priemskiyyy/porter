@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/porter-expo - Unreleased
+
+- It takes the `expo-file-system` of Expo SDK 58 too, from 58.0.15. That SDK writes and reads in a promise, and Porter waits for it. On Expo SDK 57 nothing changes.
+
 ## @priemskiyyy/porter 0.1.0 - 2026-12-28
 
 - First release. `new Porter({ storages, limits, retry, clock })` over named storages, and `porter.storage(name).scope(...segments).file(name)` for a typed file reference whose methods, sources and modes follow its adapter.

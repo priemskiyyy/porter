@@ -62,7 +62,7 @@ export const expoFileSystem = <TSdk extends ExpoFileSystemLike>({
     staged: ExpoFileLike,
   ) => {
     if (source.kind === "bytes") {
-      writeBytes(staged, source.bytes);
+      await writeBytes(staged, source.bytes);
 
       return;
     }

@@ -23,7 +23,8 @@ type UploadTaskLike = {
 
 type FileHandleLike = {
   offset: number | null;
-  readBytes(length: number): Uint8Array;
+  /** The bytes in SDK 57, and a promise of them in 58. */
+  readBytes(length: number): Uint8Array | Promise<Uint8Array>;
   close(): void;
 };
 
@@ -37,7 +38,8 @@ export type ExpoFileLike = {
   type: string;
   modificationTime: number | null;
   bytes(): Promise<Uint8Array>;
-  write(content: Uint8Array): void;
+  /** Over when it returns in SDK 57, and when its promise settles in 58. */
+  write(content: Uint8Array): void | Promise<void>;
   delete(): void;
   copy(destination: ExpoPathLike): Promise<void>;
   move(
@@ -61,7 +63,7 @@ export type ExpoDirectoryLike = {
 
 /**
  * The part of the expo-file-system module the adapter uses: the modern File
- * and Directory classes of SDK 57. Porter never imports it; pass the module
+ * and Directory classes, since SDK 57. Porter never imports it; pass the module
  * your app already has.
  *
  * @example

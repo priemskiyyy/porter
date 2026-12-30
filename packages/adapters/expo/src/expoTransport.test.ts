@@ -138,57 +138,71 @@ test("a signed file name that is a path is refused before anything is staged", a
   expect(fake.calls.filter((call) => call.startsWith("mkdir:"))).toEqual([]);
 });
 
-test("bytes, and one range of a file, are staged, uploaded and the staging removed", async () => {
-  const fake = createFakeExpoFileSystem();
-  const transport = expoTransport({ sdk: fake.sdk });
+test.each([57, 58])(
+  "SDK %i: bytes, and one range of a file, are staged, uploaded and the staging removed",
+  async (expo) => {
+    const fake = createFakeExpoFileSystem({ expo });
+    const transport = expoTransport({ sdk: fake.sdk });
 
-  fake.seed("file:///picker/cat.jpg", new TextEncoder().encode("0123456789"));
+    fake.seed("file:///picker/cat.jpg", new TextEncoder().encode("0123456789"));
 
-  await transport.send(
-    RAW,
-    createContext({ source: source.bytes(new TextEncoder().encode("bytes")) }),
-  );
-  await transport.send(RAW, createContext({ range: { offset: 2, length: 3 } }));
-
-  expect(
-    fake.uploads.map((upload) => new TextDecoder().decode(upload.bytes)),
-  ).toEqual(["bytes", "234"]);
-  expect(fake.uris()).toEqual(["file:///picker/cat.jpg"]);
-});
-
-test("a form whose staging fails leaves no folder behind, uploads nothing and answers PROVIDER", async () => {
-  const fake = createFakeExpoFileSystem();
-
-  fake.fill();
-
-  await expect(
-    expoTransport({ sdk: fake.sdk }).send(
-      FORM,
-      createContext({ source: source.bytes(new Uint8Array([1, 2, 3])) }),
-    ),
-  ).rejects.toMatchObject({ code: "PROVIDER" });
-  expect(fake.uploads).toEqual([]);
-  expect(
-    fake
-      .folders()
-      .filter((uri) => uri.startsWith("file:///cache/porter-staging/")),
-  ).toEqual([]);
-});
-
-test("a raw body whose staging fails uploads nothing and answers PROVIDER", async () => {
-  const fake = createFakeExpoFileSystem();
-
-  fake.fill();
-
-  await expect(
-    expoTransport({ sdk: fake.sdk }).send(
+    await transport.send(
       RAW,
-      createContext({ source: source.bytes(new Uint8Array([1, 2, 3])) }),
-    ),
-  ).rejects.toMatchObject({ code: "PROVIDER" });
-  expect(fake.uploads).toEqual([]);
-  expect(fake.uris()).toEqual([]);
-});
+      createContext({
+        source: source.bytes(new TextEncoder().encode("bytes")),
+      }),
+    );
+    await transport.send(
+      RAW,
+      createContext({ range: { offset: 2, length: 3 } }),
+    );
+
+    expect(
+      fake.uploads.map((upload) => new TextDecoder().decode(upload.bytes)),
+    ).toEqual(["bytes", "234"]);
+    expect(fake.uris()).toEqual(["file:///picker/cat.jpg"]);
+  },
+);
+
+test.each([57, 58])(
+  "SDK %i: a form whose staging fails leaves no folder behind, uploads nothing and answers PROVIDER",
+  async (expo) => {
+    const fake = createFakeExpoFileSystem({ expo });
+
+    fake.fill();
+
+    await expect(
+      expoTransport({ sdk: fake.sdk }).send(
+        FORM,
+        createContext({ source: source.bytes(new Uint8Array([1, 2, 3])) }),
+      ),
+    ).rejects.toMatchObject({ code: "PROVIDER" });
+    expect(fake.uploads).toEqual([]);
+    expect(
+      fake
+        .folders()
+        .filter((uri) => uri.startsWith("file:///cache/porter-staging/")),
+    ).toEqual([]);
+  },
+);
+
+test.each([57, 58])(
+  "SDK %i: a raw body whose staging fails uploads nothing and answers PROVIDER",
+  async (expo) => {
+    const fake = createFakeExpoFileSystem({ expo });
+
+    fake.fill();
+
+    await expect(
+      expoTransport({ sdk: fake.sdk }).send(
+        RAW,
+        createContext({ source: source.bytes(new Uint8Array([1, 2, 3])) }),
+      ),
+    ).rejects.toMatchObject({ code: "PROVIDER" });
+    expect(fake.uploads).toEqual([]);
+    expect(fake.uris()).toEqual([]);
+  },
+);
 
 test("the upload task's progress is forwarded as it reports it", async () => {
   const fake = createFakeExpoFileSystem();
@@ -259,29 +273,32 @@ test("a form's progress is the native count clamped to the file, which the frami
   ]);
 });
 
-test("a range the file cannot fill fails with SOURCE_UNREADABLE before any upload and removes the short copy", async () => {
-  const fake = createFakeExpoFileSystem();
-  const transport = expoTransport({ sdk: fake.sdk });
+test.each([57, 58])(
+  "SDK %i: a range the file cannot fill fails with SOURCE_UNREADABLE before any upload and removes the short copy",
+  async (expo) => {
+    const fake = createFakeExpoFileSystem({ expo });
+    const transport = expoTransport({ sdk: fake.sdk });
 
-  fake.seed("file:///picker/cat.jpg", new TextEncoder().encode("0123456789"));
+    fake.seed("file:///picker/cat.jpg", new TextEncoder().encode("0123456789"));
 
-  for (const request of [RAW, FORM]) {
-    await expect(
-      transport.send(
-        request,
-        createContext({ range: { offset: 8, length: 5 } }),
-      ),
-    ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
-  }
+    for (const request of [RAW, FORM]) {
+      await expect(
+        transport.send(
+          request,
+          createContext({ range: { offset: 8, length: 5 } }),
+        ),
+      ).rejects.toMatchObject({ code: "SOURCE_UNREADABLE" });
+    }
 
-  expect(fake.uploads).toEqual([]);
-  expect(fake.uris()).toEqual(["file:///picker/cat.jpg"]);
-  expect(
-    fake
-      .folders()
-      .filter((uri) => uri.startsWith("file:///cache/porter-staging/")),
-  ).toEqual([]);
-});
+    expect(fake.uploads).toEqual([]);
+    expect(fake.uris()).toEqual(["file:///picker/cat.jpg"]);
+    expect(
+      fake
+        .folders()
+        .filter((uri) => uri.startsWith("file:///cache/porter-staging/")),
+    ).toEqual([]);
+  },
+);
 
 test("a range that ends exactly at the end of the file is uploaded whole", async () => {
   const fake = createFakeExpoFileSystem();
@@ -383,23 +400,26 @@ test("a file URI the SDK cannot parse fails with SOURCE_UNREADABLE before the ex
   expect(fake.uploads).toEqual([]);
 });
 
-test("bytes a nearly full Android disk cuts short are never uploaded, raw or in a form", async () => {
-  const fake = createFakeExpoFileSystem();
+test.each([57, 58])(
+  "SDK %i: bytes a nearly full Android disk cuts short are never uploaded, raw or in a form",
+  async (expo) => {
+    const fake = createFakeExpoFileSystem({ expo });
 
-  fake.leave(4);
+    fake.leave(4);
 
-  for (const request of [RAW, FORM]) {
-    await expect(
-      expoTransport({ sdk: fake.sdk }).send(request, {
-        ...createContext(),
-        source: source.bytes(new TextEncoder().encode("the new text")),
-      }),
-    ).rejects.toMatchObject({ code: "PROVIDER" });
-  }
+    for (const request of [RAW, FORM]) {
+      await expect(
+        expoTransport({ sdk: fake.sdk }).send(request, {
+          ...createContext(),
+          source: source.bytes(new TextEncoder().encode("the new text")),
+        }),
+      ).rejects.toMatchObject({ code: "PROVIDER" });
+    }
 
-  expect(fake.uploads).toEqual([]);
-  expect(fake.uris()).toEqual([]);
-});
+    expect(fake.uploads).toEqual([]);
+    expect(fake.uris()).toEqual([]);
+  },
+);
 
 test("a form never sends the empty copy of a content URI that its provider serves as a pipe", async () => {
   const fake = createFakeExpoFileSystem();

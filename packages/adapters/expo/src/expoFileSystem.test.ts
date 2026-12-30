@@ -6,8 +6,8 @@ import { expect, test } from "vitest";
 
 const encoder = new TextEncoder();
 
-const createPorter = () => {
-  const fake = createFakeExpoFileSystem();
+const createPorter = (expo = 57) => {
+  const fake = createFakeExpoFileSystem({ expo });
 
   const porter = new Porter({
     storages: { drafts: expoFileSystem({ sdk: fake.sdk }) },
@@ -16,24 +16,27 @@ const createPorter = () => {
   return { fake, drafts: porter.storage("drafts") };
 };
 
-test("bytes are staged in the cache folder, then moved into place", async () => {
-  const { fake, drafts } = createPorter();
+test.each([57, 58])(
+  "SDK %i: bytes are staged in the cache folder, then moved into place",
+  async (expo) => {
+    const { fake, drafts } = createPorter(expo);
 
-  const outcome = await drafts
-    .file("note.txt")
-    .write(source.bytes(encoder.encode("Hello")), { mode: "upsert" }).result;
+    const outcome = await drafts
+      .file("note.txt")
+      .write(source.bytes(encoder.encode("Hello")), { mode: "upsert" }).result;
 
-  expect(outcome).toMatchObject({
-    status: "succeeded",
-    result: { metadata: { size: 5, contentType: "text/plain" } },
-  });
-  expect(fake.read("file:///document/porter/note.txt")).toEqual(
-    encoder.encode("Hello"),
-  );
-  expect(fake.uris().filter((uri) => uri.startsWith("file:///cache/"))).toEqual(
-    [],
-  );
-});
+    expect(outcome).toMatchObject({
+      status: "succeeded",
+      result: { metadata: { size: 5, contentType: "text/plain" } },
+    });
+    expect(fake.read("file:///document/porter/note.txt")).toEqual(
+      encoder.encode("Hello"),
+    );
+    expect(
+      fake.uris().filter((uri) => uri.startsWith("file:///cache/")),
+    ).toEqual([]);
+  },
+);
 
 test("a file URI is copied natively, never read into JavaScript memory", async () => {
   const { fake, drafts } = createPorter();
@@ -97,21 +100,25 @@ test("a missing source fails with SOURCE_UNREADABLE and leaves nothing staged", 
   expect(fake.uris()).toEqual([]);
 });
 
-test("bytes the full disk cannot stage fail with PROVIDER: the source in memory was never unreadable", async () => {
-  const { fake, drafts } = createPorter();
+test.each([57, 58])(
+  "SDK %i: bytes the full disk cannot stage fail with PROVIDER: the source in memory was never unreadable",
+  async (expo) => {
+    const { fake, drafts } = createPorter(expo);
 
-  fake.fill();
+    fake.fill();
 
-  expect(
-    await drafts
-      .file("note.txt")
-      .write(source.bytes(encoder.encode("Hello")), { mode: "upsert" }).result,
-  ).toMatchObject({
-    status: "failed",
-    effect: "none",
-    error: { code: "PROVIDER" },
-  });
-});
+    expect(
+      await drafts
+        .file("note.txt")
+        .write(source.bytes(encoder.encode("Hello")), { mode: "upsert" })
+        .result,
+    ).toMatchObject({
+      status: "failed",
+      effect: "none",
+      error: { code: "PROVIDER" },
+    });
+  },
+);
 
 test("stat reports what the file system knows, and no custom metadata it cannot keep", async () => {
   const { drafts } = createPorter();
@@ -219,27 +226,30 @@ test("the folder refusal names no key", async () => {
   });
 });
 
-test("bytes a nearly full Android disk cuts short never replace the stored file", async () => {
-  const { fake, drafts } = createPorter();
+test.each([57, 58])(
+  "SDK %i: bytes a nearly full Android disk cuts short never replace the stored file",
+  async (expo) => {
+    const { fake, drafts } = createPorter(expo);
 
-  fake.seed("file:///document/porter/note.txt", encoder.encode("old text"));
-  fake.leave(4);
+    fake.seed("file:///document/porter/note.txt", encoder.encode("old text"));
+    fake.leave(4);
 
-  const outcome = await drafts
-    .file("note.txt")
-    .write(source.bytes(encoder.encode("the new text")), { mode: "upsert" })
-    .result;
+    const outcome = await drafts
+      .file("note.txt")
+      .write(source.bytes(encoder.encode("the new text")), { mode: "upsert" })
+      .result;
 
-  expect(outcome).toMatchObject({
-    status: "failed",
-    effect: "none",
-    error: { code: "PROVIDER" },
-  });
-  expect(fake.read("file:///document/porter/note.txt")).toEqual(
-    encoder.encode("old text"),
-  );
-  expect(fake.uris()).toEqual(["file:///document/porter/note.txt"]);
-});
+    expect(outcome).toMatchObject({
+      status: "failed",
+      effect: "none",
+      error: { code: "PROVIDER" },
+    });
+    expect(fake.read("file:///document/porter/note.txt")).toEqual(
+      encoder.encode("old text"),
+    );
+    expect(fake.uris()).toEqual(["file:///document/porter/note.txt"]);
+  },
+);
 
 test("a content URI that its provider serves as a pipe never replaces the stored file with an empty one", async () => {
   const { fake, drafts } = createPorter();
