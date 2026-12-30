@@ -70,16 +70,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "a626ba614f6df50df92c70019337aba4ada8481d98e5bf58b622e0dcff2467db",
+      "fingerprint": "dd1dfdbd1a76cd43526710bd4bca307d87b7e5b2e8ab5ac9b8e74ec03a08caa9",
       "snapshot": {
-        "CHANGELOG.md": "4553e2e27f62257ba769c0d884e7221ff232e70afc36bcba13be24d65d311904"
+        "CHANGELOG.md": "3d5bf6b7c6ffbc5769aca79084bdd79cfb5d93be7f335d876e5e427e14cd742c"
       },
-      "head": "1109d24399218b67e121396a4b4060735531f528",
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
       "outcome": "no-change",
-      "reason": "write-adapter already checks the signal after the stage and right before the effect, which is the rule that the multipart upload broke. The stricter cancel check of the conformance suite asks for nothing that the skill or its example leaves out.",
-      "evidence": [
-        "Changed: CHANGELOG.md at 1109d24399218b67e121396a4b4060735531f528"
-      ]
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["CHANGELOG.md"]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "3ef277139234e60535d5edbcd004fe20726c30f80dd0fab96c5d8b0389195532",
@@ -92,14 +90,14 @@
       "evidence": ["Not a source of any skill."]
     },
     "source:docs/verification.md": {
-      "fingerprint": "dc9b01b57c2a51df97d8df9c7915ed50ca1192d62b9f58b3752287d5bb9d5e5a",
+      "fingerprint": "c4a8b7858149e6c95a3b1acfd3b9c33d30cfa67eb3be703c10b46fba555ac60c",
       "snapshot": {
-        "docs/verification.md": "41cebbd20cf3911d0e6f89d1426af687212224ee92313c2c9fdc1ec124465629"
+        "docs/verification.md": "cc33fc069aa3ac240dd5f1fba2f7090bbdec8ebc26875160ccf71504e6287741"
       },
-      "head": "5fe508a3aecb0477bc75a25e37e28ea1530c71e4",
-      "outcome": "out-of-scope",
-      "reason": "Belongs to the skills or to the app that tries them, or checks them.",
-      "evidence": ["Not a source of any skill."]
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["docs/verification.md"]
     },
     "source:evals/README.md": {
       "fingerprint": "568756e49da05fad9212c882df2c8b37e760b160c15ae49835dfade39146843f",
@@ -350,28 +348,24 @@
       ]
     },
     "source:packages/adapters/expo/README.md": {
-      "fingerprint": "58cd6ad1d916bb866ee1644e6ebe0eeccec07538bb39c5a3e25a0aa526c03d7f",
+      "fingerprint": "351662f983050e4fa006ac16271de10f878ab7d9dc3ab2a66b43afa97aa37957",
       "snapshot": {
-        "packages/adapters/expo/README.md": "520566924eb0554ddde4e660b8219699f99b14018b2b0123da3ba10a8de7684d"
+        "packages/adapters/expo/README.md": "c3883b7d21eeebbb4240d25ef54d3be192b64e8b64558ea4fc49892ca62d7d6d"
       },
-      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
-      "outcome": "updated",
-      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
-      "evidence": [
-        "Changed: packages/adapters/expo/README.md at be8947918749abf8544854a3ceb36308bda08ba1"
-      ]
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/README.md"]
     },
     "source:packages/adapters/expo/src/expoFileSystem.ts": {
-      "fingerprint": "4a33bc44bfb899bf0b274c87fcce690d5ca1bfc4ebb029c7289a1c7a30f1fd7b",
+      "fingerprint": "2a60661f641f4580523368f7b93a03ac433dd6c8ecb0ca49436ba6b0c46eddda",
       "snapshot": {
-        "packages/adapters/expo/src/expoFileSystem.ts": "9d8cf49e3456571e4754859d184f2dacc38ee31250389b6f0daf2563cd939a46"
+        "packages/adapters/expo/src/expoFileSystem.ts": "9572b660b6b4fb8de5f3646280887d60c14c0d5e89873242b5977175cca32e70"
       },
-      "head": "be8947918749abf8544854a3ceb36308bda08ba1",
-      "outcome": "updated",
-      "reason": "write-adapter names the functions that are called without their object, the detached methods of the clock and what becomes of a release that fails. porter-transfers says that a stated size is trusted. The order of the ends at a dispose, the control characters in a key and an empty content type change nothing that a skill says.",
-      "evidence": [
-        "Changed: packages/adapters/expo/src/expoFileSystem.ts at be8947918749abf8544854a3ceb36308bda08ba1"
-      ]
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/expoFileSystem.ts"]
     },
     "source:packages/adapters/gcs/src/utils/constants/gcs.ts": {
       "fingerprint": "d5d17e1616556cfd8901cb1d83aeffb04203e8b2a95a2f7f71c8ebd6de6f0540",
@@ -960,6 +954,106 @@
       "evidence": [
         "Changed: packages/core/src/mock/createMockStorage.test.ts at 1109d24399218b67e121396a4b4060735531f528"
       ]
+    },
+    "source:README.md": {
+      "fingerprint": "52576dec6358bc6d7fde84e59479942d3776cdebe3571d40452ca7b9c8f6039b",
+      "snapshot": {
+        "README.md": "d5db8359f0a39955e33efc9739050b0b4deef719516b6180deb840e52219e6e3"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["README.md"]
+    },
+    "source:packages/adapters/expo/src/conformance.test.ts": {
+      "fingerprint": "43a35df4e00cb2b5c84ff0ae3edce84fe5ac064826fa33eb724d09206aa144c2",
+      "snapshot": {
+        "packages/adapters/expo/src/conformance.test.ts": "6af5efe9c84264d191fd722f614159cc841e9433582fc4fa5c427c35831c12f8"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/conformance.test.ts"]
+    },
+    "source:packages/adapters/expo/src/expoFileSystem.test.ts": {
+      "fingerprint": "aedf00be272c1ebe004577af33b75735bccdff2f5dd6c40afed3a248d056aeaa",
+      "snapshot": {
+        "packages/adapters/expo/src/expoFileSystem.test.ts": "429574d61f12efdee8dd65a837fbb0eebf7326e0d90f82eeebd9526160993fd3"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/expoFileSystem.test.ts"]
+    },
+    "source:packages/adapters/expo/src/expoTransport.test.ts": {
+      "fingerprint": "1e507d95c71f8db3e67171d3ac45e52584ec7042e346b7578015533a520ef991",
+      "snapshot": {
+        "packages/adapters/expo/src/expoTransport.test.ts": "f952fdede3d382e18926282f930e9440b8dc18d5b5767a86a6c53e86155994c3"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/expoTransport.test.ts"]
+    },
+    "source:packages/adapters/expo/src/expoTransport.ts": {
+      "fingerprint": "dd7857a5e8e87d3ceea995b9164ae8e8078d9c238c5392683a20df6dfb7733ed",
+      "snapshot": {
+        "packages/adapters/expo/src/expoTransport.ts": "b3da157242d8380be3276412a9c46fd07941b80d9bc8291b33632294326acf86"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/expoTransport.ts"]
+    },
+    "source:packages/adapters/expo/src/fakeExpoFileSystem.fixture.ts": {
+      "fingerprint": "8992e5823558921fddb712030062673d9932ee53c4ab445e980a3591878689f8",
+      "snapshot": {
+        "packages/adapters/expo/src/fakeExpoFileSystem.fixture.ts": "820c5b17ae7db38e1453f2b796a0ab6c6ef7d30d3f65e521659565c99ceb4843"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/fakeExpoFileSystem.fixture.ts"]
+    },
+    "source:packages/adapters/expo/src/transportConformance.test.ts": {
+      "fingerprint": "50c9ab41e311da67da4815d56654a27c3c5549f30e36245ebd402bf4f1a60e7a",
+      "snapshot": {
+        "packages/adapters/expo/src/transportConformance.test.ts": "a8b37db7a5a640ea4525f8c70d74df9e70edb67b7cbf9a933805a47ee93bd71f"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/transportConformance.test.ts"]
+    },
+    "source:packages/adapters/expo/src/types/ExpoFileSystemLike.ts": {
+      "fingerprint": "2cfa36dcf6eeaad1bf565eed3dd53f562256ef46989e133e31b66c970b5000fe",
+      "snapshot": {
+        "packages/adapters/expo/src/types/ExpoFileSystemLike.ts": "ad3e9cf291b1bac7a3f16f0c49416559846946f24d8e02d24fc6469f8f79f082"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/types/ExpoFileSystemLike.ts"]
+    },
+    "source:packages/adapters/expo/src/utils/writeBytes.ts": {
+      "fingerprint": "cc59baec6d563d86b3910bd514348c17305a8d4535c5dca0eb8408451c6889b6",
+      "snapshot": {
+        "packages/adapters/expo/src/utils/writeBytes.ts": "197e53acaa24f6184e4d3922839da71ea82f85908754d9cf835bdaf1411ebf5b"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/src/utils/writeBytes.ts"]
+    },
+    "source:packages/adapters/expo/tsconfig.expo-58.json": {
+      "fingerprint": "4af32474bd7aa5c2a0c498788cbf95698721b0d23e6ec46944f6184dfb5e6950",
+      "snapshot": {
+        "packages/adapters/expo/tsconfig.expo-58.json": "25b4b8f05d3500edd6642810a8aef2b2e798b6a6a7384b1677dfd3ae9e7d7daa"
+      },
+      "head": "d95dd9122324c63afbcf3bd3a1185fdad92e545a",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version and no file call of Expo. An app calls Porter as before.",
+      "evidence": ["packages/adapters/expo/tsconfig.expo-58.json"]
     }
   }
 }
