@@ -10,6 +10,8 @@ type EchoFixtureOptions<TSource extends SourceKind> = {
   calls: () => number;
 };
 
+let previous: Promise<void> = Promise.resolve();
+
 /**
  * One transport check's view of the echo server. Its reset runs first, and
  * every call, the transport's included, waits for it, so no check sees
@@ -20,10 +22,18 @@ export const createEchoFixture = <TSource extends SourceKind>({
   source,
   calls,
 }: EchoFixtureOptions<TSource>): HttpTransportFixture<TSource> => {
-  const reset = requestBackend(
-    `${ECHO_URL}/echo/reset`,
-    { body: {}, signal: null },
-    EMPTY_SCHEMA,
+  // A check that sends nothing does not wait for its reset, which must not clear what the next one sent.
+  const reset = previous.then(() =>
+    requestBackend(
+      `${ECHO_URL}/echo/reset`,
+      { body: {}, signal: null },
+      EMPTY_SCHEMA,
+    ),
+  );
+
+  previous = reset.then(
+    () => {},
+    () => {},
   );
 
   return {
