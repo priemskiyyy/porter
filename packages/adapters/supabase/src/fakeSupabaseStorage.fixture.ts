@@ -22,8 +22,9 @@ export const createApiError = (
   status: number | string,
   statusCode: string | number,
   code?: string,
+  message = "The provider's own words",
 ): SupabaseErrorLike =>
-  Object.assign(new Error("The provider's own words"), {
+  Object.assign(new Error(message), {
     name: "StorageApiError",
     status,
     statusCode,

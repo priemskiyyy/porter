@@ -55,20 +55,22 @@ Creating the storage calls nothing, not even `from`: the bucket's file API is bu
 
 The Storage API often answers HTTP 400 with the real status in the body's `statusCode`, so a numeric `statusCode` counts first and the HTTP `status` second. The supabase-js error is the `cause`; its message never goes into Porter's.
 
-| Supabase answers                                                    | Porter code                                                          | Effect of a failed write |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------ |
-| 409, or a code naming a duplicate (`Duplicate`, `...AlreadyExists`) | `ALREADY_EXISTS`                                                     | `none`                   |
-| 401, 403 (including a row-level security refusal)                   | `UNAUTHORIZED`                                                       | `none`                   |
-| 404                                                                 | `NOT_FOUND` for a write; `missing` for stat, read, remove and access | `none`                   |
-| 413                                                                 | `SIZE_LIMIT`                                                         | `none`                   |
-| 415                                                                 | `CONTENT_TYPE_REJECTED`                                              | `none`                   |
-| 429                                                                 | `RATE_LIMITED`                                                       | `none`                   |
-| 400 with the code `InvalidJWT` (an expired or invalid session)      | `UNAUTHORIZED`                                                       | `none`                   |
-| Any other 4xx, including 402 and 423 (`ResourceLocked`)             | `PROVIDER`                                                           | `none`                   |
-| 5xx                                                                 | `UNAVAILABLE`                                                        | `unknown`                |
-| `StorageUnknownError` wrapping a fetch `TypeError`                  | `NETWORK`                                                            | `unknown`                |
-| A download whose body breaks off, which rejects with a `TypeError`  | `NETWORK`                                                            | none, it is a read       |
-| Any other `StorageUnknownError`                                     | `PROVIDER`                                                           | `unknown`                |
+| Supabase answers                                                    | Porter code                                                                        | Effect of a failed write |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------ |
+| 409, or a code naming a duplicate (`Duplicate`, `...AlreadyExists`) | `ALREADY_EXISTS`                                                                   | `none`                   |
+| 401, 403 (including a row-level security refusal)                   | `UNAUTHORIZED`                                                                     | `none`                   |
+| 404 for a file                                                      | `NOT_FOUND` for a write; `missing` for stat, read, remove and access               | `none`                   |
+| 404 for the bucket (`NoSuchBucket`)                                 | `NOT_FOUND`. Also what a stat and a read get for a login that has ended, see below | `none`                   |
+| 413                                                                 | `SIZE_LIMIT`                                                                       | `none`                   |
+| 415                                                                 | `CONTENT_TYPE_REJECTED`                                                            | `none`                   |
+| 429                                                                 | `RATE_LIMITED`                                                                     | `none`                   |
+| 400 with the code `InvalidJWT` (an expired or invalid session)      | `UNAUTHORIZED`                                                                     | `none`                   |
+| 400 with the code `InvalidKey`                                      | `UNSUPPORTED`: Supabase does not take this key, see below                          | `none`                   |
+| Any other 4xx, including 402 and 423 (`ResourceLocked`)             | `PROVIDER`                                                                         | `none`                   |
+| 5xx                                                                 | `UNAVAILABLE`                                                                      | `unknown`                |
+| `StorageUnknownError` wrapping a fetch `TypeError`                  | `NETWORK`                                                                          | `unknown`                |
+| A download whose body breaks off, which rejects with a `TypeError`  | `NETWORK`                                                                          | none, it is a read       |
+| Any other `StorageUnknownError`                                     | `PROVIDER`                                                                         | `unknown`                |
 
 A read larger than its `size.maximum` fails with `SIZE_LIMIT`. Remove answers `missing` when Supabase lists nothing removed and the object is not there; when the object is still there, a delete policy refused it silently, and remove fails `UNAUTHORIZED`. If that follow-up lookup fails with anything but a missing object, remove fails with that error.
 
@@ -77,11 +79,12 @@ A read larger than its `size.maximum` fails with `SIZE_LIMIT`. Remove answers `m
 - **An upload in flight cannot be stopped.** supabase-js 2.117.2 takes no signal for `upload`. Cancelling ends the transfer at once with effect `unknown`, and the upload may still complete.
 - **A read downloads the whole object first.** supabase-js buffers the download into a Blob; `size.maximum` is checked before its bytes are copied into JavaScript memory, not before they are downloaded. In React Native, whose Blob has no `arrayBuffer()`, the bytes are read through `FileReader`, which React Native implements natively.
 - **Custom metadata keys come back camelized.** supabase-js camelizes every key `info` answers, custom ones included, so `album_name` is read back as `albumName`. Use camelCase keys. Only string values are reported.
-- **Keys are percent-encoded segment by segment** in every URL the adapter sends, because storage-js 2.117.2 puts a path into the URL as it is, so `a?1.png` and `Report #3.pdf` name their own objects. `remove` sends its names in a JSON body, unencoded.
-- **`access()` cannot sign a key that holds `?` or `#`.** It fails `UNSUPPORTED` without a request. According to the Storage server's source, it decodes the path it is sent once with `decodeURI` before signing, and storage-js encodes the signed URL again with `encodeURI`, so no encoding of these two characters survives. For `& + = , ; : @ $` the adapter sends the character raw, which does. Every other operation reads the key correctly.
+- **Supabase takes few characters in a key:** ASCII letters, digits, spaces and `_ - . / ! * ' ( ) & $ @ = ; : + , ?`. It refuses every other key, such as `東京.txt`, `Report #3.pdf`, `100%.txt` or `[a].txt`, and the write fails `UNSUPPORTED` with effect `none`. Give a file of a user's a key of your own, and keep its name in the custom metadata, which takes any alphabet.
+- **Keys are percent-encoded segment by segment** in every URL the adapter sends, because storage-js 2.117.2 puts a path into the URL as it is, so `a?1.png` and `a?2.png` name their own objects. `remove` sends its names in a JSON body, unencoded. The URL that `access()` signs is repaired for a `?`, which storage-js escapes twice.
 - **Custom metadata is sent as UTF-8.** For a `bytes` write the adapter builds the `x-metadata` header itself, because supabase-js encodes it with `btoa` in a browser or React Native, which stores `Müller` as `M\uFFFDller` and throws on `日本`. A Blob write uses supabase-js's own form field. According to the Storage server's source, it reads the header as UTF-8 JSON and drops metadata it cannot parse without an error.
 - **Every upload is stored with `cache-control: max-age=3600`**, supabase-js's default, which the adapter does not change. A browser or a CDN may serve an older response of an overwritten object for up to an hour, and so may the URL `access()` signs. The adapter's `read` asks the browser to revalidate (`cache: "no-cache"`), so it sees an overwrite; CDN staleness after an overwrite was not tested.
-- **A missing bucket reads as a missing file** for stat, read, remove and access: both answer 404.
+- **A login that has ended is told that the bucket does not exist.** Supabase answers `Bucket not found` to the stat and the read of an expired or broken token, and `UNAUTHORIZED` to everything else. The adapter fails with `NOT_FOUND` in both cases, so that no file looks `missing` that is there. supabase-js renews its own session, so this mostly concerns an `accessToken` of your own.
+- **A file that no policy shows is `missing`** for stat, read, remove and access. Supabase does not say that it is there.
 - **A Blob is typed by itself.** supabase-js sends a Blob as a form part of its own type and ignores `contentType`, so when a write names another type the adapter retypes the Blob with `slice`, without a copy. Bytes without a type are sent as `application/octet-stream`, not supabase-js's `text/plain` default.
 - **Retry-After is not seen.** The supabase-js error carries no headers, so a 429 waits Porter's own backoff.
 - **The write result reports no `modified` time**, since the upload answer has none; `stat` reports Supabase's `lastModified`.
@@ -91,7 +94,8 @@ A read larger than its `size.maximum` fails with `SIZE_LIMIT`. Remove answers `m
 ## Tests
 
 - Ran: unit tests of mapping, modes, effects, errors, coldness and cancellation against an in-process fake modelled on `@supabase/storage-js` 2.117.2 (`src/fakeSupabaseStorage.fixture.ts`), including the browser's HTTP cache, `btoa` and the server's `decodeURI` of a signing path; the shared conformance suite; and a typecheck that the real `createClient(url, key).storage` of supabase-js 2.117.2 fits `SupabaseStorageLike`. The built adapter also ran through the real supabase-js 2.117.2 against a local stub modelled on the Storage server's source, and in Node 22 against a local server that ends the connection in the middle of a download.
-- Not run: no request reached a real Supabase project, so the Storage API's error bodies and statuses are modelled from the supabase-js source, not observed. No React Native device test.
+- Against a real server: `pnpm test:integration` runs the adapter in Chromium against Supabase's own Storage server 1.112 in Docker: the shared conformance suite, both write modes, metadata in any alphabet, a login that ended, policies, a bucket's limits, and which keys it takes and signs. The row-level security, the errors and the statuses above are what it answered, except 429 and 5xx, which come from the supabase-js source.
+- Not run: a project on supabase.com, and React Native on a device.
 
 ## License
 

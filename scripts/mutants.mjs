@@ -925,10 +925,22 @@ export const mutants = [
       "every failure of a Supabase download was blamed on the connection",
   },
   {
-    file: "packages/adapters/supabase/src/utils/getSigningPath.ts",
-    find: "if (/[?#]/.test(key)) {",
+    file: "packages/adapters/supabase/src/utils/getSignedUri.ts",
+    find: 'signedUrl.replaceAll("%253F", "%3F")',
+    replace: "signedUrl",
+    describes: "a Supabase signed URL for a key with a ? did not open",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/throwUnlessMissing.ts",
+    find: "if (isNamed(error, MISSING_BUCKET)) {",
     replace: "if (false) {",
-    describes: "a Supabase key with a ? or # was signed for another object",
+    describes: "a Supabase login that ended made every file look missing",
+  },
+  {
+    file: "packages/adapters/supabase/src/utils/getSupabaseError.ts",
+    find: "if (isNamed(error, REFUSED_KEY)) {",
+    replace: "if (false) {",
+    describes: "a key Supabase refuses was blamed on Supabase",
   },
   {
     file: "packages/adapters/supabase/src/utils/constants/supabase.ts",

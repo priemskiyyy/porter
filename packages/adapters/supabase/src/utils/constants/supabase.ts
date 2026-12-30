@@ -26,3 +26,13 @@ export const DECODE_URI_KEPT = /%(?:26|2B|3D|2C|3B|3A|40|24)/g;
 
 /** The Storage API code for a session token it cannot verify or that expired; it answers HTTP 400. */
 export const INVALID_JWT_CODE = "InvalidJWT";
+
+/**
+ * How the Storage API names a bucket it does not find, which is also its
+ * answer to a stat or a download whose login has ended: its code, and its
+ * message, because older clients pass on no code.
+ */
+export const MISSING_BUCKET = /^(?:NoSuchBucket|Bucket not found)$/;
+
+/** How the Storage API names a key with a character it does not take, in the same two ways. */
+export const REFUSED_KEY = /^(?:InvalidKey$|Invalid key)/;

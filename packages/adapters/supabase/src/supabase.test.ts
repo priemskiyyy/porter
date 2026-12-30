@@ -373,23 +373,21 @@ test("a signed URL serves the object of the key it was asked for, for every char
   }
 });
 
-test("a key with ? or # cannot be signed by Supabase, so access fails UNSUPPORTED without a request", async () => {
+test("a key with a ? is signed for its own object, in a folder too", async () => {
   const { fake, photos } = createPorter();
 
-  for (const key of ["a?1.png", "Report #3.pdf"]) {
-    fake.seed(`photos/${key}`, encoder.encode(key));
+  fake.seed("photos/a?1.png", encoder.encode("flat"));
+  fake.seed("photos/dir?/c?.png", encoder.encode("nested"));
 
-    expect(await photos.file(key).access()).toMatchObject({
-      status: "failed",
-      error: { code: "UNSUPPORTED" },
-    });
-  }
+  const flat = await photos.file("a?1.png").access();
+  const nested = await photos.scope("dir?").file("c?.png").access();
 
-  expect(await photos.scope("dir?").file("c.png").access()).toMatchObject({
-    status: "failed",
-    error: { code: "UNSUPPORTED" },
-  });
-  expect(fake.calls).toEqual([]);
+  expect(flat.status === "granted" && fake.openSignedUrl(flat.uri)).toEqual(
+    encoder.encode("flat"),
+  );
+  expect(nested.status === "granted" && fake.openSignedUrl(nested.uri)).toEqual(
+    encoder.encode("nested"),
+  );
 });
 
 test("a read after an upsert returns the new bytes, not a response the HTTP cache kept", async () => {
@@ -433,6 +431,50 @@ test("remove fails with the follow-up info's error unless it says the object is 
     });
   }
 });
+
+// What Storage 1.112 answers to a stat and a download whose login has ended. Older clients pass on no code.
+test.each([
+  createApiError(400, "404", "NoSuchBucket"),
+  createApiError(400, "404", undefined, "Bucket not found"),
+])(
+  "a bucket Supabase does not find is a failure, not a missing file",
+  async (error) => {
+    const { fake, photos } = createPorter();
+    const file = photos.file("cat.jpg");
+    const failed = { status: "failed", error: { code: "NOT_FOUND" } };
+
+    fake.seed("photos/cat.jpg", encoder.encode("jpeg"));
+    fake.protectDeletes();
+    fake.fail("info", error);
+    fake.fail("download", error);
+    fake.fail("createSignedUrl", error);
+
+    expect(await file.stat()).toMatchObject(failed);
+    expect(await file.bytes({ size: { maximum: 64 } })).toMatchObject(failed);
+    expect(await file.remove()).toMatchObject(failed);
+    expect(await file.access()).toMatchObject(failed);
+  },
+);
+
+test.each([
+  createApiError(400, "400", "InvalidKey"),
+  createApiError(400, "400", undefined, "Invalid key: 東京.txt"),
+])(
+  "a key Supabase refuses is UNSUPPORTED and stores nothing",
+  async (error) => {
+    const { fake, photos } = createPorter();
+
+    fake.fail("upload", error);
+
+    expect(
+      await photos.file("東京.txt").write(photo(), { mode: "create" }).result,
+    ).toMatchObject({
+      status: "failed",
+      effect: "none",
+      error: { code: "UNSUPPORTED", cause: error },
+    });
+  },
+);
 
 test("a remove that a policy silently refused fails UNAUTHORIZED instead of answering missing", async () => {
   const { fake, photos } = createPorter();

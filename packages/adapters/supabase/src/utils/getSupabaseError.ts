@@ -4,9 +4,11 @@ import type { SupabaseErrorLike } from "src/types/SupabaseErrorLike";
 import {
   DUPLICATE_CODE,
   INVALID_JWT_CODE,
+  REFUSED_KEY,
   STATUS_ERRORS,
 } from "src/utils/constants/supabase";
 import { getSupabaseStatus } from "src/utils/getSupabaseStatus";
+import { isNamed } from "src/utils/isNamed";
 
 const getCode = (error: SupabaseErrorLike): PorterErrorCode => {
   const named = [error.code, error.statusCode].some(
@@ -40,5 +42,15 @@ const getCode = (error: SupabaseErrorLike): PorterErrorCode => {
 };
 
 // The error's message is the provider's own words; it stays in the cause.
-export const getSupabaseError = (error: SupabaseErrorLike) =>
-  new PorterError({ code: getCode(error), cause: error });
+export const getSupabaseError = (error: SupabaseErrorLike) => {
+  if (isNamed(error, REFUSED_KEY)) {
+    return new PorterError({
+      code: "UNSUPPORTED",
+      message:
+        "Supabase does not take this key: only ASCII letters, digits, spaces and some punctuation.",
+      cause: error,
+    });
+  }
+
+  return new PorterError({ code: getCode(error), cause: error });
+};
