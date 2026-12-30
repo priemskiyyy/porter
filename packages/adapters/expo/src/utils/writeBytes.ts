@@ -5,9 +5,9 @@ import { getExpoError } from "src/utils/getExpoError";
 // Bytes are in memory, so only the store can fail to take them. On Android the
 // SDK drops the count of its one write, so a disk that is nearly full keeps the
 // beginning and throws nothing.
-export const writeBytes = (file: ExpoFileLike, bytes: Uint8Array) => {
+export const writeBytes = async (file: ExpoFileLike, bytes: Uint8Array) => {
   try {
-    file.write(bytes);
+    await file.write(bytes);
 
     if (file.size !== bytes.length) {
       throw new PorterError({

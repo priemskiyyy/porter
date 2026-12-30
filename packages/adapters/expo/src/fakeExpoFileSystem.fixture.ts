@@ -52,7 +52,8 @@ const join = (paths: Path[]) =>
     return `${uri.replace(/\/+$/, "")}/${part.replace(/^\/+|\/+$/g, "")}`;
   }, "");
 
-// Modelled on expo-file-system 57.0.7 on iOS: `move` with `overwrite` removes
+// Modelled on expo-file-system 57.0.7 on iOS, and with `expo: 58` on 58.0.18,
+// where `write` and `readBytes` are promises: `move` with `overwrite` removes
 // whatever is at the destination, a folder included, before moving, an upload
 // task in a background session, the default, sends its request once more when
 // the connection closes unanswered, as it did on iOS 26.5, a File made from a
@@ -60,7 +61,17 @@ const join = (paths: Path[]) =>
 // progress counts the framing before the SDK's last sample of the file's size.
 export const createFakeExpoFileSystem = ({
   upload = (): UploadAnswer => ({ status: 200, headers: {}, body: "" }),
+  expo = 57,
 } = {}) => {
+  // The native code of 58 runs these later, and what it throws is a rejection.
+  const run = <TValue>(work: () => TValue): TValue | Promise<TValue> => {
+    if (expo === 57) {
+      return work();
+    }
+
+    return new Promise((resolve) => setTimeout(resolve, 0)).then(work);
+  };
+
   const files = new Map<string, { bytes: Uint8Array; modified: number }>();
   const directories = new Set<string>(["file:///document", "file:///cache"]);
   const uploads: FakeUpload[] = [];
@@ -156,14 +167,16 @@ export const createFakeExpoFileSystem = ({
     write(content: Uint8Array) {
       calls.push(`write:${this.uri}`);
 
-      if (full) {
-        throw new Error("There is not enough space on the disk.");
-      }
+      return run(() => {
+        if (full) {
+          throw new Error("There is not enough space on the disk.");
+        }
 
-      time += 1;
-      files.set(this.uri, {
-        bytes: content.slice(0, room),
-        modified: time,
+        time += 1;
+        files.set(this.uri, {
+          bytes: content.slice(0, room),
+          modified: time,
+        });
       });
     }
 
@@ -216,23 +229,31 @@ export const createFakeExpoFileSystem = ({
 
     open() {
       const file = files.get(this.uri);
+      let isClosed = false;
 
       const handle: {
         offset: number | null;
-        readBytes: (length: number) => Uint8Array;
+        readBytes: (length: number) => Uint8Array | Promise<Uint8Array>;
         close: () => void;
       } = {
         offset: 0,
-        readBytes: (length: number) => {
-          const start = handle.offset ?? 0;
+        readBytes: (length: number) =>
+          run(() => {
+            if (isClosed) {
+              throw new Error("The file handle is closed.");
+            }
 
-          handle.offset = start + length;
+            const start = handle.offset ?? 0;
 
-          return new Uint8Array(
-            file?.bytes.subarray(start, start + length) ?? [],
-          );
+            handle.offset = start + length;
+
+            return new Uint8Array(
+              file?.bytes.subarray(start, start + length) ?? [],
+            );
+          }),
+        close: () => {
+          isClosed = true;
         },
-        close: () => {},
       };
 
       return handle;

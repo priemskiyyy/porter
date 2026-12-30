@@ -74,7 +74,7 @@ type Body = {
   staged: ExpoFileLike | ExpoDirectoryLike | null;
 };
 
-const getStagedBytes = (
+const getStagedBytes = async (
   sdk: ExpoFileSystemLike,
   { source, range }: HttpContext<"uri" | "bytes">,
 ) => {
@@ -96,7 +96,7 @@ const getStagedBytes = (
 
       handle.offset = range === null ? 0 : range.offset;
 
-      const bytes = handle.readBytes(length);
+      const bytes = await handle.readBytes(length);
 
       // The SDK answers a short read like a whole one when the file is shorter than its size said.
       if (bytes.length !== length) {
@@ -113,14 +113,14 @@ const getStagedBytes = (
 };
 
 // Writes the bytes to send into `file`; a failure, such as a full disk, removes what it staged.
-const stageBytes = (
+const stageBytes = async (
   sdk: ExpoFileSystemLike,
   context: HttpContext<"uri" | "bytes">,
   file: ExpoFileLike,
   staged: ExpoFileLike | ExpoDirectoryLike,
 ) => {
   try {
-    writeBytes(file, getStagedBytes(sdk, context));
+    await writeBytes(file, await getStagedBytes(sdk, context));
   } catch (error) {
     discard(staged);
 
@@ -150,7 +150,7 @@ const getFormBody = async (
   const file = new sdk.File(staged.uri, name);
 
   if (source.kind === "bytes" || range !== null) {
-    stageBytes(sdk, context, file, staged);
+    await stageBytes(sdk, context, file, staged);
 
     return { file, staged };
   }
@@ -186,7 +186,7 @@ const getBody = async (
 
   const staged = getStagingFile(sdk, random);
 
-  stageBytes(sdk, context, staged, staged);
+  await stageBytes(sdk, context, staged, staged);
 
   return { file: staged, staged };
 };

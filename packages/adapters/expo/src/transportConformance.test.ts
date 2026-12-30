@@ -67,10 +67,12 @@ const getReceived = (
 
 const createFixture = (
   kind: "uri" | "bytes",
+  expo: number,
 ): HttpTransportFixture<"uri" | "bytes"> => {
   const answers: FakeHttpAnswer[] = [];
 
   const fake = createFakeExpoFileSystem({
+    expo,
     upload: () => getUploadAnswer(answers.shift()),
   });
 
@@ -96,15 +98,18 @@ const createFixture = (
   };
 };
 
-test("expoTransport passes the transport conformance suite for file URIs and for bytes", async () => {
-  const kinds: ("uri" | "bytes")[] = ["uri", "bytes"];
+test.each([57, 58])(
+  "expoTransport on SDK %i passes the transport conformance suite for file URIs and for bytes",
+  async (expo) => {
+    const kinds: ("uri" | "bytes")[] = ["uri", "bytes"];
 
-  for (const kind of kinds) {
-    const { passed } = await testHttpTransport({
-      name: `expoTransport (${kind})`,
-      create: () => createFixture(kind),
-    });
+    for (const kind of kinds) {
+      const { passed } = await testHttpTransport({
+        name: `expoTransport (${kind})`,
+        create: () => createFixture(kind, expo),
+      });
 
-    expect(passed).toHaveLength(11);
-  }
-});
+      expect(passed).toHaveLength(11);
+    }
+  },
+);
