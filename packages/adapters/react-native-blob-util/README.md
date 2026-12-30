@@ -9,6 +9,8 @@ pnpm add react-native-blob-util @priemskiyyy/porter @priemskiyyy/porter-react-na
 cd ios && pod install
 ```
 
+The adapter supports `react-native-blob-util` 0.25 and 1. Version 1 needs React Native 0.84 or newer with the New Architecture; on Android, prefer it for uploads, for the reason under [What Porter does not normalize](#what-porter-does-not-normalize).
+
 ## Create a storage
 
 ```ts
@@ -37,11 +39,11 @@ export const porter = new Porter({
 
 ## Options
 
-| Option                         | Type           | Description                                                                |
-| ------------------------------ | -------------- | -------------------------------------------------------------------------- |
-| `blobUtilFileSystem.sdk`       | `BlobUtilLike` | The `react-native-blob-util` default export (0.25's `fetch`, `wrap`, `fs`) |
-| `blobUtilFileSystem.directory` | `string`       | The folder of `fs.dirs.DocumentDir` the storage owns, `porter` by default  |
-| `blobUtilTransport.sdk`        | `BlobUtilLike` | The same module, for its native requests                                   |
+| Option                         | Type           | Description                                                               |
+| ------------------------------ | -------------- | ------------------------------------------------------------------------- |
+| `blobUtilFileSystem.sdk`       | `BlobUtilLike` | The `react-native-blob-util` default export (`fetch`, `wrap` and `fs`)    |
+| `blobUtilFileSystem.directory` | `string`       | The folder of `fs.dirs.DocumentDir` the storage owns, `porter` by default |
+| `blobUtilTransport.sdk`        | `BlobUtilLike` | The same module, for its native requests                                  |
 
 `directory` is one folder name or a `/`-separated path of them, with no empty, `.` or `..` part, no backslash and no control character; anything else throws `PorterError` with `INVALID_CONFIGURATION` when the storage is created, so a storage can never root itself outside `fs.dirs.DocumentDir`.
 
@@ -53,7 +55,7 @@ export const porter = new Porter({
 | Modes      | `upsert` only                                                 | the adapter's                                                         |
 | Operations | `write`, `stat`, `read`, `remove`, `access` (a `file://` URI) | raw and multipart requests, byte ranges sliced by `fs.slice` first    |
 | Progress   | One step, when the file is moved into place                   | The request's `uploadProgress`                                        |
-| Platforms  | iOS and Android (neither has run)                             | iOS and Android (neither has run)                                     |
+| Platforms  | iOS and Android                                               | iOS and Android                                                       |
 
 A write stages its bytes in the cache folder and moves them into place, so a crash never leaves half a file. `create` is not offered: Android's `mv` deletes an existing file before it moves.
 
@@ -88,12 +90,14 @@ A write stages its bytes in the cache folder and moves them into place, so a cra
 - A cancel that lands while the SDK builds an iOS request, which reads the whole file first, is lost: according to the SDK's source the task is registered only after that. Porter ends the transfer at the cancel, as `cancelled` with the effect `unknown`, and ignores the response; the upload may still go out. Android registers the call at once.
 - Background uploads: requests use the SDK's default session, not an iOS background one.
 - Redirects: the SDK follows them by default and Porter does not turn that off. In probes with macOS URLSession and OkHttp 4.9.2, a redirected `POST` became a `GET` with no body after a 301, 302 or 303, so a `2xx` from the page a redirect leads to would be accepted as an upload. Sign URLs that do not redirect.
-- Resends on Android: according to react-native-blob-util 0.25.1's source, a failed request of any kind, including a read timeout after the whole body was sent, is sent again in full, because the SDK's interceptor proceeds with the request a second time after every failure. `create` over `blobUtilTransport` is therefore not supported on Android, where a stored file can come back refused by its own; an `upsert` is unaffected. Nothing here ran on Android, so Android is not among the verified platforms.
+- Resends on Android: version 1 sends an upload once. On a phone with 1.2.0, a `POST` and a `PUT` whose connection the server cut after it had read the body arrived one time each. With version 0.25 it is different: according to the source of 0.25.1, a failed request of any kind, including a read timeout after the whole body was sent, is sent again in full, because the SDK's interceptor proceeds with the request a second time after every failure. `create` over `blobUtilTransport` is therefore not supported on Android with version 0.25, where a stored file can come back refused by its own; an `upsert` is unaffected.
 - iOS adds `Expect: 100-continue` to a multipart request; its effect on S3, Cloud Storage or R2 has not been checked.
 
 ## Tests
 
-The storage and the transport run against an in-process fake modelled on the JavaScript, iOS and Android sources of react-native-blob-util 0.25.1, taking the stricter platform wherever the two differ, and the storage passes the shared conformance suite. The fake reads a raw body's path back through a URL parse, as iOS does, and a copy of an asset it cannot resolve as a success with no file. The transport passes the shared transport conformance suite, `testHttpTransport` from `@priemskiyyy/porter/testing`, with file URIs. The fake sends a request once, so the Android resend above is not modelled. Nothing has run on a device or a simulator.
+The storage and the transport run against an in-process fake modelled on the JavaScript, iOS and Android sources of react-native-blob-util 0.25.1, taking the stricter platform wherever the two differ, and the storage passes the shared conformance suite. The fake reads a raw body's path back through a URL parse, as iOS does, and a copy of an asset it cannot resolve as a success with no file. The transport passes the shared transport conformance suite, `testHttpTransport` from `@priemskiyyy/porter/testing`, with file URIs. The fake sends a request once, so the Android resend of version 0.25 is not modelled.
+
+On 2026-12-30, both suites ran with react-native-blob-util 1.2.0 on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), as a Release build on React Native 0.88.2: the storage with bytes and with file URIs, 16 checks each, and the transport with file URIs, 11 checks, against an echo server on a computer. Where the notes above name the SDK's source, it is that of 0.25.1. Version 0.25 has not run on a device.
 
 ## License
 
