@@ -32,6 +32,8 @@ description: "What Porter's checks prove and what they do not: unit and conforma
 
 - On 2026-12-28, the same 55 checks passed on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), as Release builds of `device/` against a backend on a computer. On that Android phone the Expo example also uploaded a picked file and one of 20 MB, refused a name that existed, took up a draft after the app was killed, and said `may be stored` when the server went away during an upload.
 
+- On 2026-12-30, the 55 checks passed on the same two phones with Expo SDK 58.1.5, React Native 0.88.2 and expo-file-system 58.0.18: 20 times in a row on the iPhone and 8 times on the Galaxy. It was a Release build of a copy of `device/`, in which a source file is written with `writeSync`, because `write` is a promise there. Before that, some runs failed, and each time it was the suite and not Porter: a source file that was not written yet, and an echo server that answered a reset before it had read it. An app with the adapter was also updated from SDK 57 to 58 on both phones, and it wrote, read and deleted a file after that.
+
 ## What was never run
 
 - No adapter was run against its provider's real backend: the fakes are modelled on named SDK versions, and a fake cannot prove what the real service does.
