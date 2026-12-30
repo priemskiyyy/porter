@@ -41,5 +41,5 @@ export const REFUSED_ERRORS = Object.freeze([
 /** The most bytes the SDK sends in one request; a larger file goes in chunks, after a request that stores nothing. */
 export const ONE_REQUEST_SIZE = 262_144;
 
-/** The least milliseconds the SDK waits before it sends a request again: its backoff starts at two seconds in every version the peer range admits so far, 12.0.0 to 12.19.0. */
+/** The least milliseconds the SDK waits before it sends a request again: its backoff starts at two seconds in every version the peer range admits so far, 12.0.0 to 13.5.1. */
 export const MINIMUM_RESEND_WAIT = 2_000;
