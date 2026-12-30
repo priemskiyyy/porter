@@ -1,5 +1,12 @@
 # Changelog
 
+## @priemskiyyy/porter-supabase 0.1.1 - 2026-12-30
+
+- A login that has ended no longer makes every file look `missing`. Supabase answers "Bucket not found" to its stat and its read, and the adapter took that for a missing file. Both fail with `NOT_FOUND` now, as they do in a bucket that does not exist.
+- A key that Supabase refuses, such as `東京.txt` or `Report #3.pdf`, fails with `UNSUPPORTED` and says why. It used to be `PROVIDER`. The README lists the characters that Supabase takes.
+- `access()` signs a key that holds a `?`. It used to fail with `UNSUPPORTED`.
+- The adapter ran against Supabase's own Storage server for the first time.
+
 ## @priemskiyyy/porter-react-native-blob-util 0.1.1 - 2026-12-30
 
 - It takes version 1 of `react-native-blob-util` too, which needs React Native 0.84 or newer with the New Architecture. Version 1 sends an upload once on Android, where version 0.25 sends a failed one a second time, so `create` over `blobUtilTransport` works there with it.
