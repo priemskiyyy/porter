@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/porter-expo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Expo for Porter: a storage over the app's own files and an upload transport that streams file URIs natively, over the expo-file-system you pass in.",
   "type": "module",
   "license": "MIT",

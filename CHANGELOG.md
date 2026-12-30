@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/porter-expo - Unreleased
+## @priemskiyyy/porter-expo 0.1.1 - 2026-12-30
 
 - It takes the `expo-file-system` of Expo SDK 58 too, from 58.0.15. That SDK writes and reads in a promise, and Porter waits for it. On Expo SDK 57 nothing changes.
 
