@@ -8,7 +8,7 @@ Firebase Storage for Porter on iOS and Android, over the React Native Firebase s
 pnpm add @priemskiyyy/porter @priemskiyyy/porter-firebase-react-native @react-native-firebase/app @react-native-firebase/storage
 ```
 
-The adapter supports `@react-native-firebase/storage` 26 and is typed against 26.4.0. Set Firebase up in the app as its documentation says.
+The adapter supports `@react-native-firebase/storage` 26 and 27, and is typed against 27.2.0. Set Firebase up in the app as its documentation says.
 
 ## Create a storage
 
@@ -85,7 +85,7 @@ The SDK's error stays as the `cause`, and the message is Porter's own. The SDK r
 
 ## Tests
 
-- Ran: the unit tests against an in-process fake modelled on `@react-native-firebase/storage` 26.4.0 (lazy task start, the `state_changed` observer, the unhandled task promise, a dropped early cancel, `ref()`'s reading of a key as a URL, `putFile`'s decoding of a path, the native error codes and both platforms' metadata shapes); the shared conformance suite, without the checks that need a read, which do not apply; and typecheck contracts against the installed 26.4.0 types.
+- Ran: the unit tests against an in-process fake modelled on `@react-native-firebase/storage` 26.4.0 (lazy task start, the `state_changed` observer, the unhandled task promise, a dropped early cancel, `ref()`'s reading of a key as a URL, `putFile`'s decoding of a path, the native error codes and both platforms' metadata shapes); the shared conformance suite, without the checks that need a read, which do not apply; and typecheck contracts against the types of 27.2.0.
 - Not run: no device, simulator, emulator or real bucket. The iOS content type override and the dropped early cancel are read from the SDK's native source, and the unknown Android total from the Firebase Android documentation, not observed.
 
 ## License

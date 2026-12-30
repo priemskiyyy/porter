@@ -8,7 +8,7 @@ Firebase Storage for Porter. It writes through the `firebase/storage` functions 
 pnpm add @priemskiyyy/porter @priemskiyyy/porter-firebase firebase
 ```
 
-`firebase` 12 is an optional peer dependency: the adapter only types it.
+`firebase` 12 or 13 is an optional peer dependency: the adapter only types it.
 
 ## Create a storage
 
@@ -97,7 +97,7 @@ The SDK's error stays the `cause`; Porter's message carries none of its text, wh
 
 A refusal does not always mean nothing was kept. If the last chunk is stored and its answer is lost, the SDK asks for the object's metadata, and a Security Rule that allows writes but not reads refuses that request with `storage/unauthorized`. In a probe against a local stub the object was stored while the SDK reported the refusal. So the effect is `none` only while the SDK counts no byte as sent, and `unknown` afterwards. A file of at most 256 KiB goes in one request, whose bytes the SDK counts only when it succeeds, and which it sends again by itself when the answer is lost, two seconds later at the earliest (12.0.0 to 12.19.0). With rules that allow a create and refuse an overwrite, the second request is refused by the file that the first one stored. So a refusal of such a file is `none` within its first two seconds and `unknown` after that.
 
-Some rows cannot come from a write in firebase 12.19.0. An upload's 404, 409 or 412 arrives as `storage/unknown` with the HTTP status on the error, not as `storage/object-not-found`, and `storage/invalid-argument` and `storage/invalid-checksum` have no thrower on the upload path. Those rows apply to the other operations, or to no operation.
+Some rows cannot come from a write in firebase 12.19.0 or 13.5.1. An upload's 404, 409 or 412 arrives as `storage/unknown` with the HTTP status on the error, not as `storage/object-not-found`, and `storage/invalid-argument` and `storage/invalid-checksum` have no thrower on the upload path. Those rows apply to the other operations, or to no operation.
 
 ## What Porter does not normalize
 
@@ -115,7 +115,7 @@ Some rows cannot come from a write in firebase 12.19.0. An upload's 404, 409 or 
 
 ## Tests
 
-Ran: the unit tests against an in-process fake modelled on firebase 12.19.0 (`@firebase/storage` 0.14.5), covering progress, metadata, effects, every error mapping, cancellation and unsubscribing; the shared conformance suite, without the create check, which does not apply; and typecheck contracts against the installed firebase 12.19.0 types. The built adapter also ran through the real firebase 12.19.0 SDK in Node against a local stub of the Storage REST API: the conformance suite, and the refused-metadata, empty-object and foreign-Blob cases above. Not run: the Firebase emulator, a real bucket or a browser.
+Ran: the unit tests against an in-process fake modelled on firebase 12.19.0 (`@firebase/storage` 0.14.5), covering progress, metadata, effects, every error mapping, cancellation and unsubscribing; the shared conformance suite, without the create check, which does not apply; and typecheck contracts against the types of firebase 13.5.1. The built adapter also ran through the real firebase 12.19.0 SDK in Node against a local stub of the Storage REST API: the conformance suite, and the refused-metadata, empty-object and foreign-Blob cases above. The storage package of 13.5.1, `@firebase/storage` 0.14.7, uploads with the same code, compared line by line. Not run: the Firebase emulator, a real bucket or a browser.
 
 ## License
 
