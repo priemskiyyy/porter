@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/porter-react-native-blob-util",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bare React Native files and streaming uploads for Porter over the react-native-blob-util you pass in: a file storage, and a transport that sends a file URI without loading it into JavaScript.",
   "type": "module",
   "license": "MIT",

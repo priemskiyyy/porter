@@ -70,15 +70,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "db7272ef1b96d8f7d40c83a1bea99f80d01135d8c9c614e8fd7347859d7a6bdc",
+      "fingerprint": "ba19f235faf7181552e7952d0d195cad00390cb56439569651801483dc091d9b",
       "snapshot": {
-        "CHANGELOG.md": "15abbb18ee77763c1bf545ae5fba4040485cf95530afc1a132a8ab0c1118632e"
+        "CHANGELOG.md": "77107e7ccd21dcde4a09bbae4175fbcfa86f579f0e4848668cc0ee597504f0ab"
       },
-      "head": "5e781b96715831719d274192c5ec99f6fc71885c",
+      "head": "e166bccae2d655fcf55eace75e2792c2e4b3ae7a",
       "outcome": "no-change",
-      "reason": "The phone runs, the test server and the version of porter-expo change nothing in the skills.",
+      "reason": "three SDK ranges are wider; the skills name no SDK version and their calls stay",
       "evidence": [
-        "Changed: CHANGELOG.md at 5e781b96715831719d274192c5ec99f6fc71885c"
+        "Changed: CHANGELOG.md at e166bccae2d655fcf55eace75e2792c2e4b3ae7a"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -92,15 +92,15 @@
       "evidence": ["Not a source of any skill."]
     },
     "source:docs/verification.md": {
-      "fingerprint": "a2b8594d29d18e19a85c6823bec711f44fa20e247cf2a3d9814bf778a1eac60d",
+      "fingerprint": "7ed63f22b530b927264ff02147a3afd1ad85caa3b042797b132fac8c02a6feaf",
       "snapshot": {
-        "docs/verification.md": "b1c49889655736c3820c17b39795f6b553e3948f3aee4ad1fda0d1ecdfa332b4"
+        "docs/verification.md": "da02bf97377b82715e902fb365e5b122b41d7633645c5eb485c822bf40d1dc17"
       },
-      "head": "5e781b96715831719d274192c5ec99f6fc71885c",
+      "head": "e166bccae2d655fcf55eace75e2792c2e4b3ae7a",
       "outcome": "no-change",
-      "reason": "The phone runs, the test server and the version of porter-expo change nothing in the skills.",
+      "reason": "three SDK ranges are wider; the skills name no SDK version and their calls stay",
       "evidence": [
-        "Changed: docs/verification.md at 5e781b96715831719d274192c5ec99f6fc71885c"
+        "Changed: docs/verification.md at e166bccae2d655fcf55eace75e2792c2e4b3ae7a"
       ]
     },
     "source:evals/README.md": {
@@ -1083,6 +1083,66 @@
       "reason": "The phone runs, the test server and the version of porter-expo change nothing in the skills.",
       "evidence": [
         "Changed: integration/page/createEchoFixture.ts at 6ce78cfa26882f7e19e577a171392a6375aee51c"
+      ]
+    },
+    "source:packages/adapters/firebase-react-native/README.md": {
+      "fingerprint": "daa1fff116180ddff6da9aae42d5b52fe98bdfc54086a09109f5311dbad55819",
+      "snapshot": {
+        "packages/adapters/firebase-react-native/README.md": "fbc069b1c0c2f60e3cf2e6ef2373e42457390ad850bda7c16f54a2549e959da7"
+      },
+      "head": "e166bccae2d655fcf55eace75e2792c2e4b3ae7a",
+      "outcome": "no-change",
+      "reason": "three SDK ranges are wider; the skills name no SDK version and their calls stay",
+      "evidence": [
+        "Changed: packages/adapters/firebase-react-native/README.md at e166bccae2d655fcf55eace75e2792c2e4b3ae7a"
+      ]
+    },
+    "source:packages/adapters/firebase/README.md": {
+      "fingerprint": "073f02383f2a18cdd384726a04b524e799000972cc701a346ad8094de4a0790b",
+      "snapshot": {
+        "packages/adapters/firebase/README.md": "51cdbdca17284d020f1a94663a4680f88fc610bf6926d4bf759ff1537fe5ed87"
+      },
+      "head": "e166bccae2d655fcf55eace75e2792c2e4b3ae7a",
+      "outcome": "no-change",
+      "reason": "three SDK ranges are wider; the skills name no SDK version and their calls stay",
+      "evidence": [
+        "Changed: packages/adapters/firebase/README.md at e166bccae2d655fcf55eace75e2792c2e4b3ae7a"
+      ]
+    },
+    "source:packages/adapters/firebase/src/utils/constants/firebase.ts": {
+      "fingerprint": "de0e958b1e5329ce6ebbb641a2721959015a6da7178794367815b91574af73b4",
+      "snapshot": {
+        "packages/adapters/firebase/src/utils/constants/firebase.ts": "1607dcc3cb0fb3b1498a820e0109ac5644144c025ca5ec7c92d0fc099bfbddad"
+      },
+      "head": "e166bccae2d655fcf55eace75e2792c2e4b3ae7a",
+      "outcome": "no-change",
+      "reason": "three SDK ranges are wider; the skills name no SDK version and their calls stay",
+      "evidence": [
+        "Changed: packages/adapters/firebase/src/utils/constants/firebase.ts at e166bccae2d655fcf55eace75e2792c2e4b3ae7a"
+      ]
+    },
+    "source:packages/adapters/react-native-blob-util/README.md": {
+      "fingerprint": "9af5779054d206c1b453039eee0894ef7f8bcb6ce7e8607454442c2b95bf1e9b",
+      "snapshot": {
+        "packages/adapters/react-native-blob-util/README.md": "df3b8debc7c4e6560dfc6744909e5d9cab2714d5996231dc26903d27a5199a2a"
+      },
+      "head": "e166bccae2d655fcf55eace75e2792c2e4b3ae7a",
+      "outcome": "no-change",
+      "reason": "three SDK ranges are wider; the skills name no SDK version and their calls stay",
+      "evidence": [
+        "Changed: packages/adapters/react-native-blob-util/README.md at e166bccae2d655fcf55eace75e2792c2e4b3ae7a"
+      ]
+    },
+    "source:packages/adapters/react-native-blob-util/src/types/BlobUtilLike.ts": {
+      "fingerprint": "3c74dafca88cc588a8ebbb1ee078ea049a591ab59998cf64e3df2d8f25256896",
+      "snapshot": {
+        "packages/adapters/react-native-blob-util/src/types/BlobUtilLike.ts": "59094ce6d9c6fb2c7e33c48b7530b69f2352fea6e05250630299a602c3a94a81"
+      },
+      "head": "e166bccae2d655fcf55eace75e2792c2e4b3ae7a",
+      "outcome": "no-change",
+      "reason": "three SDK ranges are wider; the skills name no SDK version and their calls stay",
+      "evidence": [
+        "Changed: packages/adapters/react-native-blob-util/src/types/BlobUtilLike.ts at e166bccae2d655fcf55eace75e2792c2e4b3ae7a"
       ]
     }
   }

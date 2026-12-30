@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/porter-firebase",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Firebase Storage for Porter: resumable upload tasks with progress, reads, download URLs and removal over the firebase/storage functions you pass in.",
   "type": "module",
   "license": "MIT",

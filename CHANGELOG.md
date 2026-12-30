@@ -1,5 +1,18 @@
 # Changelog
 
+## @priemskiyyy/porter-react-native-blob-util 0.1.1 - 2026-12-30
+
+- It takes version 1 of `react-native-blob-util` too, which needs React Native 0.84 or newer with the New Architecture. Version 1 sends an upload once on Android, where version 0.25 sends a failed one a second time, so `create` over `blobUtilTransport` works there with it.
+- Both the storage and the transport ran on a phone for the first time: an iPhone 12 Pro and a Galaxy A14, with version 1.2.0.
+
+## @priemskiyyy/porter-firebase 0.1.1 - 2026-12-30
+
+- It takes version 13 of `firebase` too. With version 12 nothing changes.
+
+## @priemskiyyy/porter-firebase-react-native 0.1.1 - 2026-12-30
+
+- It takes version 27 of `@react-native-firebase/storage` too. That one asks for more of the application: Android from API 24, Kotlin 2.4.0 or newer, and Firebase from the Swift Package Manager on iOS. With version 26 nothing changes.
+
 ## @priemskiyyy/porter-expo 0.1.1 - 2026-12-30
 
 - It takes the `expo-file-system` of Expo SDK 58 too, from 58.0.15. That SDK writes and reads in a promise, and Porter waits for it. On Expo SDK 57 nothing changes.

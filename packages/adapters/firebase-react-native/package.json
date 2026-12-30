@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/porter-firebase-react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React Native Firebase Storage for Porter: native putFile uploads from file URIs with progress, metadata, download URLs and removal over the storage module you pass in.",
   "type": "module",
   "license": "MIT",
