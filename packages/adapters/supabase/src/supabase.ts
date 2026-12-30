@@ -14,6 +14,7 @@ import { getDownloadError } from "src/utils/getDownloadError";
 import { getExpiresIn } from "src/utils/getExpiresIn";
 import { getInfoMetadata } from "src/utils/getInfoMetadata";
 import { getObjectPath } from "src/utils/getObjectPath";
+import { getSignedUri } from "src/utils/getSignedUri";
 import { getSigningPath } from "src/utils/getSigningPath";
 import { getSupabaseError } from "src/utils/getSupabaseError";
 import { getSupabaseStatus } from "src/utils/getSupabaseStatus";
@@ -190,7 +191,7 @@ export const supabase = <TSdk extends SupabaseStorageLike>({
         }
 
         return {
-          uri: answer.data.signedUrl,
+          uri: getSignedUri(answer.data.signedUrl),
           expires: { at: signedAt + expiresIn * 1_000 },
         };
       },
