@@ -17,6 +17,7 @@ export const SERVERS = Object.freeze({
   s3: "http://127.0.0.1:7070",
   gcs: "http://127.0.0.1:4443",
   tus: "http://127.0.0.1:1080/files/",
+  supabase: "http://127.0.0.1:5400",
 });
 
 /** The bucket versitygw and fake-gcs-server hold every object in. */

@@ -426,12 +426,18 @@ importers:
       '@priemskiyyy/porter-s3':
         specifier: workspace:*
         version: link:../packages/adapters/s3
+      '@priemskiyyy/porter-supabase':
+        specifier: workspace:*
+        version: link:../packages/adapters/supabase
       '@priemskiyyy/porter-tus':
         specifier: workspace:*
         version: link:../packages/adapters/tus
       '@priemskiyyy/porter-xhr':
         specifier: workspace:*
         version: link:../packages/adapters/xhr
+      '@supabase/storage-js':
+        specifier: 2.117.2
+        version: 2.117.2
       example-server:
         specifier: workspace:*
         version: link:../examples/server
