@@ -115,6 +115,8 @@ export const createEchoServer = () => {
     route: string,
   ) => {
     if (route === "POST /echo/reset") {
+      // iOS loses the connection when the answer overtakes the body.
+      await readBody(request);
       answers.splice(0);
       received.splice(0);
       reply(response, 204, null);
