@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/porter-supabase",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Supabase Storage for Porter: uploads, reads, signed URLs and removal over the supabase-js storage client you pass in.",
   "type": "module",
   "license": "MIT",
