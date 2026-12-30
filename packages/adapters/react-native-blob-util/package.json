@@ -47,7 +47,7 @@
   },
   "peerDependencies": {
     "@priemskiyyy/porter": ">=0.1.0-0 <0.2.0-0",
-    "react-native-blob-util": ">=0.25.0 <0.26"
+    "react-native-blob-util": ">=0.25.0 <2"
   },
   "peerDependenciesMeta": {
     "react-native-blob-util": {
