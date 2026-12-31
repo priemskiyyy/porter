@@ -11,7 +11,7 @@
     "@priemskiyyy/porter": "workspace:*",
     "@priemskiyyy/porter-expo": "workspace:*",
     "@priemskiyyy/porter-xhr": "workspace:*",
-    "expo": "57.0.25",
+    "expo": "58.1.5",
     "expo-file-system": "57.0.7",
     "porter-integration": "workspace:*",
     "react": "19.2.3",
