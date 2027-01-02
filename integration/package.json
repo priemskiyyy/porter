@@ -24,7 +24,7 @@
     "@priemskiyyy/porter-supabase": "workspace:*",
     "@priemskiyyy/porter-tus": "workspace:*",
     "@priemskiyyy/porter-xhr": "workspace:*",
-    "@supabase/storage-js": "2.117.2",
+    "@supabase/storage-js": "2.121.0",
     "example-server": "workspace:*",
     "tus-js-client": "4.3.1",
     "zod": "4.6.7"
