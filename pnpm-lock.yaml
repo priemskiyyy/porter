@@ -439,8 +439,8 @@ importers:
         specifier: workspace:*
         version: link:../packages/adapters/xhr
       '@supabase/storage-js':
-        specifier: 2.117.2
-        version: 2.117.2
+        specifier: 2.121.0
+        version: 2.121.0
       example-server:
         specifier: workspace:*
         version: link:../examples/server
@@ -3155,6 +3155,10 @@ packages:
 
   '@supabase/storage-js@2.117.2':
     resolution: {integrity: sha512-8gAJoVaxZa/War2kFRfJMxGk4M190Q7lJ70BofwGlRxU/u9pIodd6XyTvmXkxOKXWuIYtkDaYPZrIAUt1T/7FQ==}
+    engines: {node: '>=22.0.0'}
+
+  '@supabase/storage-js@2.121.0':
+    resolution: {integrity: sha512-tMkwdlhazVsPlvvtFUmI9Xqa0nxAgaICGd0EvufpygNPZdU9JIVN4TL9VA5ZmABmrpOS7G7LZ2Xe9b0egT0mnw==}
     engines: {node: '>=22.0.0'}
 
   '@supabase/supabase-js@2.117.2':
@@ -10048,6 +10052,11 @@ snapshots:
       tslib: 2.8.1
 
   '@supabase/storage-js@2.117.2':
+    dependencies:
+      iceberg-js: 0.8.1
+      tslib: 2.8.1
+
+  '@supabase/storage-js@2.121.0':
     dependencies:
       iceberg-js: 0.8.1
       tslib: 2.8.1
